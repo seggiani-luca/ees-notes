@@ -390,8 +390,8 @@ All devices can read and write the SDATA and SCLK lines:
 The protocol should avoid collisions: an \textit{Open Drain} (pull-up) architecture is used for both SCLK and SDATA.
 If lines are:
 \begin{itemize}
-\item Logic 0: the line is driven to GND by the low side output transistor of a node;
-\item Logic 1: the low side transistor is OFF, the line is left floating. An external pull-up resistor brings the line to the high voltage.
+	\item Logic 0: the line is driven to GND by the low side output transistor of a node;
+	\item Logic 1: the low side transistor is OFF, the line is left floating. An external pull-up resistor brings the line to the high voltage.
 \end{itemize}
 
 \begin{center}
@@ -406,8 +406,8 @@ The architecture allows for detecting collisions on SCLK and SDATA.
 
 A collision happens when a node generates 0, another generates 1.
 \begin{itemize}
-\item	The output nMOS transistor of the node generating 0 is ON.
-\item The output nMOS transistor of the node generating 1 is OFF.
+	\item	The output nMOS transistor of the node generating 0 is ON.
+	\item The output nMOS transistor of the node generating 1 is OFF.
 \end{itemize}
 There is no short circuit, no damages to the system, and the line just goes to 0 (the nMOS outputting 0 wins).
 
@@ -450,58 +450,58 @@ Two exceptions mark frames:
 Now:
 \begin{enumerate}
 	\item All communications begin with a START configuration;
-\begin{center}
-	\includegraphics[scale=0.22]{../figures/i2c_form_start.png}
-\end{center}
+	      \begin{center}
+		      \includegraphics[scale=0.22]{../figures/i2c_form_start.png}
+	      \end{center}
 
 	\item An addressing phase follows: the master activates the clock and generates on SDATA the target slave address on 7 bits, MSB first, one bit per clock cycle.
-		
-		One more bit is needed for the R/W flag (R when high).
-		Then we get one low bit from the slave before releasing the SDATA line (the ACK).
 
-SDATA usually changes only when SCLK is low, shortly after the falling edge of SCLK.
-Slaves samples SDATA immediately after the rising edge of SCLK.
+	      One more bit is needed for the R/W flag (R when high).
+	      Then we get one low bit from the slave before releasing the SDATA line (the ACK).
 
-\begin{center}
-	\includegraphics[scale=0.22]{../figures/i2c_form_addr.png}
-\end{center}
+	      SDATA usually changes only when SCLK is low, shortly after the falling edge of SCLK.
+	      Slaves samples SDATA immediately after the rising edge of SCLK.
+
+	      \begin{center}
+		      \includegraphics[scale=0.22]{../figures/i2c_form_addr.png}
+	      \end{center}
 
 	\item A data exchange phase in a single direction is next.
-We said that the master generates 9 clock cycles: 8 bits for data, 1 bit for ACK.
+	      We said that the master generates 9 clock cycles: 8 bits for data, 1 bit for ACK.
 
-Now the situation changes depending on the type of operation the master initiates:
-\begin{itemize}
-	\item \textit{Write}:
-\begin{itemize}
-\item The master regains control of SDATA and generates 8 data bits, MSB first;
-\item The slave generates ACK on the last bit (SDATA=0).
-\end{itemize}
-	\item \textit{Read}:
-\begin{itemize}
-\item The slave keeps control of SDATA and generates 8 data bits, MSB first;
-\item The master generates ACK on the last bit (SDATA=0).
-\end{itemize}
-\end{itemize}
+	      Now the situation changes depending on the type of operation the master initiates:
+	      \begin{itemize}
+		      \item \textit{Write}:
+		            \begin{itemize}
+			            \item The master regains control of SDATA and generates 8 data bits, MSB first;
+			            \item The slave generates ACK on the last bit (SDATA=0).
+		            \end{itemize}
+		      \item \textit{Read}:
+		            \begin{itemize}
+			            \item The slave keeps control of SDATA and generates 8 data bits, MSB first;
+			            \item The master generates ACK on the last bit (SDATA=0).
+		            \end{itemize}
+	      \end{itemize}
 
-This way, only a byte is transferred.
-Multiple bytes can be transferred one after the other, with no limit;
+	      This way, only a byte is transferred.
+	      Multiple bytes can be transferred one after the other, with no limit;
 
-\begin{center}
-	\includegraphics[scale=0.22]{../figures/i2c_form_data.png}
-\end{center}
+	      \begin{center}
+		      \includegraphics[scale=0.22]{../figures/i2c_form_data.png}
+	      \end{center}
 
 	\item A STOP configuration concludes the communication.
 
-After the last data byte, the master (or the slave, on writes) keeps SDATA low (the ACK).
+	      After the last data byte, the master (or the slave, on writes) keeps SDATA low (the ACK).
 
-Then, the master itself keeps SDATA low while releasing the SCLK: SCLK goes high.
-When the master then releases SDATA as well, SDATA makes a low to high transition, which signals the STOP configuration.
+	      Then, the master itself keeps SDATA low while releasing the SCLK: SCLK goes high.
+	      When the master then releases SDATA as well, SDATA makes a low to high transition, which signals the STOP configuration.
 
-\begin{center}
-	\includegraphics[scale=0.17]{../figures/i2c_form_full.png}
-\end{center}
+	      \begin{center}
+		      \includegraphics[scale=0.17]{../figures/i2c_form_full.png}
+	      \end{center}
 
-The bus is now idle again. Hooray.
+	      The bus is now idle again. Hooray.
 \end{enumerate}
 
 Lastly, let's note the difference between a read and a write operation performed by the master:
@@ -511,16 +511,16 @@ Lastly, let's note the difference between a read and a write operation performed
 
 Some other rules:
 \begin{itemize}
-\item The first 8 bits are driven by the transmitter (TX), always a master for the addressing phase, a master or a slave in the data phase;
-\item The ACK bit is driven by the receiver (RX), always a slave for the addressing phase, a master or a slave in the data phase;
-\item Before and after ACK the SDATA line may show oscillations while control passes from TX to RX and viceversa. Oscillations only happen while SCLK is low, and SDATA must become stable before the rising edge of SCLK;
-\item An ACK after the addressing phase means the slave is ready for transmission.
-	If the ACK is missing (i.e. SDATA=1), the transmission is immediately aborted;
-\item An ACK after the data phase, writing to slave means the slave received the data.
-It doesn’t mean it was received correctly, as there is no error detection on bits.
-If the ACK is missing, the data definitely was not received correctly;
-\item An ACK after the data phase, reading from slave means the master is ready to receive an additional byte.
-If the ACK is missing, no more bytes are requested by the master.
+	\item The first 8 bits are driven by the transmitter (TX), always a master for the addressing phase, a master or a slave in the data phase;
+	\item The ACK bit is driven by the receiver (RX), always a slave for the addressing phase, a master or a slave in the data phase;
+	\item Before and after ACK the SDATA line may show oscillations while control passes from TX to RX and viceversa. Oscillations only happen while SCLK is low, and SDATA must become stable before the rising edge of SCLK;
+	\item An ACK after the addressing phase means the slave is ready for transmission.
+	      If the ACK is missing (i.e. SDATA=1), the transmission is immediately aborted;
+	\item An ACK after the data phase, writing to slave means the slave received the data.
+	      It doesn’t mean it was received correctly, as there is no error detection on bits.
+	      If the ACK is missing, the data definitely was not received correctly;
+	\item An ACK after the data phase, reading from slave means the master is ready to receive an additional byte.
+	      If the ACK is missing, no more bytes are requested by the master.
 \end{itemize}
 
 The opposite of an ACK (leaving the SDATA rail up) is called a NACK.

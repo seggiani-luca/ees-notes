@@ -363,7 +363,7 @@ The E series is a system of \textbf{preferred numbers} derived for use in electr
 \textbf{Resistors} today are manufactured with a variety of techniques: for instance, common axial-lead resistors for through-hole mounting are usually made up of a \textit{carbon film} wrapped around a ceramic core.
 The film is cut in order to increase the length of the conducting path, and thus the resistance, according to what is usually called \textit{Ohm's second law}:
 $$
-R = \rho \frac{l}{A}
+	R = \rho \frac{l}{A}
 $$
 where $\rho$ is the carbon film \textit{resistivity} (inversely proportional to the electron mobility in the film), $l$ is the length of the conductor and $A$ is the cross-section surface.
 
@@ -372,7 +372,7 @@ In this document, for some resistor of value $V_n$ (\textit{value nominal}) we d
 
 This means that any actual resistor will have a value which falls (statistically) in the range:
 $$
-V_\text{actual} \in \left[ V_n - V_n \cdot \frac{t_{ol}}{100}, V_n + V_n \cdot \frac{t_{ol}}{100} \right]
+	V_\text{actual} \in \left[ V_n - V_n \cdot \frac{t_{ol}}{100}, V_n + V_n \cdot \frac{t_{ol}}{100} \right]
 $$
 
 What we want to find is an optimal sequence of resistor values that allows us to cover the range from $1 \, \Omega$ to $10 \, \Omega$, keeping a fixed tolerance for all values (which is the best the manufacturing process can give us).
@@ -382,33 +382,33 @@ What we want to find is an optimal sequence of resistor values that allows us to
 A naive approach would be just using a fixed step between each value, say $\delta$.
 This would mean having the recurrence:
 $$
-V_{n, i + 1} = V_n + \delta
+	V_{n, i + 1} = V_n + \delta
 $$
 
 And a sequence of resistor values, for instance with $\delta = 1 \, \Omega$:
 $$
-V_n =
-1 \, \Omega, \ 
-2 \, \Omega, \ 
-3 \, \Omega, \ 
-4 \, \Omega, \ 
-5 \, \Omega, \ 
-6 \, \Omega, \ 
-7 \, \Omega, \ 
-8 \, \Omega, \ 
-9 \, \Omega, \ 
-10 \, \Omega
+	V_n =
+	1 \, \Omega, \
+	2 \, \Omega, \
+	3 \, \Omega, \
+	4 \, \Omega, \
+	5 \, \Omega, \
+	6 \, \Omega, \
+	7 \, \Omega, \
+	8 \, \Omega, \
+	9 \, \Omega, \
+	10 \, \Omega
 $$
 
 The main issue in this approach is that we are using the space badly.
 A tolerance of $\pm 10 \, \%$, for instance, means that for the first value we have the bound:
 $$
-V_{n, 0} \in \left[ V_{n, 0} - V_{n, 0} \cdot \frac{t_{ol}}{100}, V_{n, 0} + V_{n, 0} \cdot \frac{t_{ol}}{100} \right] = \left[ 1 - 1 \cdot \frac{1}{10}, 1 + 1 \cdot \frac{1}{10} \right] = [0.9, 1.1]
+	V_{n, 0} \in \left[ V_{n, 0} - V_{n, 0} \cdot \frac{t_{ol}}{100}, V_{n, 0} + V_{n, 0} \cdot \frac{t_{ol}}{100} \right] = \left[ 1 - 1 \cdot \frac{1}{10}, 1 + 1 \cdot \frac{1}{10} \right] = [0.9, 1.1]
 $$
 
 By similar calculations, we get that for the last value we have the bound:
 $$
-V_{n, 0} = \left[ 10 - 10 \cdot \frac{1}{10}, 10 + 10 \cdot \frac{1}{10} \right] = [9, 11]
+	V_{n, 0} = \left[ 10 - 10 \cdot \frac{1}{10}, 10 + 10 \cdot \frac{1}{10} \right] = [9, 11]
 $$
 
 We are covering the resistance range completely at the big end of the value set, but we have a lot of holes at the small end!
@@ -418,7 +418,7 @@ We are covering the resistance range completely at the big end of the value set,
 A better approach must be using a multiplicative step, that is a \textit{ratio}, between each value, say $r$.
 This would mean having the recurrence:
 $$
-V_{n, i + 1} = V_n \cdot r
+	V_{n, i + 1} = V_n \cdot r
 $$
 
 \subsubsection{Range of values}
@@ -426,22 +426,22 @@ $$
 Let's briefly discuss why this works.
 We know that for a given nominal resistance value $V_{n, i}$, the highest bound $V_{n, i, \text{max}}$ falls some multiplicative constant above $V_{n, i}$:
 $$
-V_{n, i, \text{max}} = V_{n, i} \cdot \left( 1 + \frac{t_{ol}}{100} \right)
+	V_{n, i, \text{max}} = V_{n, i} \cdot \left( 1 + \frac{t_{ol}}{100} \right)
 $$
 
 With similar considerations, for the next nominal resistance value $V_{n, i + 1}$, the highest bound $V_{n, i + 1, \text{min}}$ falls some multiplicative constant below $V_{n, i + 1}$:
 $$
-V_{n, i + 1, \text{min}} = V_{n, i + 1} \cdot \left( 1 - \frac{t_{ol}}{100} \right)
+	V_{n, i + 1, \text{min}} = V_{n, i + 1} \cdot \left( 1 - \frac{t_{ol}}{100} \right)
 $$
 
 What we want is to match these, that is make sure the range of values covered by $V_{n, i}$ spans up to the beginning of the range of values covered by $V_{n, i + 1}$.
 Doing this means imposing a multiplicative recurrence:
 $$
-\begin{aligned}
-V_{n, i, \text{max}} &= V_{n, i + 1, \text{min}} \\
-V_{n, i} \cdot \left( 1 + \frac{t_{ol}}{100} \right) &= V_{n, i + 1} \cdot \left( 1 - \frac{t_{ol}}{100} \right) \\
-r = \frac{V_{n, i + 1}}{V_{n, i}} &= \frac{1 + \frac{t_{ol}}{100}}{1 - \frac{t_{ol}}{100}}
-\end{aligned}
+	\begin{aligned}
+		V_{n, i, \text{max}}                                 & = V_{n, i + 1, \text{min}}                                 \\
+		V_{n, i} \cdot \left( 1 + \frac{t_{ol}}{100} \right) & = V_{n, i + 1} \cdot \left( 1 - \frac{t_{ol}}{100} \right) \\
+		r = \frac{V_{n, i + 1}}{V_{n, i}}                    & = \frac{1 + \frac{t_{ol}}{100}}{1 - \frac{t_{ol}}{100}}
+	\end{aligned}
 $$
 which is exactly our recurrence from above.
 
@@ -449,7 +449,7 @@ Now, we prefer having a fixed number of values, say $m + 1$, between $1 \, \Omeg
 This way, fixing $m$ gives us the E-$m$ series, with normal values being E6, E12, E24, ....
 We achieve this by saying:
 $$
-r^{m} = 10, \quad r = 10^{\frac{1}{m}}
+	r^{m} = 10, \quad r = 10^{\frac{1}{m}}
 $$
 where we have $m + 1$ values counting $1 \, \Omega$ (which is $10^0$).
 
@@ -460,13 +460,13 @@ It is common practice to round the values to 2 decimal digits.
 The last thing to do, since we fixed the ratio $r$, is to get back to the maximum tolerance $t_{ol}$ for a given series.
 We do this quickly via the above equation:
 $$
-\begin{aligned}
-V_{n, i, \text{max}} &= V_{n, i + 1, \text{min}} \\
-V_{n, i} \cdot \left( 1 + \frac{t_{ol}}{100} \right) &= V_{n, i + 1} \cdot \left( 1 - \frac{t_{ol}}{100} \right) \\
-r = \frac{V_{n, i + 1}}{V_{n, i}} &= \frac{1 + \frac{t_{ol}}{100}}{1 - \frac{t_{ol}}{100}} = \frac{100 + t_{ol}}{100 - t_{ol}}
-\implies
-100 + t_{ol} = r(100 - t_{ol}), \quad t_{ol} = \frac{100(r - 1)}{r + 1}
-\end{aligned}
+	\begin{aligned}
+		V_{n, i, \text{max}}                                 & = V_{n, i + 1, \text{min}}                                                                  \\
+		V_{n, i} \cdot \left( 1 + \frac{t_{ol}}{100} \right) & = V_{n, i + 1} \cdot \left( 1 - \frac{t_{ol}}{100} \right)                                  \\
+		r = \frac{V_{n, i + 1}}{V_{n, i}}                    & = \frac{1 + \frac{t_{ol}}{100}}{1 - \frac{t_{ol}}{100}} = \frac{100 + t_{ol}}{100 - t_{ol}}
+		\implies
+		100 + t_{ol} = r(100 - t_{ol}), \quad t_{ol} = \frac{100(r - 1)}{r + 1}
+	\end{aligned}
 $$
 
 It is common practice to round the tolarences \textit{up} to 1 or 0 decimal digits (since the manufacturing bounds are quite loose).
@@ -477,19 +477,19 @@ This gives the table of series, with the multiplicative ratio, the maximum toler
 Note that things get weird from E48 onwards: E48 is commonly $\pm 2 \%$, E96 $\pm 1 \%$, and E192 $\pm 0.5\%$. These are standardized classes, not strict mathematical consequences of the recurrence.
 
 \begin{table}[ht]
-    \centering
-    \begin{tabular}{c|c|c|c|c}
-        Series & $m$ & $r = 10^{1/m}$ & Maximum tolerance & Conventional tolerance \\
-        \hline
-        E3   & 3   & 2.1544 & 36.6\% & 40\% \\
-        E6   & 6   & 1.4678 & 18.9\% & 20\% \\
-        E12  & 12  & 1.2115 & 9.6\%  & 10\% \\
-        E24  & 24  & 1.1007 & 4.8\%  & 5\% \\
-        E48  & 48  & 1.0491 & 2.4\%  & 2\% \\
-        E96  & 96  & 1.0243 & 1.2\%  & 1\% \\
-        E192 & 192 & 1.0121 & 0.6\%  & 0.5\%
-    \end{tabular}
-    \label{tab:e-series-tolerances}
+	\centering
+	\begin{tabular}{c|c|c|c|c}
+		Series & $m$ & $r = 10^{1/m}$ & Maximum tolerance & Conventional tolerance \\
+		\hline
+		E3     & 3   & 2.1544         & 36.6\%            & 40\%                   \\
+		E6     & 6   & 1.4678         & 18.9\%            & 20\%                   \\
+		E12    & 12  & 1.2115         & 9.6\%             & 10\%                   \\
+		E24    & 24  & 1.1007         & 4.8\%             & 5\%                    \\
+		E48    & 48  & 1.0491         & 2.4\%             & 2\%                    \\
+		E96    & 96  & 1.0243         & 1.2\%             & 1\%                    \\
+		E192   & 192 & 1.0121         & 0.6\%             & 0.5\%
+	\end{tabular}
+	\label{tab:e-series-tolerances}
 \end{table}
 
 \par\smallskip

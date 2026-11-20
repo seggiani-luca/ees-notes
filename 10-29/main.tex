@@ -381,28 +381,28 @@ For the number of \textit{voltage levels} used in the channel, we stick with sta
 A first approach is \textbf{NRZ} (\textit{Non Return to Zero Encoding}).
 Several types:
 \begin{itemize}
-\item \textbf{NRZ-L} (\textit{Level}):
-\begin{itemize}
-\item Logic 1: high state
-\item Logic 0: low state
-\end{itemize}
-\item \textbf{NRZ-M} (\textit{Mark}, also known as \textbf{NRZ-I}, \textit{Inverted}):
-\begin{itemize}
-\item Logic 1: represented by a transition
-\item Logic 0: no change
-\end{itemize}
-\item \textbf{NRZ-S} (\textit{Space}, also known as \textbf{NRZ-I}, \textit{Inverted}):
-\begin{itemize}
-\item Logic 1: no change
-\item Logic 0: represented by a transition
-\end{itemize}
+	\item \textbf{NRZ-L} (\textit{Level}):
+	      \begin{itemize}
+		      \item Logic 1: high state
+		      \item Logic 0: low state
+	      \end{itemize}
+	\item \textbf{NRZ-M} (\textit{Mark}, also known as \textbf{NRZ-I}, \textit{Inverted}):
+	      \begin{itemize}
+		      \item Logic 1: represented by a transition
+		      \item Logic 0: no change
+	      \end{itemize}
+	\item \textbf{NRZ-S} (\textit{Space}, also known as \textbf{NRZ-I}, \textit{Inverted}):
+	      \begin{itemize}
+		      \item Logic 1: no change
+		      \item Logic 0: represented by a transition
+	      \end{itemize}
 \end{itemize}
 
 Note that in none of these transitions are \textit{guaranteed}! We might not have them, which prevents us from synchronizing on that clock cycle.
 
 Also, since at most we change value once per clock, the maximum frequency for NRZ is:
 $$
- f_\text{max} = \frac{f_\text{ck}}{2}
+	f_\text{max} = \frac{f_\text{ck}}{2}
 $$
 
 \begin{center}
@@ -413,23 +413,23 @@ $$
 
 The alternative is \textbf{RZ} (\textit{Return to Zero Encoding}). Several types of this too:
 \begin{itemize}
-\item Unipolar \textbf{RZ-M}
-\begin{itemize}
-\item Logic 1: high pulse
-\item Logic 0: low state
-\end{itemize}
-\item Bipolar \textbf{RZ}
-\begin{itemize}
-\item Logic 1: positive pulse
-\item Logic 0: negative pulse
-\end{itemize}
+	\item Unipolar \textbf{RZ-M}
+	      \begin{itemize}
+		      \item Logic 1: high pulse
+		      \item Logic 0: low state
+	      \end{itemize}
+	\item Bipolar \textbf{RZ}
+	      \begin{itemize}
+		      \item Logic 1: positive pulse
+		      \item Logic 0: negative pulse
+	      \end{itemize}
 \end{itemize}
 
 Transitions are not guaranteed in unipolar, but they are in bipolar (good!), tough it needs a ternary code with better SNR.
 
 For the bandwidth, we can change the value two times per clock, so the maximum frequency for both RZ types is:
 $$
-f_\text{max} = f_\text{ck}
+	f_\text{max} = f_\text{ck}
 $$
 
 \begin{center}
@@ -448,13 +448,13 @@ This involves marking:
 Where, by alternate level pulse we mean a pulse opposite of the previous one.
 We consider this because we find that the maximum frequency is in fact reduced:
 $$
-f_\text{max} = \frac{f_\text{ck}}{2}
+	f_\text{max} = \frac{f_\text{ck}}{2}
 $$
 
 This is because the worst case scenario, where we transmit a high value at each cycle, gets us basically a sinusoidal wave at frequency $\frac{f_\text{ck}}{2}$.
 Also, the DC component is absent on average, which is an advantage in long connections.
 
-The tradeoff is that this clearly doesn't guarantee transitions. 
+The tradeoff is that this clearly doesn't guarantee transitions.
 
 \begin{center}
 	\includegraphics[scale=0.22]{../figures/ami.png}
@@ -471,10 +471,10 @@ These are based on converting input transitions (in the data to transmit) to out
 
 These clearly don't guarantee transistions, but are really efficient in terms of bandwidth as:
 $$
-\begin{aligned}
-	f_\text{max} &= \frac{f_\text{ck}}{2} \quad (\text{DICODE}) \\
-	f_\text{max} &= \frac{f_\text{ck}}{4} \quad (\text{DUOBIN})
-\end{aligned}
+	\begin{aligned}
+		f_\text{max} & = \frac{f_\text{ck}}{2} \quad (\text{DICODE}) \\
+		f_\text{max} & = \frac{f_\text{ck}}{4} \quad (\text{DUOBIN})
+	\end{aligned}
 $$
 in the best case.
 
@@ -487,13 +487,13 @@ in the best case.
 This is significant because it used in Ethernet 100Base-TX (I would guess one of the thicknet standards).
 For instance, MLT-3 has three logic levels:
 \begin{itemize}
-\item Logic 0: no change
-\item Logic 1: output transition with alternate polarity
+	\item Logic 0: no change
+	\item Logic 1: output transition with alternate polarity
 \end{itemize}
 
 The bandiwdth is good as we get:
 $$
-f_\text{max} = \frac{f_\text{ck}}{4}
+	f_\text{max} = \frac{f_\text{ck}}{4}
 $$
 
 \begin{center}
@@ -510,7 +510,7 @@ They can be obtained from NRZ-L (see 16.1.1) by XOR'ing with the clock.
 	\item Logic 0: high to low transition (H $\rightarrow$ L)
 \end{itemize}
 
-For the opposite encoding: 
+For the opposite encoding:
 \begin{itemize}
 	\item Logic 1: high to low transition (H $\rightarrow$ L)
 	\item Logic 0: low to high transition (L $\rightarrow$ H)
@@ -518,7 +518,7 @@ For the opposite encoding:
 
 Transitions are guaranteed (which is good), but bandwidth of course suffers:
 $$
-f_\text{max} \leq f_\text{ck}
+	f_\text{max} \leq f_\text{ck}
 $$
 
 \par\smallskip
@@ -527,18 +527,18 @@ There are some variations.
 
 \begin{itemize}
 	\item First off, \textbf{FM} (\textit{Frequency Modulation}). Also known as BiPhase or Differential Manchester Encoding:
-		\begin{itemize}
-			\item Logic 1: a transition at the beginning of the bit, followed by a transition in the middle of the bit
-			\item Logic 0: a transition at the beginning of the bit
-		\end{itemize}
+	      \begin{itemize}
+		      \item Logic 1: a transition at the beginning of the bit, followed by a transition in the middle of the bit
+		      \item Logic 0: a transition at the beginning of the bit
+	      \end{itemize}
 	\item \textbf{MFM} is \textit{Modified Frequency Modulation}. The idea is to have different transition periods based on the value transmitted:
-		\begin{itemize}
-			\item Logic 1: a transition in the middle of the bit
-			\item Logic 0: no transition if preceded by a 1, a transition at the beginning if preceded by a 0
-		\end{itemize}
+	      \begin{itemize}
+		      \item Logic 1: a transition in the middle of the bit
+		      \item Logic 0: no transition if preceded by a 1, a transition at the beginning if preceded by a 0
+	      \end{itemize}
 	\item Lastly we have \textbf{M2MF}, which is somehow named \textit{Modified Modified Frequency Modulation}. In particular, a clock pulse is only inserted between a pair of adjacent 0-bits if the first bit of the pair did not have a clock pulse inserted before it.
 
-		This is wildly non standard as it seems the professor's slides interpret it differently (?). 
+	      This is wildly non standard as it seems the professor's slides interpret it differently (?).
 \end{itemize}
 
 All of these guarantees transitions.
@@ -546,7 +546,7 @@ All of these guarantees transitions.
 For bandiwdth, as we said, manchester is $f_\text{ck}$.
 FM is also $f_\text{ck}$, whereas MFM and M2FM are:
 $$
-f_\text{max} = \frac{f_\text{ck}}{2}
+	f_\text{max} = \frac{f_\text{ck}}{2}
 $$
 
 \begin{center}
@@ -561,24 +561,24 @@ We can solve this by forcing transitions into our data before encoding:
 \begin{itemize}
 	\item \textbf{xByB}: every $x$-bit block is replaced by a $y$-bit block, with $y > x$. Because of how the $y$ blocks are constructed this imposes the presence of transitions, is deterministic, but imposes a fixed overhead.
 
-		Redundancy is used for transition insertions, but not at every bit: instead, they are guaranteed every $n$ bits. xByB can also be used for DC and low frequencies removal.
+	      Redundancy is used for transition insertions, but not at every bit: instead, they are guaranteed every $n$ bits. xByB can also be used for DC and low frequencies removal.
 
-		\begin{center}
-			\includegraphics[scale=0.22]{../figures/xbyb.png}
-		\end{center}
+	      \begin{center}
+		      \includegraphics[scale=0.22]{../figures/xbyb.png}
+	      \end{center}
 
-	There are a number of xByB codes, such as 3B4B, 4B5B, ecc... with different characteristics.
-	They can all easily be implemented via LUTs.
+	      There are a number of xByB codes, such as 3B4B, 4B5B, ecc... with different characteristics.
+	      They can all easily be implemented via LUTs.
 
-\item \textbf{Bit stuffing} involves, every $n$ bits that don't cause a transition, to insert a bit that causes a transition.
+	\item \textbf{Bit stuffing} involves, every $n$ bits that don't cause a transition, to insert a bit that causes a transition.
 
-	The value of $n$ is normally between 5 and 8, as the number of acceptable consecutive bits without a transition determined using the eye diagram.
-	It differs depending on the protocol, with transmitter and receiver clocks re-synchronized at transitions.
+	      The value of $n$ is normally between 5 and 8, as the number of acceptable consecutive bits without a transition determined using the eye diagram.
+	      It differs depending on the protocol, with transmitter and receiver clocks re-synchronized at transitions.
 
-	Of course at the receiver we have to notice if a bit that causes a transition is an actual data bit or a bit inserted via bit stuffing.
-	This can be done simply by noticing the maximum number of hi (or low) bits was encountered, and the next bit as to be a 0 (or 1) of bitstuffing. If it isn't, it's likely an error or some kind of flag.
+	      Of course at the receiver we have to notice if a bit that causes a transition is an actual data bit or a bit inserted via bit stuffing.
+	      This can be done simply by noticing the maximum number of hi (or low) bits was encountered, and the next bit as to be a 0 (or 1) of bitstuffing. If it isn't, it's likely an error or some kind of flag.
 
-The main disadvantage of bit-stuffing is that the code rate is unpredictable; it depends on the data being transmitted.
+	      The main disadvantage of bit-stuffing is that the code rate is unpredictable; it depends on the data being transmitted.
 \end{itemize}
 
 \end{document}

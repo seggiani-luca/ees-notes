@@ -1,0 +1,583 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 19-11-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+
+\subsection{Sampling}
+
+We are going to continue the introductory discussion on DACs and ADCs we started last lesson.
+
+We ended with a discussion on aliasing given from real signals sampled at discrete time intervals. Let's focus on that.
+
+\subsubsection{Bandlimited signals}
+
+We know the Fourier transform of the Dirac comb is:
+$$
+\Psi(t) = \mathcal{F} \left( \psi(t) = \sum_{m=-\infty}^{\infty} \delta(t - m T_s) \right) = \frac{1}{T_s} \sum_{m = -\infty}^{\infty} \delta(t - m \frac{1}{T_s})
+$$
+with $f_s = \frac{1}{T_S}$ (sampling frequency and period).
+
+Any real signal can be \textbf{bandlimited} in $f_B$, where $f_B$ is the maximum frequency appearing in the signal with non null power spectrum.
+
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/signal_bandwidth.png}
+\end{center}
+
+Sampling the signal means multiplying by $\psi(t)$, which in the Fourier domain is convolution, thus:
+$$
+X_S(f) = X(f) \circledast \frac{1}{T_s} \sum_{m = -\infty}^{\infty} \delta(t - m \frac{1}{T_s}) =  \frac{1}{T_s} \sum_{m = -\infty}^{\infty} X(t - m \frac{1}{T_s})
+$$
+
+What we see is that the sampled signal power spectrum has infinite non overlapping replicas of the original signal power spectrum.
+Replicas are $f_S$ apart in the spectrum.
+An ideal low pass filter can recover the original signal from the sampled signal.
+In these conditions, sampling does not introduce any loss of information or noise.
+
+The condition is of curse that the replicas (also sometimes called \textit{images}) don't overlap: this is the Nyquist-Shannon condition:
+$$
+f_S \geq 2 f_B
+$$
+
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/aliased_copies.png}
+\end{center}
+
+Thus the usual condition for non overlapping replicas:
+$$
+f_S - f_B > f_B \implies f_S > 2 f_B
+$$
+with:
+$$
+f_{S\text{min}} = 2 f_B
+$$
+also known as the \textbf{Nyquist} frequency.
+
+\par\smallskip
+
+We find 2 problems with this approach:
+\begin{enumerate}
+	\item According to the \textit{Paley–Wiener Theorem}, a signal limited in bandwidth is infinite in time and vice versa. This is easily demonstrated by taking a known signal: the $\mathrm{rect}(t)$ function is limited in time, but infinite in spectrum as its transform is the $\mathrm{sinc}(f)$ function. Opposite, because of the duality of the Fourier transform, a bandlimited signal ($\mathrm{rect}(f)$ at its simplest case) has an infinite bandwidth ($\mathrm{sinc}(t)$ in this case).
+
+This means that perfect sampling is not feasible in practice: all real signals have infinite bandwidth, although some have very small content above a certain frequency.
+It is then impossible to have $f_S > 2 f_B$, as the Nyquist frequency blows up to infinity.
+
+The result is that all sampled signal show some degree of aliasing: replicas overlap, cannot isolate the original signal spectrum to recover it perfectly.
+Noise is introduced, and thus we experience a loss of information (sampling \textit{aliasing} becomes an actual measurable error in the otherwise perfectly recoverable signal);
+
+\item An ideal low pass filter for reconstruction doesn’t exist. Many approximations (some really good) exist.
+\end{enumerate}
+
+All of this is quite bad as aliasing makes the spectrum of the original signal unrecoverable from the sampled signal, even when using an ideal reconstruction filter (which we also said doesn't exist).
+We model loss of information as \textit{noise}.
+
+\subsubsection{SNR}
+
+If aliasing cannot be avoided, but it can only be limited, the in it is useful for this \textit{noise} to be evaluated by computing the \textit{Signal-to-Noise Ratio} (\textbf{SNR}).
+
+\subsubsection{Useful signal bandwidth}
+
+We therefore define the \textbf{useful signal bandwidth} as the portion of the power spectrum of interest for the application, from frequency $0$ to frequency $f_B$ defined by the application and the design constraints (higher $f_B$ is usually more costly).
+
+The input signal power spectrum above $f_B$ is not necessarily zero, and it might also be a band not starting from $0$.
+The important thing is that the power spectrum outside this band is not considered useful.
+
+\subsubsection{Anti-aliasing filters}
+
+An \textbf{anti-aliasing filter}, at this point, is a filter that attenuates the original signal outside the useful bandwidth.
+It is characterized by a \textbf{cutoff} frequency $f_C$, with $f_C \leq f_B$ in order to not lose any of the useful bandwidth, $f_C = f_B$ being the tightest optimal bound.
+
+Recalling some concepts from Laplace analysis, we define a filter also in function of its \textbf{poles} ($n_\text{poles}$). Each pole introduces an attenuation of $20 \, \mathrm{dB}/\text{dec}$ after $f_C$ (plus non idealities at the overlap point).
+
+Note that the anti-aliasing filter is applied \textit{before} sampling, in order to reduce the power of the out-of-band regions of the images (which might overlap other images, thus resulting in aliasing).
+
+This is the opposite from what we said a while ago: it's true that a low-pass filter can recover the original spectrum by extracting the baseband image from the discrete Fourier transform, but if no anti-aliasing filter is used to make sure that baseband image is not pristine as it comes out the sampling, not even an ideal filter will recover the original spectrum.
+
+\par\smallskip
+
+Another heuristic: usually the ideal sampling frequency is 2 to 5 times the Nyquist frequency, meaning:
+$$
+f_S = k \cdot f_{Ny} = 2 k f_B, \quad f_{Ny} = 2 f_B \ \text{(Nyquist)} 
+$$
+
+This is a first step to make sure the tails of the images are further apart in the sampled signal spectrum.
+Then, antialiasing is reduced by the filter.
+It attenuates the tail of the original signal spectrum that is turned back into base band.
+The higher the attenuation, the lower the noise: to achieve this we:
+\begin{itemize}
+	\item Increase the number $n_\text{poles}$ of poles of the filter
+	\item Increase the sampling frequency $f_S$ even more to bring replicas further apart.
+\end{itemize}
+
+This is not for free:
+\begin{itemize}
+\item The higher the number of poles, the higher the costs;
+\item The higher the sampling frequency, the higher the costs.
+\end{itemize}
+
+We need to find a tradeof.
+
+\subsubsection{Estimate of SNR}
+
+Let's take the big bad signal which has power spectrum of magnitude $M$, the power $X(f)$ (and thus the spectral power density $S_F(f)$) constant in $f$.
+
+Sampling the input signal at frequencies $f_S > 2 f_B$, whatever the chosen useful signal bandwidth, gives a strong aliasing noise. Replica contribution in base band is equal to the wanted input signal contribution: it is impossible to separate the contributions!
+
+This is the case where an anti-aliasing filter isn't useful, it's required.
+
+\par\smallskip
+
+Let's have a simple $n$-pole low pass filter:
+$$
+AA(s) = \frac{1}{ \left( 1 + \frac{s}{\omega_C} \right)^{n_\text{poles}} }, \quad \omega_C = 2 \pi f_C
+$$
+
+The magnitude response of this, on $j \omega$ (complex axis only), is:
+$$
+|AA(j \omega)| = \frac{1}{\sqrt{ \left( 1 + \frac{\omega^2}{\omega_C^2} \right)^{n_\text{poles}} }} = \left( 1 + \frac{\omega^2}{\omega_C^2} \right)^{- \frac{n_\text{poles}}{2} }
+$$
+
+When $f >> f_C$ (thus $\omega >> \omega_C$), the magnitude response becomes:
+$$
+|AA(j \omega)| \approx \left( \frac{\omega^2}{\omega_C^2} \right)^{-n_\text{poles}} = \left( \frac{f^2}{f_C^2} \right)^{-n_\text{poles}}
+$$
+
+\par\smallskip
+
+Let's filter the signal.
+When the input signal power spectrum is attenuated by the anti-aliasing filter, the spectrum $X_{AA}(f)$ is flat with value $M$ up to $f_C$, then it is attenuated.
+The attenuation, as we said, is $n_\text{poles} \cdot 20 \, \mathrm{dB}/\text{dec}$ from $f_C$ onwards, that is every time the frequency is multiplied by ten.
+
+Using the same approximation from above, at frequency $f >> f_C$ the magnitude of $X_{AA}(f)$ is approximately:
+$$
+|X_{AA}(j \omega)| = |X(j \omega)| \cdot | AA(j \omega) | \approx M \left( \frac{f^2}{f_C^2} \right)^{-n_\text{poles}}
+$$
+
+Now we want the point at $f = f_S - f_B$. The image appears at $f_S$, after filtering near $f_C$ the bandwidth is $f_B$: $f = f_S - f_B$ is the \textit{tail} where the next image first meets the baseband.
+
+Computing:
+$$
+|X_{AA}(f_S - f_B)| = M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} = \frac{M}{A}
+$$
+with:
+$$
+A  = \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}}
+$$
+the attenuation due to the filter at frequency $f = f_S - f_B$.
+
+We wanted to estimate the amount of aliasing noise.
+The spectrum $X_S(f)$ of the sampled signal shows the replicas at integer multiples $m$ of the sampling frequency $f_S$.
+To recover the original signal, a reconstruction low pass filter with cut-off frequency $f_B$ (best we can do) is used.
+It isolates the base band.
+
+The tails of the spectra of the replicas contribute to the base band spectrum: they cause aliasing noise.
+The greater contribution is due to the first replica ($m = 1$) at frequency $f_B$ (the closest tail we just computed, though they are all periodic).
+et this noise contribution be of magnitude $N$ - what is the value of $N$?
+
+Well, we got pretty close earlier.
+If, as we said, the greater contribution is due to the first replica ($m = 1$) at frequency $f_B$, then the magnitude $N$ of the first replica at frequency $f_B$ is equal to the magnitude of the spectrum $X_{AA}(f)$ of the filtered signal $x_{AA}(t)$ at frequency $f_S - f_B$ (the tail we just computed).
+$$
+N = |X_{AA}(f_S - f_B)| = M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} = \frac{M}{A}
+$$
+
+Let’s assume the magnitude of the spectrum of the filtered signal $x_{AA}(t)$ at frequency $f_B$ is exactly $M$. This is optimistic: it may be different, depending on the kind of anti-aliasing filter and its cut-off frequency $f_C$.
+
+We can finally compute the SNR:
+$$
+SNR_a = \frac{M}{N} = \frac{M}{ M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} } = \left( \frac{f_S - f_B}{f_C} \right)^{n_\text{poles}}
+$$
+
+The value is in linear scale.
+It is an approximation: we neglected several contributions, and some expressions were approximated.
+Tough, the the tendency is clear: $f_B \sim f_C$, fixed.
+Increasing $f_S$ or $n_\text{poles}$, the SNR increases.
+It's just what we expected from the theory.
+
+\par\smallskip
+
+Let's take this in $\mathrm{dB}$.
+$$
+SNR_a \Big|_\mathrm{dB} = 20 \log_{10} SNR_a = 20 \log_{10} \left( \frac{f_S - f_B}{f_C} \right)^{n_\text{poles}} =  20 n_\text{poles} \log_{10} \left( \frac{f_S - f_B}{f_C} \right)
+$$
+
+Actually, the last term is the the number of decades between the tail edge and the cutoff frequency, that is the attenuation of the filter on the tail:
+$$
+n_C = \frac{f_S - f_B}{f_C}, \quad SNR_a \Big|_\mathrm{dB} 20 n_\text{poles} n_C
+$$
+
+Again, same result. To increase $SNR_a \Big|_\mathrm{dB}$:
+\begin{itemize}
+	\item Increase the number of poles of the anti-aliasing filter, making the filter expensive;
+	\item Increase the sampling frequency, making the sampler more expensive.
+\end{itemize}
+
+\par\smallskip
+
+A good heuristic:
+\begin{enumerate}
+	\item Estimate the amount of aliasing noise. If the original signal power spectrum is not flat, find the highest contribution to aliasing noise. This is done by checking how and where replicas overlap in the sampled signal (our tail check from earlier);
+	\item Estimate its power compared to the useful bandwidth power: this is the $SNR_a$ without an anti-aliasing filter;
+	\item If it is higher than desired, insert an anti-aliasing filter with a proper cut-off frequency and number of poles.
+	\item Estimate the new $SNR_a$ with the anti-aliasing filter: if good, good, if not repeat.
+\end{enumerate}
+
+\end{document}

@@ -373,10 +373,10 @@ Let's now look at a few peripheral examples that we might find in actual SoCs.
 
 We have a set of \textbf{control registers} for a variety of options per pin:
 \begin{itemize}
-\item Direction (for bidirectional GPIOs);
-\item Edge Detection;
-\item Interrupt generation;
-\item Internal pull-ups/pull-downs.
+	\item Direction (for bidirectional GPIOs);
+	\item Edge Detection;
+	\item Interrupt generation;
+	\item Internal pull-ups/pull-downs.
 \end{itemize}
 
 From the \textbf{status registers} we can obtain info about \textit{edges detected}.
@@ -396,10 +396,10 @@ The number of bits of pre-scaler determines the maximum divisor.
 At this point, different types of timers are available:
 
 \begin{itemize}
-	\item \textbf{Input capture}: we set an external source (edge or level detected), start the timer. When the external source is detected we read the counter value; 
+	\item \textbf{Input capture}: we set an external source (edge or level detected), start the timer. When the external source is detected we read the counter value;
 	\item \textbf{Output compare}: we set a count and start the timer. When the count is finished, we drive a line high or pulse it.
 	\item \textbf{Function generator}: output compare timers can automatically reset themselves: this means they can toggle a line periodically, building square wave oscillators;
-	\item \textbf{Interrupt generator}: often timers raise interrupt lines when they finish counting. 
+	\item \textbf{Interrupt generator}: often timers raise interrupt lines when they finish counting.
 \end{itemize}
 
 \par\smallskip
@@ -427,7 +427,7 @@ This is done by quickly alternating a pin between the two voltage levels $V_H$ a
 
 In symbols:
 $$
-f = \frac{1}{T}, \quad T = T_H + T_L, \quad \delta = \frac{T_H}{T} \ (\text{duty cycle})
+	f = \frac{1}{T}, \quad T = T_H + T_L, \quad \delta = \frac{T_H}{T} \ (\text{duty cycle})
 $$
 The output signal has an average $\delta V_H$, which we hope to get close to, with little \textit{ripple} (high frequency noise), when driving an external circuit with some capacitance (which makes it act as a low pass filter).
 
@@ -436,20 +436,20 @@ The average value follows the modulation signal of the duty cycle $\delta$.
 
 How is this implemented?
 \begin{itemize}
-    \item A PWM generator consists of a counter, a register and a comparator.
-    \item The counter increments up to a configurable $\texttt{MAX}$ value, then resets to 0. A pre-scaler divides the processor clock frequency $f_{ck}$ by an integer divisor.
-    \item The register stores a configurable value $\texttt{reg} \in [0,\texttt{MAX}]$. The output is:
-    \[
-        \text{PWM}_{out} =
-        \begin{cases}
-            1 & \text{if } \texttt{cnt} < \texttt{reg} \\
-            0 & \text{if } \texttt{cnt} \geq \texttt{reg}
-        \end{cases}
-    \]
-    \item The output duty cycle is:
-    \[
-        \delta = \frac{\texttt{reg}}{\texttt{MAX}+1}
-    \]
+	\item A PWM generator consists of a counter, a register and a comparator.
+	\item The counter increments up to a configurable $\texttt{MAX}$ value, then resets to 0. A pre-scaler divides the processor clock frequency $f_{ck}$ by an integer divisor.
+	\item The register stores a configurable value $\texttt{reg} \in [0,\texttt{MAX}]$. The output is:
+	      \[
+		      \text{PWM}_{out} =
+		      \begin{cases}
+			      1 & \text{if } \texttt{cnt} < \texttt{reg}    \\
+			      0 & \text{if } \texttt{cnt} \geq \texttt{reg}
+		      \end{cases}
+	      \]
+	\item The output duty cycle is:
+	      \[
+		      \delta = \frac{\texttt{reg}}{\texttt{MAX}+1}
+	      \]
 \end{itemize}
 
 \subsection{DMA}
@@ -457,9 +457,9 @@ How is this implemented?
 Other peripherals we are interested in involve \textbf{DMA}.
 First, we need to distinguish between the three main peripheral access modes in a system:
 \begin{itemize}
-    \item \textbf{Polling} (\textit{busy waiting}): the CPU continuously checks the peripheral's status until it is ready, wasting CPU cycles;
-    \item \textbf{Interrupt}: the peripheral notifies the CPU when it requires attention. The CPU can perform other tasks in the meantime and execute an interrupt handler when notified;
-    \item \textbf{DMA} (\textit{Direct Memory Access}): a dedicated controller transfers data directly between memory and peripherals, without requiring the CPU to handle each individual transfer.
+	\item \textbf{Polling} (\textit{busy waiting}): the CPU continuously checks the peripheral's status until it is ready, wasting CPU cycles;
+	\item \textbf{Interrupt}: the peripheral notifies the CPU when it requires attention. The CPU can perform other tasks in the meantime and execute an interrupt handler when notified;
+	\item \textbf{DMA} (\textit{Direct Memory Access}): a dedicated controller transfers data directly between memory and peripherals, without requiring the CPU to handle each individual transfer.
 \end{itemize}
 
 \par\smallskip
@@ -472,12 +472,12 @@ DMA is clearly the fastert, but it requires a \textbf{DMA controller} to be pres
 
 As we can see, a DMA Controller has 2 interfaces:
 \begin{itemize}
-\item A \textbf{Slave} Bus Interface to access the peripheral registers, the same as a standard peripheral. This is used by the microprocessor core to:
-\begin{itemize}
-\item Configure the DMA controller
-\item Check its status
-\end{itemize}
-\item A \textbf{Master} Bus Interface to generate bus transactions. It is used by the DMA controller internal behavior. It competes with other masters for the On-Chip Bus ownership (meaning we need arbitration on the On-Chip Bus). A DMA often has higher priority than a microprocessor core.
+	\item A \textbf{Slave} Bus Interface to access the peripheral registers, the same as a standard peripheral. This is used by the microprocessor core to:
+	      \begin{itemize}
+		      \item Configure the DMA controller
+		      \item Check its status
+	      \end{itemize}
+	\item A \textbf{Master} Bus Interface to generate bus transactions. It is used by the DMA controller internal behavior. It competes with other masters for the On-Chip Bus ownership (meaning we need arbitration on the On-Chip Bus). A DMA often has higher priority than a microprocessor core.
 \end{itemize}
 
 \subsubsection{External memory}
@@ -494,8 +494,8 @@ For this reason, we need multiple controllers for different memory kinds.
 
 Note that the controller responds to 2 distinct sets of addresses:
 \begin{itemize}
-\item The address range assigned to the peripheral registers (green);
-\item The address range assigned to the external memory (blue).
+	\item The address range assigned to the peripheral registers (green);
+	\item The address range assigned to the external memory (blue).
 \end{itemize}
 
 \par\smallskip
@@ -503,12 +503,12 @@ Note that the controller responds to 2 distinct sets of addresses:
 To configure or read the state of the memory controller, the microprocessor core accesses the memory controller peripheral registers starting at the base address.
 This is identical to a standard peripheral access, and allows access to control registers:
 \begin{itemize}
-\item Type of memory to be driven
-\item Type of access (Page Mode, EDO, ...)
-\item Number of banks
-\item Word size
-\item Burst size
-\item Timing parameters (latency)
+	\item Type of memory to be driven
+	\item Type of access (Page Mode, EDO, ...)
+	\item Number of banks
+	\item Word size
+	\item Burst size
+	\item Timing parameters (latency)
 \end{itemize}
 
 \par\smallskip

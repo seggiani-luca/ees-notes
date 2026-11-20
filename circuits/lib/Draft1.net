@@ -1,0 +1,7 @@
+*
+C1 N002 0 100µ
+R1 N002 N001 10K
+V1 N001 0 PULSE(5 0 0 10n 10n 2 5)
+.tran 20
+.backanno
+.end
