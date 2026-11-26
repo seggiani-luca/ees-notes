@@ -1,0 +1,820 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 25-11-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+We introduced a more detailed explanation of \textit{quantization} in the last lesson.
+For now we just bounded it.
+
+\subsubsection{Estimate of SNR}
+
+Let's now look at its relationship with SNR.
+
+Estimate the amount of quantization noise, we use the noise power and the signal power.
+Now, since power is proportional to the variance $\sigma$ of an analog signal, we can say:
+$$
+SNR_q = \frac{P_S}{P_{\varepsilon_q}} = \frac{\sigma_S^2}{\sigma^2_{\varepsilon_q}}
+$$
+
+The variance itself depends on the amplitude distribution $\rho$.
+To compute the variance, we determine the amplitude distribution $\rho$ of both the analog signal and the noise, and use it to compute the fraction.
+$$
+\sigma_y^2 = \int_{-\infty}^{\infty} y^2 \rho(y) \, dy
+$$
+
+Remember that the signal amplitude distribution $\rho$ is the relative probability of a signal to assume a certain value, also known as the \textit{Probability Density Function}, \textbf{PDF}.
+Note that for a continuous function the absolute probability to assume a certain value is always zero, because there are infinite possible outcomes.
+To the PDF we remember to use the \textit{Cumulative Density Function} (\textbf{CDF}).
+This is the probability of a signal to assume a value less or equal to a certain one.
+The important equation:
+$$
+PDF_y = \frac{d \, CDF_Y}{dy} \quad \leftrightarrow \quad CDF_y = \int PDF_y dy
+$$
+where the limit af the right is fixed to have:
+$$
+\lim_{y \rightarrow -\infty} CDF_y(y) = 0, \quad
+\lim_{y \rightarrow +\infty} CDF_y(y) = 1
+$$
+
+\par\smallskip
+
+Now that we got through basics probability, let's compute $\rho(\varepsilon_q)$ due to a random quantization noise (in order to obtain a formula for the SNR due to quantization).
+
+The bound $A_d$ is small, we have the same probability to get any value within $A_d$, for any input waveform.
+We don’t need the CDF in this case.
+
+Knowing that $\rho(\varepsilon_q)$ is constant, the distribution can be modeled as uniform:
+$$
+\rho(\varepsilon_q) = 
+\begin{cases}
+	\frac{1}{A_d} &\quad \left[ -\frac{A_d}{2}, \frac{A_d}{2} \right] \\
+	0 &\quad \text{otherwise}
+\end{cases}
+$$
+
+And the variance is:
+$$
+\sigma_{\varepsilon_q}^2 = \int_{-\infty}^{\infty} \varepsilon^2_q \rho(\varepsilon_q) \, d\varepsilon_q = \int_{-\frac{A_d}{2}}{\frac{A_d}{2}} \varepsilon_q^2 \frac{1}{A_d} \, d\varepsilon_q = \frac{1}{A_d} \left[ \frac{\varepsilon_q^3}{3} \right]^{\frac{A_d}{2}}_{-\frac{A_d}{2}} = \frac{A_d^2}{12}
+$$
+
+Defining $A_d$ by the dynamic range $S$ and number of bits $N$:
+$$
+n = \log_2 N \, (N = 2^n), \ A_d = \frac{S}{N} \implies \sigma_{\varepsilon_q}^2 = \frac{1}{12} \frac{S^2}{2^{2n}}
+$$
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Triangular signal}}
+
+\noindent
+For any other given signal we will have to compute its PDF.
+Take for instance a \textit{tiangular signal} with dynamic range $S$.
+It has uniform distribution in the dynamic range, regardless of the duty cycle of the triangular signal
+This means the calculation is the same as the variance of the quantization noise (also assumed uniform):
+$$
+\rho(y) = \frac{1}{S} \implies \sigma_y = \frac{S^2}{12}
+$$
+
+Therefore:
+$$
+SNR_q = \frac{\sigma_y^2}{\sigma_{\varepsilon_q}^2} = \frac{S^2}{12} \cdot \frac{12 \cdot 2^{2n}}{S^2} = 2^{2n}
+$$
+
+Which is around $6n \, \mathrm{dB}$ (already in power units).
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Sinusoidal signal}}
+
+\noindent
+Let's take the slightly harder case of a sinusoidal signal:
+$$
+y = \frac{S}{2} \sin(x)
+$$
+
+Here the PDF is more complex.
+We first invert the sine and impose the CDF conditions:
+$$
+CDF = \frac{1}{\pi} \frac{\sin^{-1} \left( \frac{2}{S} y \right) } + \frac{1}{2}
+$$
+which is:
+\begin{itemize}
+	\item $0$ for $y < - \frac{S}{2}$;
+	\item $1$ for $y > \frac{S}{2}$.
+\end{itemize}
+
+The PDF is computed by taking the derivative (calculations omitted):
+$$
+PDF = \frac{d \, CDF}{dy} = \frac{1}{\pi} \frac{2}{S} \frac{1}{\sqrt{1 - \frac{4}{S^2}y^2}}
+$$
+which again is zero outside $\left[ -\frac{S}{2}, \frac{S}{2} \right]$.
+
+Integrating this PDF in its bounds (again, calculations omitted as sines are hard):
+$$
+\sigma_S^2 = \int_{-\frac{S}{2}}^{\frac{S}{2}} y^2 \frac{1}{\pi} \frac{2}{S} \frac{1}{\sqrt{1 - \frac{4}{S^2}y^2}} \, dy = \frac{S^2}{8}
+$$
+
+Actually better than the triangle!
+In fact:
+$$
+SNR_q = \frac{S^2}{8} \cdot \frac{12 \cdot 2^{2n}}{S^2} =  \frac{3}{2} 2^{2n}
+$$
+
+Which is around $6n + 1.76 \, \mathrm{dB}$ (already in power units), a gain of $1.76 \, \mathrm{dB}$ over the triangle wave.
+This makes sense as a sine wave "spends more time" at the extremes of its dynamic range, which results in lower quantization error.
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Square signal}}
+
+\noindent
+For the square signal the PDF is trivial as we have two deltas at the extreme of the dynamic range:
+$$
+PDF = \frac{1}{2} \delta\left( y + \frac{S}{2} \right) + \frac{1}{2} \delta\left( y - \frac{S}{2} \right)
+$$
+
+Therefore the variance is:
+$$
+\sigma_S^2 = \int_{-\infty}^{\infty} y^2 \left( frac{1}{2} \delta\left( y + \frac{S}{2} \right) + \frac{1}{2} \delta\left( y - \frac{S}{2} \right) \right) \, dy = \frac{1}{2} \frac{S^2}{4} + \frac{1}{2} \frac{S^2}{4} = \frac{S^2}{4}
+$$
+which is the best yet.
+
+Again, the SNR is:
+$$
+SNR_q = \frac{S^2}{4} \cdot \frac{12 \cdot 2^{2n}}{S^2} =  3 2^{2n}
+$$
+
+Which is around $6n + 4.77 \, \mathrm{dB}$ (already in power units), a gain of $4.77 \, \mathrm{dB}$ over the triangle wave.
+This makes sense as a square wave "spends" all of its time at the extremes of its dynamic range, more than both the triangle and the sine wave, which results in the lowest quantization error.
+
+\par\smallskip
+\noindent
+\textbf{\textsf{Gaussian signal}}
+
+\noindent
+Lastly, let's consider a gaussian signal (i.e. sampled voice).
+This has a variance (from the theory) of:
+$$
+\sigma_S^2 = \frac{S^2}{36}
+$$
+
+The SNR is thus:
+$$
+SNR_q = \frac{S^2}{36} \cdot \frac{12 \cdot 2^{2n}}{S^2} = \frac{1}{3} 2^{2n}
+$$
+Which is around $6n - 4.77 \, \mathrm{dB}$ (already in power units), a loss of $4.77 \, \mathrm{dB}$ on the triangle wave.
+
+To increase the $SNR_q$ we think of increasing the number of bits, but this is more expensive and slower.
+In fact, with signals like these, at a certain point there is no more gain in increasing the bit depth of the sampled signal.
+What actually happens in reality is that other sources of noise dominate the gains that can be had by more accurate quantization.
+
+\subsubsection{Estimate of SNR for suboptimal signals}
+
+Let's assume our analog signal is still triangular, but this time over a dynamic range $T$ different than $S$, with $T < S$.
+This means the signal spans $\left[ -\frac{T}{2}, \frac{T}{2} \right]$.
+
+Using the same formulas as before, we get:
+$$
+SNR_q = \frac{T^2}{12} \cdot \frac{12 \cdot 2^{2n}}{S^2} = \frac{T^2}{S^2} 2^{2n}
+$$
+
+Which in $\mathrm{dB}$ is:
+$$
+SNR_q \Big|_\mathrm{dB} = 6n - 20 \log_10 \left( \frac{S}{T} \right) = 6n - 6 \log_2 \frac{S}{T}
+$$
+
+This means we have a loss of $20 \log_10 \left( \frac{S}{T} \right)$ over the optimal value, alternatively expressed as:
+$$
+SNR_q \Big|_\mathrm{dB} = 6(n - t), \quad t = \log_2 \frac{S}{T} \, \left( 2^t = \frac{S}{T} \right)
+$$
+
+What we take from this is that when the input signal has a lower dynamic range than the quantization dynamic range, it is best to use an amplifier to adapt the input signal dynamic range to the quantization dynamic range.
+$$
+V_{out} = G V_{in} + V_{off}
+$$
+where:
+\begin{itemize}
+	\item $G = \frac{S_{out}}{S_{in}} = \frac{V_{outmax} - V_{outmin}}{V_{inmax} - V_{inmin}}$
+	\item $V_{off} = \frac{V_{outmax} + V_{outmin}}{2} - G \frac{V_{inmax} + V_{inmin}}{2}$
+\end{itemize}
+
+\subsection{Sum of SNR}
+
+Let's go over how to compute the resulting $SNR$ given from multiple noise sources with $SNR_i$.
+Let's assume these to all be in $\mathrm{dB}$ (thus remember the logarithms).
+
+For 2 noise sources $N_1$ and $N_2$, we have 2 $SNR$s:
+$$
+\begin{aligned}
+	SNR_1 &= 10\log_{10}\left(\frac{S}{N_{1}}\right) \\
+	SNR_2 &= 10\log_{10}\left(\frac{S}{N_{2}}\right)
+\end{aligned}
+$$
+the total $SNR$ must be:
+$$
+SNR = 10\log_{10}\left(\frac{S}{N_{1}+N_{2}}\right)
+$$
+
+We need a way to:
+\begin{enumerate}
+	\item Go from $\mathrm{dB}$ to linear units, that is inverting the logarithm (easy);
+	\item Computing the $\frac{S}{\sum_i N_i}$ sum from all the different $SNR$s (also easy).
+\end{enumerate}
+
+The first part is just inverting the logarithm:
+$$
+SNR_i = 10\log_{10}\left(\frac{S}{N_{i}}\right) \ \rightarrow \ \frac{P_S}{P_{N_i}} = 10^{SNR_i}{10}
+$$
+
+The second part we do by first inverting the linear $SNR$:
+$$
+\frac{P_{N_i}}{P_S} = 10^{-SNR_i}{10} \implies P_N = \sum_i P_{N_i} = P_S  \sum_i 10^{-SNR_i}{10}
+$$
+
+at this point computing the total $SNR$ is easy:
+$$
+\frac{P_S}{P_N} = \left( \sum_i 10^{-SNR_i}{10} \right)^{-1} 
+$$
+which in $\mathrm{dB}$ is:
+$$
+SNR = -10 \log_{10} \frac{P_S}{P_N} = -10 \log_{10} \sum_i 10^{-SNR_i}{10}
+$$
+
+\subsection{ENOB}
+
+Another metric we are interested in, which is just an alternative expression of SNR, is the \textbf{ENOB} (\textit{Effective Number Of Bits}).
+
+It is computed from the $SNR$:
+$$
+ENOB = \frac{SNR - 1.76}{6}
+$$
+
+Based on all our previous formulas, it includes all noise/error sources.
+It represents the number of actually useful bits of the A/D conversion system.
+It is always less than the number of bits used for quantization (oversampling).
+
+If the major source of error is not quantization, increasing the number of bits used does not significantly increase the ENOB: this means the $SNR$ is dominated by other sources (our point from the last part of 26.0.1, \textit{at a certain point there is no more gain in increasing the bit depth of the sampled signal}).
+
+\subsection{Digital to Analog Conversion}
+
+We can finally move on to designing actual \textit{transfer functions} for \textbf{DAC}s (\textit{Digital Analog Converters}).
+
+The whole idea is dequantization and reconstruction of a sampled signal (which we thoroughly studied so far), from $n_b$ binary wires (as a digital signal) to a single analog wire.
+
+The single wire still shows $M = 2^{n_b}$ possible different levels, so it is still a continous-time discrete signal.
+A low pass filter can the be used to isolate the baseband spectrum (smoothing the signal, eliminating the high frequency images).
+
+A \textbf{transfer function} $A(D)$ is needed to map from any given digital value $D$ expressed on the original $n_b$ bits, to an analog signal.
+This transfer function is ideally a straight line from $0$ to $S$, sampled at points from $0$ to $2^{n_b}$ (the digital signal).
+Ideally all points are vertical stacked with delta $A_d$.
+
+A real DAC shows deviations from the ideal transfer function.
+\begin{itemize}
+	\item We find \textbf{static errors} (linear and non linear) given by constant input: these appear in $A(D)$ (the function of the original value).
+
+		The idea is to find the best linear approximation of the real transfer function, and compare the best linear approximation with the ideal transfer function (minimizing linear errors).
+		We then compare the real transfer function with its best linear approximation, (computing non linear errors);
+	\item We also find \textbf{dynamic errors} by variable input signals. This is transient behavior: they appear in $A(T)$ (the function of time).
+\end{itemize}
+
+\subsubsection{MMSE technique}
+
+The best linear approximation of a DAC's real transfer function can be found using the \textbf{MMSE} (\textit{Minimum Mean Square Error}) technique. We consider a straight line
+\[
+A_{\mathrm{la}} = m_{\mathrm{la}}D + q_{\mathrm{la}},
+\]
+where \(m_{\mathrm{la}}\) and \(q_{\mathrm{la}}\) are the slope and intercept. Given the \(M\) points \(P_i=(D_i,A_i)\) of the real transfer function, the error at each point is
+\[
+\varepsilon_i = A_i - (m_{\mathrm{la}}D_i+q_{\mathrm{la}}).
+\]
+The \textit{Mean Square Error} (\textbf{MSE}) is therefore defined as
+\[
+\varepsilon_{\mathrm{MSE}}(m_{\mathrm{la}},q_{\mathrm{la}})
+= \frac{1}{M}\sum_{i=0}^{M-1}
+\left[A_i-(m_{\mathrm{la}}D_i+q_{\mathrm{la}})\right]^2.
+\]
+By minimizing this function with respect to \(m_{\mathrm{la}}\) and \(q_{\mathrm{la}}\), we obtain the parameters of the best linear approximation. The MSE is a positive, convex paraboloid (a bowl-shaped surface), whose vertex corresponds to the global minimum.
+
+\subsubsection{DAC static linear errors}
+
+Let's start by considering linear errors.
+The idea here is to compare the best linear approximation to the ideal transfer function.
+
+Since we are talking about straight lines, there are only two degrees of freedom:
+\begin{itemize}
+	\item The \textit{offset error} $\varepsilon_o$: intercept of the transfer function with the $y$ axis. If at $D = 0$ we get $A = V_{off}$, then the offset error is:
+		$$
+		\varepsilon_o = V_{off}
+		$$
+	\item The \textit{gain error} $\varepsilon_g$: difference among the ideal slope and the
+		best linear approximation slope. If we have the ideal linear approximation:
+		$$
+A = kD
+		$$
+		and our actual approximation deviates by:
+		$$
+A = k' D
+		$$
+		
+		Then the difference (and thus the gain error) is:
+		$$
+		\Delta k = k' - k \implies \varepsilon_g = \frac{\Delta k}{k}
+		$$
+\end{itemize}
+
+These errors, being linear, can be compensated by gain correction, by adding an amplifier with proper gain.
+The offset can be compensated by adding a constant (a DC offset).
+
+\subsubsection{DAC static non linear errors}
+
+We now compare the real transfer function to the best linear approximation, meaning linear errors are not considered.
+
+Two more factors of error (\textit{non linear error}) exist:
+\begin{itemize}
+	\item \textbf{Integral} non linearity:
+		the maximum deviation of the real transfer function from the best linear approximation. It is a \textit{global} error: it measures the accumulated deviation from linearity across the entire transfer function.;
+
+	\item \textbf{Differential} non linearity:
+		the difference between two consecutive analog values. It is a \textit{local} error: it measures how much each individual DAC step differs from the ideal step.
+
+		If the ideal step per LSB (a fraction of the full reference voltage) is $A_d$, and the actual step for a certain bit (an upper bound is usually given) is $A_d'$, then it is:
+		$$
+			\varepsilon_{dnl} = A_d - A_d'
+		$$
+
+		Note that we at least want:
+		$$
+		\begin{cases}
+			A_d' &< 0 \\
+			\varepsilon_{dnl} = A_d - A_d' > 1 LSB
+		\end{cases}
+		$$
+		otherwise we get \textbf{slope inversion} in the transfer function, which can result in actual errors in the system. 
+\end{itemize}
+
+These are both usually expressed as a fraction of an LSB.
+They cannot be compensated (without changing the actual DAC design).
+They are more along the lines of errors that we observe after fixing the best linear approximation and building an actual design based on it.
+
+\subsubsection{DAC dynamic errors}
+
+The \textbf{settling time} $T_{stl}$ of a DAC, that is the time it takes to the DAC output to reach the new value within a specified error, is never zero.
+It is due to:
+\begin{itemize}
+\item The \textit{Slew Rate} $SR$ of the circuit: this is the maximum instantaneous variation of voltage:
+$$
+SR = \frac{\Delta V}{\Delta t}
+$$
+\item Low pass effects of parasitic capacitances and resistances;
+\item Second order effects, such as scillations.
+\end{itemize}
+
+We encode all of these phenomena in a single value, $T_{stl}$, which gives the time (in the worst case scenario) before our value falls into an acceptable error range.
+
+\par\smallskip
+
+We can also encounter \textbf{glitches}.
+A glitch is a transient that happens when the output takes a widely wrong value, caused by differences in switching delays of various bit.
+
+\subsubsection{Uniform vs Weighted quantities}
+
+We go closer to building an actual \textit{circuit}.
+The general approach is to generate a number of elementary quantities, which can be either of:
+\begin{itemize}
+	\item Uniform Elementary Quantities: each quantity is equal to the others, and corresponds to 1 LSB. These can be expressed as weighted elementary quantities where each quantity has unity weight.
+
+The transfer function is simple:
+$$
+A = D \cdot LSB
+$$
+
+The advantage is that all elementary units are identical, the disadvantage is that we need an exponential number of elementary units on the number of bits;
+	\item Weighted Elementary Quantities: we sum elementary units with different weights, where weights usually correspond to powers of 2 (1, 2, 4, 8, 16, ...).
+Each elementary unit is controlled by the corresponding bit with the same weight in $D$.
+
+The transfer function is more complex:
+$$
+A = \sum \left( 2^i d_i \right) \cdot LSB
+$$
+
+Of course we must impose:
+$$
+\sum_i \frac{d_i}{LSB} = 2^{n_b}
+$$
+The advantage is that the number of elementary units is linear on the number of bits,
+the disadvantage is that the elementary units are all different.
+\end{itemize}
+
+We then sum the elementary quantities based on the input digital signal.
+
+\par\smallskip
+
+After having covered most of the theory, we move on to actual designs.
+
+\subsection{Uniform quantity DAC}
+
+The simplest design is the uniform quantity one.
+With fixed reference voltage $V_R$, the elementary units are voltage drops across identical resistances.
+There are exactly $N$:
+$$
+N = 2^{n_b} - 1
+$$
+of them (we get the full range from $0$ to $V_R$).
+All voltage drops are identical:
+$$
+V_\text{elem} = \frac{R}{(N - 1)R} V_R = \frac{V_R}{N - 1}
+$$
+
+Elementary units are summed by controlling a switch with multiple inputs.
+Controlling signal is the digital input $D$.
+
+We see the switch is drawn as a turning element on a resistive track. we can call this a \textbf{potentiometric DAC}.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/dac_uniform.png}
+\end{center}
+
+\par\medskip
+
+We see an alternative design.
+This is a curret device, where the output is an $I_\text{out}$ instead of a $V_\text{out}$.
+All elementary currents are identical:
+$$
+I_\text{elem} = \frac{V_R}{R}
+$$
+
+This means we have range from $0$ to:
+$$
+I_\text{max} = \frac{V_R}{R} (N - 1)
+$$
+(we need at least one resistance on the output path).
+
+The elementary units are summed by controlling $N - 1$ switches.
+Controlling signal is the digital input $D$ on $n_b$ bits.
+An encoder generates the $N - 1$ signals driving the switches.
+The sum is obtained using Kirchoff's law.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/dac_uniform_i.png}
+\end{center}
+
+\end{document}
