@@ -512,7 +512,7 @@ $$
 V_\text{out} = -I_\text{in} \cdot R_2
 $$
 where $R_2$ is the feedback resistance.
-The resistance, both input and output, is known: isolated node at input, zero resistance at output (in the ideal case).
+The resistance, both input and output, is known to be at zero (in the ideal case).
 
 \subsubsection{DAC circuit errors}
 
@@ -543,10 +543,10 @@ Let's know give a quick rundown of the errors we encounter with these kinds of D
 	$$
 
 The same relative error in different branches causes different errors at the output.
-This has higher effect on MSBs (smaller resistances, same tolerances).
+This has higher effect on LSBs (smaller resistances, same tolerances).
 This gives differential \textit{non linearity} error.
 
-The only way to fix this is to give MSB branches higher precision (lower tolerances).
+The only way to fix this is to give LSB branches higher precision (lower tolerances).
 
 \item The same branch error $B_{ERR}$ appears in uniform networks.
 The resistance value is not ideal, but all branches have the same weight (1 LSB).
@@ -558,5 +558,6 @@ Errors of all branches just sum at the output, giving ntegral non linearity.
 All branches can have the same precision.
 
 \end{itemize}
+
 
 \end{document}

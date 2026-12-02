@@ -1,0 +1,575 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 27-11-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+
+\subsection{Mixed structure DAC}
+
+We saw that uniform DACs have good precision over tolarance, but need an exponential amount of resistors, and that weighted DACs use less resistors which need to be more precise (at the LSBs) in order for the DAC to work properly.
+
+A good tradeff is to use uniform branches for MSBs, and weighted branches for LSBs.
+This way we can have the benefits of both structures, giving simpl(ish) circuits with no need for extra precision on the MSB bits.
+
+We see in the example a 6-bit DAC where:
+\begin{itemize}
+	\item The 2 MSBs have uniform quantities;
+	\item The 4 LSBs have weighted quantities.
+\end{itemize}
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/mix_dac.png}
+\end{center}
+
+\subsubsection{Split structure DAC}
+
+An alternative solution is the \textbf{split structure} DAC.
+In a split structure DAC we have uniform elements, but the uniform quantities are divided in blocks (\textit{split blocks}).
+We may have different weights between split blocks, and thus different weights for each uniform element set.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/split_dac.png}
+\end{center}
+
+\subsubsection{Switch capacitor DAC}
+
+We also see the option of a DAC circuit with a \textbf{switch capacitor}.
+Resistors are expensive in integrated circuits, whereas apacitors are much cheaper.
+
+We can thus design a switched capacitor circuit which emulates a resistor.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/switch_cap.png}
+\end{center}
+
+Switches $S_1$ and $S_2$ are in opposite phases, driven alternatively with period $T$, frequency $f$.
+
+When $S_1$ is closed and $S_2$ is open:
+$$
+Q_1 =C V_1
+$$
+whereas when $S_1$ is open and $S_2$ is closed:
+$$
+Q_2 =C V_2
+$$
+
+The charge difference $\Delta Q$ is the variation of the quantity of charge transferred from $V_1$ to $V_2$:
+$$
+\Delta_Q = Q_1 -Q_2 = C(V_1 - V_2)
+$$
+
+This emulates a resistor with resulting current $I$, as $I$ is the charge transferred from $V_1$ to $V_2$ in a second:
+$$
+I = \frac{\Delta Q}{T} = \frac{C (V_1 - V_2)}{T} = Cf (V_1 - V_2) = \frac{V_1 - V_2}{R_{eq}}
+\implies R_{eq} = \frac{1}{Cf}
+$$
+
+\par\smallskip
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/cap_dac.png}
+\end{center}
+
+The values of the capacitors are:
+\begin{itemize}
+	\item For MSB, high current, low resistance, means high capacitances;
+	\item For LSB, low current high resistance, means low capacitances.
+\end{itemize}
+
+The DAC works in 2 phases:
+\begin{enumerate}
+	\item $S_\text{reset}$ is closed, along with all $S_i$s to allow the capacitors to discharge;
+	\item $S_\text{reset}$ is opened, and the $S_i$s are driven according to D.
+\end{enumerate}
+
+With a transimpedance amplifier at the output, we can convert the resulting current to a voltage.
+
+Of course, the switching nature of these circuits implies some high frequency noise will appear on the analog output.
+We compensate that with output low pass filters.
+
+\subsection{Analog to Digital Conversion}
+
+We now see the other side of things.
+
+First off we want to move from continuous time to discrete time: we employ a \textit{Sample \& Hold} circuit.
+Such a circuit makes sure the analog signal is kept constant during the entire quantization phase.
+This is not identical to the Dirac comb multiplication we saw in theory: the spectrum is altered, but it can be compensated.
+
+When then have to move from continuous values to discrete values, using a certain transfer function, on $n_b$ binary wires.
+This is the core of the \textit{Aalog to Digital Converter} (\textbf{ADC}) circuit itself.
+
+\subsubsection{ADC transfer functions}
+
+The ADC Transfer Function is omputed statically, with constant input, at steady state behavior.
+
+The input is analog, with ynamic range $S$.
+The output is discrete on $M = 2^{n_b}$ values.
+
+
+Thus, the transfer function looks like a staircase,
+where with a constant $A_d$ the steps are aligned (not always the case).
+
+In fact, this is the case of \textit{uniform conversion}.
+
+With a large number $M$ of the steps the sequence becomes a continuous straight line.
+
+\par\smallskip
+
+As with the DAC (see 26.3.1) the ADC transfer function has errors (exactly the same).
+\begin{itemize}
+	\item We find \textbf{static errors} (linear and non linear) given by constant input: these appear in $A(D)$ (the function of the original value).
+
+		The idea is to find the best linear approximation of the real transfer function, and compare the best linear approximation with the ideal transfer function (minimizing linear errors).
+		We then compare the real transfer function with its best linear approximation, (computing non linear errors);
+	\item We also find \textbf{dynamic errors} by variable input signals. This is transient behavior: they appear in $A(T)$ (the function of time).
+\end{itemize}
+
+\par\smallskip
+
+Some differences from DACs.
+Differential non linearity here applies to the amplitude of the analog value steps.
+Weed to give $2^{n_b}$ different data points: often only an upper bound is given.
+The actual step size is $A_d'$: $A_d' \neq A_d$, so there is an error:
+$$
+\varepsilon_{dnl} = A_d - A_d'
+$$
+
+It might happen that $A_d' = 0$: this means there's a \textbf{missing code}, and a given gitial value never appears.
+This is the reason why we don't trust exact values when elaborating inptuts from ADCs.
+
+\par\smallskip
+
+The conversion time $T_\text{conv}$ (the time it takes to the ADC output to be stable after the start of conversion) here also has a significant inverse, $f_\text{conv}$.
+
+In most cases we use SOC/EOC handshakes, where the ADC receives a “Conversion Start” (CS) command, and after $T_\text{conv}$ the ADC raises an “End Of Conversion” (EOC) flag.
+
+The conversion frequency $f_\text{conv}$ is different from the sampling frequency $f_S$: we can constrain the relationship by seeing how it directly affects the sampling period $T_S$.
+It must be that:
+$$
+T_S > T_\text{conv} \ \Leftrightarrow \ f_S < f_\text{conv}
+$$
+Unless a pipeline is used: we must convert each value in time to sample it.
+
+\subsubsection{Tracking rate}
+
+Some ADCs can follow a (slowly) changing analog signal.
+These are caled \textbf{tracking converters}.
+
+The conversion here is continuous: as soon as one sample is obtained, the next conversion is started.
+We don’t need Conversion Start and End Of Conversion signals for handshakes.
+
+The dynamic behavior here is specified by the maximum track rate, which corresponds to a slew rate (we saw it in DACs too at 26.3.5):
+$$
+SR = \frac{dV(t)}{dt}
+$$
+
+\par\smallskip
+
+We now move on to actual ADC circuits.
+
+\subsubsection{Intro to ADC circuits}
+
+We know consider circuits where the input is an analog electrical quantity (voltage or current), and the output is a digital signal: a binary value on $n_b$ wires, with $M = 2^{n_b}$ possible different combinations.
+
+The input is commonly expressed as an integer $D$ from $0$ to $M - 1$.
+
+The circuit should, in principle, compare the input signal to a number of thresholds, identify the interval of the input signal within the input dynamic range, and select the corresponding digital value.
+
+In fact, there are various types of circuits, classified based on:
+\begin{itemize}
+	\item \textbf{Complexity}: the number of comparators in the circuit: better if fewer comparators as it gives cheaper, smaller area;
+	\item \textbf{Conversion time} $T_\text{conv}$ (or conversion rate $f_\text{conv}$, inverse of $T_\text{conv}$. It is better if this is low, as it means the conversion happens at higher sped. The problem is that high speed converters are more complex, and high speed and high resolution are expensive.
+\end{itemize}
+
+There are $2^{n_b} - 1$ possible thresholds.
+Comparators can be implemented using operational amplifiers (tough that's not ideal because of no rail-to-rail operation, specialized ICs exist).
+
+Different techniques differ for the following reasons:
+\begin{itemize}
+	\item Number of thresholds compared concurrently:
+	\begin{itemize}
+	\item All thresholds at once in parallel (Flash)
+	\item One at a time (Tracking, SAR, Residue)
+	\item Multiple at a time (Multibit Residue)
+	\end{itemize}
+	\item Number of samples converted at once:
+	\begin{itemize}
+	\item One at a time (Flash, Tracking, SAR, Residue)
+	\item Several at once (Pipeline)
+	\end{itemize}
+\end{itemize}
+
+To generate thresholds for the comparators we can use a voltage divider with multiple identical resistances (value not critical).
+This is uniform: if we change the ratios, we can get weighed behavoir.
+An alternative is to use a logic circuit and Digital-to-Analog Converters to generate analog thresholds (for example, in SAR converters).
+
+\subsubsection{Flash AD Converter}
+
+The simplest (and fastest) type of ADC converter is the \textbf{flash} converter.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/flash_ad.png}
+\end{center}
+
+The design is the simplest:
+an $n_b$-bit converter divides the input range into $2^{n_b}$ intervals, requiring $2^{n_b}-1$ thresholds to be compared (excluding $0$ and $S$). The comparators produce a thermometric code, which is then converted into the corresponding $n_b$-bit digital output by an encoder. The resulting architecture requires $2^{n_b}-1$ comparators and achieves a conversion time of a single conversion cycle.
+
+\end{document}

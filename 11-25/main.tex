@@ -623,6 +623,8 @@ The whole idea is dequantization and reconstruction of a sampled signal (which w
 The single wire still shows $M = 2^{n_b}$ possible different levels, so it is still a continous-time discrete signal.
 A low pass filter can the be used to isolate the baseband spectrum (smoothing the signal, eliminating the high frequency images).
 
+\subsubsection{DAC transfer functions}
+
 A \textbf{transfer function} $A(D)$ is needed to map from any given digital value $D$ expressed on the original $n_b$ bits, to an analog signal.
 This transfer function is ideally a straight line from $0$ to $S$, sampled at points from $0$ to $2^{n_b}$ (the digital signal).
 Ideally all points are vertical stacked with delta $A_d$.

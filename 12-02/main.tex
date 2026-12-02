@@ -1,0 +1,563 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 02-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+Last time we saw the flash comparator. Altough it is extremely fast (the fastest comparator we can design), the main drawback of this design is the huge amount of comparators needed for non trivial word sizes.
+At 8 bits we already need $2^8 - 1 = 255$ comparators, which is already quite unfeasible; as we go past it we quickly get impossible (or impossibly expensive) designs.
+
+It is, on the other hand, also really convenient with regards to weighted encodings (all thresholds can be moved arbitrarily).
+
+\par\smallskip
+
+Let's look at the encoder.
+It exploits the many don’t care terms that appear in its description,
+as in the thermometric output many input
+configurations are impossible.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/therm_enc.png}
+\end{center}
+
+\par\smallskip
+
+Conversion delay can be estimated as:
+$$
+t_\text{conv} = t_\text{comp} + t_\text{enc}
+$$
+where:
+\begin{itemize}
+	\item $t_\text{comp}$ is the delay of the comparator;
+	\item $t_\text{enc}$ is the delay of the encoder.
+\end{itemize}
+
+\par\smallskip
+
+The error on $V_R$ is as follows: when the eference voltage $V_R$ is higher or lower than
+the ideal value:
+\begin{itemize}
+\item Intervals are larger or smaller than ideal;
+\item Thresholds are not in the ideal position;
+\item We find a gain error.
+\end{itemize}
+
+We can express it as:
+$$
+D = GA, \quad G = \frac{2^{n_b} - 1}{V_R}, \ G' = \frac{2^{n_b} - 1}{V_R'}
+$$
+And thus the relative error:
+$$
+\varepsilon_G = \frac{G' - G}{G} = \frac{V_R - V_R'}{V_R'} = \varepsilon_V 
+$$
+
+So we find that the relative error on gain is proporsional to the opposite relative in reference voltage: it's the opposite, meaning:
+\begin{itemize}
+	\item Higher $V_R$ than needed gives encoded values \textit{lower} than expected, as the thresholds increases;
+	\item Lower $V_R$ than needed gives encoded values \textit{higher} than expected, as the thresholds decreases.
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/flash_err.png}
+\end{center}
+
+In the voltage divider we assume equal resistances. If the value is different from ideal, for all resistances, there are no errors in transfer characteristic (only a different current in voltage divider).
+
+If on the other hand we have resistances with tolerances, we get both:
+\begin{itemize}
+	\item Differential non linearity errors;
+	\item Integral non linearity error.
+\end{itemize}
+
+\subsubsection{Feedback AD Converter}
+
+A more complex but also cheaper design for ADCs involves some kind of feedback in the circuit.
+The input signal to be converted is compared to the output of a DAC, driven by some approximation logic. The DAC produces the threshold for comparison: one at a time, instead of all at once as for a flash converter. Slower, but way cheaper.
+
+The outcome of the comparison guides the approximation logic, which becomes a process iterated a number of times to reach the desired accuracy of the result.
+The logic network modifies $D_A$ till $V_A$ becomes the best feasible approximation of $V_\text{in}$ on $n_b$ bits.
+At the end of the process, the result is latched on
+an output register.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/feedback_adc.png}
+\end{center}
+
+This basic scheme applies to these kinds of ADC designs:
+\begin{itemize}
+	\item Staircase;
+	\item Tracking;
+	\item Integrating;
+	\item Differential;
+	\item Successive Approximation.
+\end{itemize}
+The difference is in the approximation algorithm:
+\begin{itemize}
+\item 1 LSB steps for the staircase, tracking, integrating
+and differential ADCs;
+\item Variable steps (starting from MSB) for the
+successive approximation AD.
+\end{itemize}
+
+The advantage is that there's always one comparator, one DAC, and the approximation logic is small.
+The algorithm does not significantly impact complexity, and can be neglected with respect to the other contributions.
+This makes the total complexity independent of the number of bits.
+
+\par\smallskip
+
+The conversion time is defined as such:
+$$
+t_\text{conv} = t_\text{comp} + t_\text{logic} + t_\text{stl}
+$$
+where:
+\begin{itemize}
+	\item $t_\text{comp}$ is the comparator delay;
+	\item $t_\text{logic}$ is the algorithm execution time, $n_\text{cycles} \cdot t_{ck}$ for an algorithm wich executes in $n_\text{cycles}$ clock cycles;
+	\item $t_\text{stl}$ is the DAC settling time.
+\end{itemize}
+
+\subsubsection{Staircase AD Converter}
+
+In this case the approximation logic is an UP counter.
+The counter cleared at conversion start, and incremented at each conversion cycle, until the DAC output $V_A$ crosses the input $V_{in}$.
+The comparator output, at this point, goes from High to Low, which in turn disables the counter until the next start, and enables the output latch.
+
+The complete dynamic range $S$ explored in $2^{n_b}$ steps.
+The full conversion requires $2^{n_b}$ sequential decisions in the worst case.
+Conversion time is:
+$$
+t_\text{conv} \sim 2^{n_b} \cdot t_{ck}
+$$
+
+which is exponential on the number of bits.
+The complexity is still $O(1)$ (as for all feedback converters), but the conversion time is exponential.
+This is the exact opposite of the flash converter!
+
+\subsubsection{Tracking AD Converter}
+
+Approximation logic is an UP/DOWN counter: we start a new conversion from the previous sample, and keep decrementing or incrementing based on the tracked (target) value.
+It is potentially faster than always starting from 0, if the input signal does not change too rapidly.
+The counter is never cleared: it is incremented or decremented at each conversion cycle.
+\begin{itemize}
+	\item UP if $V_{in} > V_A$;
+	\item DOWN if $V_{in} < V_A$.
+\end{itemize}
+The comparator output drives the UP / DOWN input of the counter, and the converter provides a new output at each cycle.
+
+As the counter keeps tracking, there is no need ofr an output latch:
+$$
+D_{out} = DA
+$$
+The result may or may not be accurate: it depends on the relative Slew Rates of the converter and of the input signal.
+
+Let's analyze it quantitatively.
+The LSB is $1 A_d$:
+$$
+LSB = A_d = \frac{S}{2^{n_b}}
+$$
+If the clock period is $t_{ck}$, the slew rate (being the rate of change of voltage over time) is:
+$$
+SR = \frac{A_d}{t_{ck}} = \frac{S}{2^{n_b}} f_{ck}
+$$
+
+For any given signal the effective slew rate is variable.
+In order for the output value to be correct, we need the input signal to have slew rate less than the converter's:
+$$
+SR_\text{signal} < SR_\text{track} \implies SR_\text{signal} < \frac{S}{2^{n_b}} f_{ck}
+$$
+
+Let's consider a sinusoidal signal.
+$$
+V_{in} = \frac{S}{2} \sin (2 \pi f_{in} t)
+$$
+We can compute the maximum slew rate as the maximum of the derivative (a cosine):
+$$
+SR_{in} = \frac{d V_{in}}{dt} \big|_\text{max} = S \pi f_{\in}
+$$
+
+Now we have a bound on the sinusoid:
+$$
+S \pi f_{in} < \frac{S}{2^{n_b}} f_{ck}, \quad
+\pi f_{in} < \frac{1}{2^{n_b}} f_{ck} \implies
+f_{ck} > 2^{n_b} \pi f_{in}
+$$
+
+\par\smallskip
+
+Let's now cover some characteristics of the tracking converter:
+\begin{itemize}
+	\item For constant input signals ($SR_\text{in} = 0 < SR_\text{track}$), we inevitably get an output alternating between two adjacent values (as the counter has to move UP or DOWN at each clock cycle). This result in \textit{flicker} noise. Note that even the staircase ADC, here, gave a constant output;
+	\item For an input going faster than the tracking slow rate ($SR_\text{in} > SR_\text{track}$), we already said we have \textit{overload}: the output digital signal cannot track the fast input. The complete dynamic range $S$ is only explored in $2^{n_b}$ steps.
+The output may never be correct if the input constantly changes.
+The perfect example is when the input is a square wave: there is extremely high (approximatng infinity) slew rate at transitions, and conversion time is in worst case:
+$$
+t_\text{conv} = 2^{n_b} \cdot t_{ck}
+$$
+This means that no matter what, a tracking converter is exponential on the number of bits (same as a staircase one). If we don't want to see artifacts, we can sample and hold the input, and put a register at the output: this just makes into basically a staircase ADC.
+	\item To detect overload we can check when the counter counts in the same direction for several cycles, and the output of the comparator is constant.
+Counting in the same direction for several cycles is not sufficient: the input signal may be increasing or decreasing monotonically, but with an acceptable slew rate.
+The output of the comparator shows transitions when $V_A$
+crosses the input signal $V_\text{in}$.
+In case of overload, we can count up or down by more than 1 LSB in a clock cycle, at the risk of overshooting the input signal.
+We then go back to 1 LSB steps once overload is finished.
+\end{itemize}
+
+\end{document}
