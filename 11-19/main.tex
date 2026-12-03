@@ -373,7 +373,7 @@ We ended with a discussion on aliasing given from real signals sampled at discre
 
 We know the Fourier transform of the Dirac comb is:
 $$
-\Psi(t) = \mathcal{F} \left( \psi(t) = \sum_{m=-\infty}^{\infty} \delta(t - m T_s) \right) = \frac{1}{T_s} \sum_{m = -\infty}^{\infty} \delta(t - m \frac{1}{T_s})
+	\Psi(t) = \mathcal{F} \left( \psi(t) = \sum_{m=-\infty}^{\infty} \delta(t - m T_s) \right) = \frac{1}{T_s} \sum_{m = -\infty}^{\infty} \delta(t - m \frac{1}{T_s})
 $$
 with $f_s = \frac{1}{T_S}$ (sampling frequency and period).
 
@@ -385,7 +385,7 @@ Any real signal can be \textbf{bandlimited} in $f_B$, where $f_B$ is the maximum
 
 Sampling the signal means multiplying by $\psi(t)$, which in the Fourier domain is convolution, thus:
 $$
-X_S(f) = X(f) \circledast \frac{1}{T_s} \sum_{m = -\infty}^{\infty} \delta(t - m \frac{1}{T_s}) =  \frac{1}{T_s} \sum_{m = -\infty}^{\infty} X(t - m \frac{1}{T_s})
+	X_S(f) = X(f) \circledast \frac{1}{T_s} \sum_{m = -\infty}^{\infty} \delta(t - m \frac{1}{T_s}) =  \frac{1}{T_s} \sum_{m = -\infty}^{\infty} X(t - m \frac{1}{T_s})
 $$
 
 What we see is that the sampled signal power spectrum has infinite non overlapping replicas of the original signal power spectrum.
@@ -395,7 +395,7 @@ In these conditions, sampling does not introduce any loss of information or nois
 
 The condition is of curse that the replicas (also sometimes called \textit{images}) don't overlap: this is the Nyquist-Shannon condition:
 $$
-f_S \geq 2 f_B
+	f_S \geq 2 f_B
 $$
 
 \begin{center}
@@ -404,11 +404,11 @@ $$
 
 Thus the usual condition for non overlapping replicas:
 $$
-f_S - f_B > f_B \implies f_S > 2 f_B
+	f_S - f_B > f_B \implies f_S > 2 f_B
 $$
 with:
 $$
-f_{S\text{min}} = 2 f_B
+	f_{S\text{min}} = 2 f_B
 $$
 also known as the \textbf{Nyquist} frequency.
 
@@ -418,13 +418,13 @@ We find 2 problems with this approach:
 \begin{enumerate}
 	\item According to the \textit{Paley–Wiener Theorem}, a signal limited in bandwidth is infinite in time and vice versa. This is easily demonstrated by taking a known signal: the $\mathrm{rect}(t)$ function is limited in time, but infinite in spectrum as its transform is the $\mathrm{sinc}(f)$ function. Opposite, because of the duality of the Fourier transform, a bandlimited signal ($\mathrm{rect}(f)$ at its simplest case) has an infinite bandwidth ($\mathrm{sinc}(t)$ in this case).
 
-This means that perfect sampling is not feasible in practice: all real signals have infinite bandwidth, although some have very small content above a certain frequency.
-It is then impossible to have $f_S > 2 f_B$, as the Nyquist frequency blows up to infinity.
+	      This means that perfect sampling is not feasible in practice: all real signals have infinite bandwidth, although some have very small content above a certain frequency.
+	      It is then impossible to have $f_S > 2 f_B$, as the Nyquist frequency blows up to infinity.
 
-The result is that all sampled signal show some degree of aliasing: replicas overlap, cannot isolate the original signal spectrum to recover it perfectly.
-Noise is introduced, and thus we experience a loss of information (sampling \textit{aliasing} becomes an actual measurable error in the otherwise perfectly recoverable signal);
+	      The result is that all sampled signal show some degree of aliasing: replicas overlap, cannot isolate the original signal spectrum to recover it perfectly.
+	      Noise is introduced, and thus we experience a loss of information (sampling \textit{aliasing} becomes an actual measurable error in the otherwise perfectly recoverable signal);
 
-\item An ideal low pass filter for reconstruction doesn’t exist. Many approximations (some really good) exist.
+	\item An ideal low pass filter for reconstruction doesn’t exist. Many approximations (some really good) exist.
 \end{enumerate}
 
 All of this is quite bad as aliasing makes the spectrum of the original signal unrecoverable from the sampled signal, even when using an ideal reconstruction filter (which we also said doesn't exist).
@@ -456,7 +456,7 @@ This is the opposite from what we said a while ago: it's true that a low-pass fi
 
 Another heuristic: usually the ideal sampling frequency is 2 to 5 times the Nyquist frequency, meaning:
 $$
-f_S = k \cdot f_{Ny} = 2 k f_B, \quad f_{Ny} = 2 f_B \ \text{(Nyquist)} 
+	f_S = k \cdot f_{Ny} = 2 k f_B, \quad f_{Ny} = 2 f_B \ \text{(Nyquist)}
 $$
 
 This is a first step to make sure the tails of the images are further apart in the sampled signal spectrum.
@@ -470,8 +470,8 @@ The higher the attenuation, the lower the noise: to achieve this we:
 
 This is not for free:
 \begin{itemize}
-\item The higher the number of poles, the higher the costs;
-\item The higher the sampling frequency, the higher the costs.
+	\item The higher the number of poles, the higher the costs;
+	\item The higher the sampling frequency, the higher the costs.
 \end{itemize}
 
 We need to find a tradeof.
@@ -488,17 +488,17 @@ This is the case where an anti-aliasing filter isn't useful, it's required.
 
 Let's have a simple $n$-pole low pass filter:
 $$
-AA(s) = \frac{1}{ \left( 1 + \frac{s}{\omega_C} \right)^{n_\text{poles}} }, \quad \omega_C = 2 \pi f_C
+	AA(s) = \frac{1}{ \left( 1 + \frac{s}{\omega_C} \right)^{n_\text{poles}} }, \quad \omega_C = 2 \pi f_C
 $$
 
 The magnitude response of this, on $j \omega$ (complex axis only), is:
 $$
-|AA(j \omega)| = \frac{1}{\sqrt{ \left( 1 + \frac{\omega^2}{\omega_C^2} \right)^{n_\text{poles}} }} = \left( 1 + \frac{\omega^2}{\omega_C^2} \right)^{- \frac{n_\text{poles}}{2} }
+	|AA(j \omega)| = \frac{1}{\sqrt{ \left( 1 + \frac{\omega^2}{\omega_C^2} \right)^{n_\text{poles}} }} = \left( 1 + \frac{\omega^2}{\omega_C^2} \right)^{- \frac{n_\text{poles}}{2} }
 $$
 
 When $f >> f_C$ (thus $\omega >> \omega_C$), the magnitude response becomes:
 $$
-|AA(j \omega)| \approx \left( \frac{\omega^2}{\omega_C^2} \right)^{-n_\text{poles}} = \left( \frac{f^2}{f_C^2} \right)^{-n_\text{poles}}
+	|AA(j \omega)| \approx \left( \frac{\omega^2}{\omega_C^2} \right)^{-n_\text{poles}} = \left( \frac{f^2}{f_C^2} \right)^{-n_\text{poles}}
 $$
 
 \par\smallskip
@@ -509,18 +509,18 @@ The attenuation, as we said, is $n_\text{poles} \cdot 20 \, \mathrm{dB}/\text{de
 
 Using the same approximation from above, at frequency $f >> f_C$ the magnitude of $X_{AA}(f)$ is approximately:
 $$
-|X_{AA}(j \omega)| = |X(j \omega)| \cdot | AA(j \omega) | \approx M \left( \frac{f^2}{f_C^2} \right)^{-n_\text{poles}}
+	|X_{AA}(j \omega)| = |X(j \omega)| \cdot | AA(j \omega) | \approx M \left( \frac{f^2}{f_C^2} \right)^{-n_\text{poles}}
 $$
 
 Now we want the point at $f = f_S - f_B$. The image appears at $f_S$, after filtering near $f_C$ the bandwidth is $f_B$: $f = f_S - f_B$ is the \textit{tail} where the next image first meets the baseband.
 
 Computing:
 $$
-|X_{AA}(f_S - f_B)| = M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} = \frac{M}{A}
+	|X_{AA}(f_S - f_B)| = M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} = \frac{M}{A}
 $$
 with:
 $$
-A  = \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}}
+	A  = \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}}
 $$
 the attenuation due to the filter at frequency $f = f_S - f_B$.
 
@@ -536,14 +536,14 @@ et this noise contribution be of magnitude $N$ - what is the value of $N$?
 Well, we got pretty close earlier.
 If, as we said, the greater contribution is due to the first replica ($m = 1$) at frequency $f_B$, then the magnitude $N$ of the first replica at frequency $f_B$ is equal to the magnitude of the spectrum $X_{AA}(f)$ of the filtered signal $x_{AA}(t)$ at frequency $f_S - f_B$ (the tail we just computed).
 $$
-N = |X_{AA}(f_S - f_B)| = M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} = \frac{M}{A}
+	N = |X_{AA}(f_S - f_B)| = M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} = \frac{M}{A}
 $$
 
 Let’s assume the magnitude of the spectrum of the filtered signal $x_{AA}(t)$ at frequency $f_B$ is exactly $M$. This is optimistic: it may be different, depending on the kind of anti-aliasing filter and its cut-off frequency $f_C$.
 
 We can finally compute the SNR:
 $$
-SNR_a = \frac{M}{N} = \frac{M}{ M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} } = \left( \frac{f_S - f_B}{f_C} \right)^{n_\text{poles}}
+	SNR_a = \frac{M}{N} = \frac{M}{ M \left( \frac{f_S - f_B}{f_C} \right)^{-n_\text{poles}} } = \left( \frac{f_S - f_B}{f_C} \right)^{n_\text{poles}}
 $$
 
 The value is in linear scale.
@@ -556,12 +556,12 @@ It's just what we expected from the theory.
 
 Let's take this in $\mathrm{dB}$.
 $$
-SNR_a \Big|_\mathrm{dB} = 20 \log_{10} SNR_a = 20 \log_{10} \left( \frac{f_S - f_B}{f_C} \right)^{n_\text{poles}} =  20 n_\text{poles} \log_{10} \left( \frac{f_S - f_B}{f_C} \right)
+	SNR_a \Big|_\mathrm{dB} = 20 \log_{10} SNR_a = 20 \log_{10} \left( \frac{f_S - f_B}{f_C} \right)^{n_\text{poles}} =  20 n_\text{poles} \log_{10} \left( \frac{f_S - f_B}{f_C} \right)
 $$
 
 Actually, the last term is the the number of decades between the tail edge and the cutoff frequency, that is the attenuation of the filter on the tail:
 $$
-n_C = \frac{f_S - f_B}{f_C}, \quad SNR_a \Big|_\mathrm{dB} 20 n_\text{poles} n_C
+	n_C = \frac{f_S - f_B}{f_C}, \quad SNR_a \Big|_\mathrm{dB} 20 n_\text{poles} n_C
 $$
 
 Again, same result. To increase $SNR_a \Big|_\mathrm{dB}$:

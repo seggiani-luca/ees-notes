@@ -1,0 +1,662 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 03-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+\subsubsection{Successive Approximation Register AD Converter}
+
+We can finally try and do the smart thing and use binary search.
+A SAR register fills in each bit, from MSB to LSB, one at a time.
+What happens in practice is that we divide the input dynamic range in two halves, and detect (via the comparator)where the input signal belongs:
+\begin{itemize}
+	\item Bottom half ($V_A > V_{in}$) $MSB = 0$;
+	\item Upper half ($V_A < V_{in}$) $MSB = 1$.
+\end{itemize}
+By iterating over all required number of bits we effectivelly follow a binary decision tree.
+The number of sequential decisions is linear on the number of bits, and the comparator complexity is the same as any feedback ADC: we could have done a lot better before!
+
+\subsubsection{Residue AD Converter}
+
+The SAR is a promising architecture because it gives a good tradeoff between time and complexity.
+The SAR effectively implements a loop of $n_b$ iterations.
+A way we can try speeding it up is to unroll the loop in logic, that is checking all bits in parallel.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/residue_adc.png}
+\end{center}
+
+We use a different threshold for each bit, and compare each bit in parallel.
+From the top down:
+\begin{itemize}
+	\item We check the signal against $\frac{S}{2}$, and get the MSB;
+	\item We then convert what we found to analog, and compare again. Here the threshold must be, depending on what the MSB is, $\frac{S}{4}$ (if $MSB = 0$) or $3 \frac{S}{4}$ (if $MSB = 1$);
+	\item We convert again, this time using the two most significant bits for comparison, and values ranging from $\frac{S}{8}$ to $7\frac{S}{8}$
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/residue_maths.png}
+\end{center}
+
+There are $n_b$ single bit stages in the sequence, and we have to check each one in order, giving complexity equal to the worst case of the SAR, in both dimensions.
+The fact that performance, depending on the propagation between bit stages, is still linear, means we failed (we still have the total conversion time of a SAR converter).
+
+\subsubsection{Subranging AD Converter}
+
+By observing the residue ADC thresholds we can find and exploit a pattern, which leads us to designing the \textbf{subranging} AD converter.
+
+The idea is that, in the general case we can express the residues $R_i$:
+\[
+	\begin{cases}
+		R_{n_b} = \frac{V_{in}}{2} \\
+		R_i = 2 R_{i + 1} - \frac{S}{2} d_i, \quad i \in [0, n_b - 1]
+	\end{cases}
+\]
+This means that, to reduce the residue at each step, the condition becomes:
+$$
+	2 R_{i + 1} > \frac{S}{2} \ ? \
+	\begin{cases}
+		d_i \leftarrow 1 \ \text{on true}  \\
+		d_i \leftarrow 0 \ \text{on false} \\
+	\end{cases}
+$$
+
+The quantity $_i$; as we said, is the Residue for bit $d_i$, thatis the difference between $V_{in}$ and its approximation on $n_b - i$ bits.
+Each residue is amplified to the full range $S$, because each residue in the chain is multiplied by 2 to fill the input range of the following stage.
+
+We turn these definitions into a circuit, in a technique is also known as Subranging AD Converter:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/subranging_adc.png}
+\end{center}
+
+An additional optimization is given by noting that the comparator is effectively a 1-bit ADC, so we can rewrite the circuit as:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/subranging_adc2.png}
+\end{center}
+
+A 1-bit ADC is a single comparator, and the adder/subtractor and the amplifier can be merged into a single block (a single operational amplifier).
+Sinch each stage is identical we have a modular design, easy to extend to any number of bits.
+The complexity becomes linear on the number of bits, and the conversion time is also linear on the number of bits.
+
+\par\smallskip
+
+For delays, here we can characterize them as:
+$$
+	t_\text{stage} = t_{ADC} + t_{DAC} = t_\text{flash} + t_\text{settle}
+$$
+which is similar to one cycle of the SAR converter.
+Note that the last stage (LSB) need not include $t_\text{settle}$, as we don't need residue feedback on the last bit.
+
+Since the stages are sequential, the total delay is the sum of all delays:
+$$
+	t_\text{conv} = (n_b - 1) (t_\text{flash} + t_\text{settle}) + t_\text{flash}
+	= n_b t_\text{flash} + (n_b - 1) t_\text{settle}
+$$
+
+\par\smallskip
+
+This type of ADC is easy to convert to symmetric:
+the ADC should also have a symmetric input dynamic range,
+so we can have the DAC produce:
+\begin{itemize}
+	\item $-\frac{S}{4}$ if the input is 0;
+	\item $\frac{S}{4}$ if the input is 1.
+\end{itemize}
+
+The residue is between $-\frac{S}{4}$ and $\frac{S}{4}$.
+When amplified by 2, the input to next stage has
+a symmetric dynamic range between $-\frac{S}{2}$ and $\frac{S}{2}$.
+
+The adder/subtractor and/or the amplifier may change
+the dynamic range if needed.
+
+\par\smallskip
+
+Note that any error in residue evaluation is
+propagated to the following stages.
+The residue must be evaluated with a resolution
+corresponding to the residual bit number, infleuncing ADC and DAC precision.
+
+\par\smallskip
+
+To summarize, all these designs we've seen have
+better complexity with respect to a Flash
+AD Converter, but worse conversion time due to the
+sequential decisions.
+They also have woorse complexity with respect to a SAR
+AD Converter.
+
+Why did they study them? because they are a starting point for other architectures, which will hopefully perform better.
+
+\subsubsection{Multibit Residue AD Converter}
+
+The breakthrough is this: the residue can be evaluated on multiple bits in a single stage, meaning multiple thresholds compared at each stage.
+The extreme case is the full Flash converter, which compares all thresholds at once.
+The previous example, instead, compares one threshold in each stage.
+
+Each stage $j$ can evaluate $q_j$ bits.
+Stages are not necessarily identical.
+Comparators are replaced by a $q_j$-bit ADC, and the residue approximation is built using a $q_j$-bit DAC.
+The amplifier gain to have this work is $2 q_j$.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/multibit_adc.png}
+\end{center}
+
+The design can be generalized on any number on stages on any bits, as long as the total sum of bits is $n_b$.
+In general, a $K$ stages residue converter with $q_j$ bits per stage has:
+\begin{itemize}
+	\item Complexity $O\left( \frac{n_b}{q_j} \cdot 2^{q_j} \right)$;
+	\item Conversion time $O(\left( \frac{n_b}{q_j} \right)$.
+\end{itemize}
+
+\subsubsection{Parallel AD Converter}
+
+For now we always considered sequential converters, but we can just as well design \textbf{parallel} converters.
+An idea is to process multiple samples at the same time, to increase the effective conversion frequency.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/parallel_adc.png}
+\end{center}
+
+This is the \textbf{time-interleaved} ADC.
+We have $U$ conversion chains on the same input signal, each including a Sample\&Hold and an AD Converter on $n_b$ bits.
+We switch from one chain to the next while conversion is still going on:
+\begin{itemize}
+	\item
+	      The switching rate is faster than conversion rate;
+	\item
+	      It corresponds to sampling rate.
+\end{itemize}
+A multiplexer working at the switching rate selects the output.
+Conversion latency equal to the latency of a single chain.
+
+This way we have that:
+\begin{itemize}
+	\item
+	      Throughput is $U$ times better than the reciprocal of latency;
+	\item
+	      Complexity is $U$ times worse than a single chain.
+\end{itemize}
+
+As expected.
+
+\subsubsection{Pipelined AD Converter}
+
+A way to improve throughput (but not latency) of any device is \textit{pipelining}.
+The residue design of the ADC can be easily pipelined by introducing sample and hold elements between each bit stage.
+The sample and hold is to be driven at sampling frequency, so that each stage gets the sampled value from the stage before.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/pipeline_residue.png}
+\end{center}
+
+Each stage works on independent chunks of analog information, that is the residues from different samples.
+Decisions on different bits can be taken concurrently.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/res_vs_pipe.png}
+\end{center}
+
+The counterside is that the digital outputs in a given instant apply to different samples: we need to reconstruct a full sample in the digital domain.
+We see this in the figure the first bit (MSB) of a given converted word comes first, and then at time intervals following that all the rest of the bits come, while the previous stages move to bits of following words.
+For this we can use delay lines (chains of Flip-Flops) of different length on the various outputs.
+
+Aside from this, all stages are identical, giving a nice modular design which can be extended to any number of bits.
+
+\par\smallskip
+
+Let's compare the residue ADC to the pipeline ADC in terms of delay and throughput (rate):
+\begin{itemize}
+	\item For the \textbf{residue ADC} we have a stage delay of:
+	      $$
+		      t_\text{stage} = t_\text{comp} + t_\text{DAC}
+	      $$
+	      giving a total delay per word of:
+	      $$
+		      t_\text{res} = t_\text{stage} \cdot n_b
+	      $$
+
+	      The maximum conversion rate is thus fixed at:
+	      $$
+		      f_\text{conv} = \frac{1}{t_\text{stage} \cdot n_b}
+	      $$
+
+	\item For the \textbf{pipeline ADC} we have the same stage delay, actually with a slight acquisition overhead (we will write it down then forget about it):
+	      $$
+		      t_\text{stage} = t_\text{comp} + t_\text{DAC} + t_{oh}
+	      $$
+
+	      The total delay is the same as the residue ADC:
+	      $$
+		      t_\text{res} = t_\text{stage} \cdot n_b
+	      $$
+
+	      The interesting thing is the conversion rate (throughput). The acquisition sample\&holds are fired with period $t_\text{stage}$ (every time a stage is ready), meaning throughput is:
+	      $$
+		      f_\text{conv} = \frac{1}{t_\text{stage}}
+	      $$
+
+	      $n_b$ times better than the residue ADC: here's our gain!
+
+\end{itemize}
+
+Pipeline ADCs can be heterogeneous in structure.
+If Flash ADCs are used throughout, each stage has approximately the same delay, independently of the number of bits converted per stage, resulting in an overall conversion time of one clock cycle. However, stages can also employ different architectures and resolutions: Flash ADCs offer high speed at the cost of greater complexity, while SAR ADCs are simpler but slower. In mixed implementations, the overall conversion rate is limited by the slowest stage; therefore, stages should be balanced to achieve similar conversion delays.
+
+\subsubsection{Other converters}
+
+Let's now cover other types of converters.
+
+The \textbf{tracking converter} was promising because it could potentially be $O(1)$ in conversion time.
+
+We realize that the tracking converter is a differential converter: the serial bit flow from the comparator output represents the sign of $V_{in} - V_A$, that is the difference between the urrent value and the previous value.
+In the digital domain this is a binary value:
+\begin{itemize}
+	\item Logic 1: the current value is higher than the previous one;
+	\item Logic 0: the current value is lower than the previous on.
+\end{itemize}
+
+We extend the design of the tracking converter to reconstruct (effectively quantizing) the signal after conversion.
+
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/tracking_quant.png}
+\end{center}
+
+We see that all we need is a counter, acting as an integrator, on $n_b$, driven by the current delta from the tracking converter.
+Since we are effectively derivating and integrating, this circuit is equivalent to:
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/tracking_quant1.png}
+\end{center}
+
+The sequence Up/Down Counter and DAC can be replaced by an integrator, which is an OP-amp analog circuit.
+The digital output $D(t)$ becomes a sequence of positive or negative pulses, otherwise the signal is 0.
+These pulses are integrated, and the integrator output makes a positive or negative step of amplitude $\gamma$.
+The value $\gamma$ plays the same role as the value $A_d$ in a Tracking AD Converter.
+The pulse rate is $f_{ck} = \frac{1}{T_{ck}}$.
+The frequency $f_{ck}$ is the one that drives the switch SW: it corresponds to the sampling frequency.
+
+We can also characterize the slew rate now, as:
+$$
+	SR_\Delta = \frac{\gamma}{T_{ck}}
+$$
+
+What we built is called a \textbf{delta converter}.
+Its dynamic range is characterized as follows:
+\begin{itemize}
+	\item The minimum detected input signal is:
+	      $$
+		      V_{min} = \frac{\gamma}{2}
+	      $$
+	      at which we get idle noise;
+	\item The maximum input signal slew rate is:
+	      $$
+		      SR_\text{max} =  \frac{\gamma}{T_{ck}}
+	      $$
+\end{itemize}
+
+This means we have a limit in our dynamic range, and actually on the amplitude of the input signal:
+$$
+	\frac{\gamma}{2} < V_P < \frac{\gamma}{\omega T_{ck}}
+$$
+where $\omega$ is the pulse of, say, a sine wave at the input ($\omega V_P$ is the maximum of the derivative).
+
+\end{document}

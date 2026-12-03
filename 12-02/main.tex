@@ -382,7 +382,7 @@ configurations are impossible.
 
 Conversion delay can be estimated as:
 $$
-t_\text{conv} = t_\text{comp} + t_\text{enc}
+	t_\text{conv} = t_\text{comp} + t_\text{enc}
 $$
 where:
 \begin{itemize}
@@ -395,18 +395,18 @@ where:
 The error on $V_R$ is as follows: when the eference voltage $V_R$ is higher or lower than
 the ideal value:
 \begin{itemize}
-\item Intervals are larger or smaller than ideal;
-\item Thresholds are not in the ideal position;
-\item We find a gain error.
+	\item Intervals are larger or smaller than ideal;
+	\item Thresholds are not in the ideal position;
+	\item We find a gain error.
 \end{itemize}
 
 We can express it as:
 $$
-D = GA, \quad G = \frac{2^{n_b} - 1}{V_R}, \ G' = \frac{2^{n_b} - 1}{V_R'}
+	D = GA, \quad G = \frac{2^{n_b} - 1}{V_R}, \ G' = \frac{2^{n_b} - 1}{V_R'}
 $$
 And thus the relative error:
 $$
-\varepsilon_G = \frac{G' - G}{G} = \frac{V_R - V_R'}{V_R'} = \varepsilon_V 
+	\varepsilon_G = \frac{G' - G}{G} = \frac{V_R - V_R'}{V_R'} = \varepsilon_V
 $$
 
 So we find that the relative error on gain is proporsional to the opposite relative in reference voltage: it's the opposite, meaning:
@@ -451,10 +451,10 @@ This basic scheme applies to these kinds of ADC designs:
 \end{itemize}
 The difference is in the approximation algorithm:
 \begin{itemize}
-\item 1 LSB steps for the staircase, tracking, integrating
-and differential ADCs;
-\item Variable steps (starting from MSB) for the
-successive approximation AD.
+	\item 1 LSB steps for the staircase, tracking, integrating
+	      and differential ADCs;
+	\item Variable steps (starting from MSB) for the
+	      successive approximation AD.
 \end{itemize}
 
 The advantage is that there's always one comparator, one DAC, and the approximation logic is small.
@@ -465,7 +465,7 @@ This makes the total complexity independent of the number of bits.
 
 The conversion time is defined as such:
 $$
-t_\text{conv} = t_\text{comp} + t_\text{logic} + t_\text{stl}
+	t_\text{conv} = t_\text{comp} + t_\text{logic} + t_\text{stl}
 $$
 where:
 \begin{itemize}
@@ -484,7 +484,7 @@ The complete dynamic range $S$ explored in $2^{n_b}$ steps.
 The full conversion requires $2^{n_b}$ sequential decisions in the worst case.
 Conversion time is:
 $$
-t_\text{conv} \sim 2^{n_b} \cdot t_{ck}
+	t_\text{conv} \sim 2^{n_b} \cdot t_{ck}
 $$
 
 which is exponential on the number of bits.
@@ -504,40 +504,40 @@ The comparator output drives the UP / DOWN input of the counter, and the convert
 
 As the counter keeps tracking, there is no need ofr an output latch:
 $$
-D_{out} = DA
+	D_{out} = DA
 $$
 The result may or may not be accurate: it depends on the relative Slew Rates of the converter and of the input signal.
 
 Let's analyze it quantitatively.
 The LSB is $1 A_d$:
 $$
-LSB = A_d = \frac{S}{2^{n_b}}
+	LSB = A_d = \frac{S}{2^{n_b}}
 $$
 If the clock period is $t_{ck}$, the slew rate (being the rate of change of voltage over time) is:
 $$
-SR = \frac{A_d}{t_{ck}} = \frac{S}{2^{n_b}} f_{ck}
+	SR = \frac{A_d}{t_{ck}} = \frac{S}{2^{n_b}} f_{ck}
 $$
 
 For any given signal the effective slew rate is variable.
 In order for the output value to be correct, we need the input signal to have slew rate less than the converter's:
 $$
-SR_\text{signal} < SR_\text{track} \implies SR_\text{signal} < \frac{S}{2^{n_b}} f_{ck}
+	SR_\text{signal} < SR_\text{track} \implies SR_\text{signal} < \frac{S}{2^{n_b}} f_{ck}
 $$
 
 Let's consider a sinusoidal signal.
 $$
-V_{in} = \frac{S}{2} \sin (2 \pi f_{in} t)
+	V_{in} = \frac{S}{2} \sin (2 \pi f_{in} t)
 $$
 We can compute the maximum slew rate as the maximum of the derivative (a cosine):
 $$
-SR_{in} = \frac{d V_{in}}{dt} \big|_\text{max} = S \pi f_{\in}
+	SR_{in} = \frac{d V_{in}}{dt} \big|_\text{max} = S \pi f_{\in}
 $$
 
 Now we have a bound on the sinusoid:
 $$
-S \pi f_{in} < \frac{S}{2^{n_b}} f_{ck}, \quad
-\pi f_{in} < \frac{1}{2^{n_b}} f_{ck} \implies
-f_{ck} > 2^{n_b} \pi f_{in}
+	S \pi f_{in} < \frac{S}{2^{n_b}} f_{ck}, \quad
+	\pi f_{in} < \frac{1}{2^{n_b}} f_{ck} \implies
+	f_{ck} > 2^{n_b} \pi f_{in}
 $$
 
 \par\smallskip
@@ -546,18 +546,18 @@ Let's now cover some characteristics of the tracking converter:
 \begin{itemize}
 	\item For constant input signals ($SR_\text{in} = 0 < SR_\text{track}$), we inevitably get an output alternating between two adjacent values (as the counter has to move UP or DOWN at each clock cycle). This result in \textit{flicker} noise. Note that even the staircase ADC, here, gave a constant output;
 	\item For an input going faster than the tracking slow rate ($SR_\text{in} > SR_\text{track}$), we already said we have \textit{overload}: the output digital signal cannot track the fast input. The complete dynamic range $S$ is only explored in $2^{n_b}$ steps.
-The output may never be correct if the input constantly changes.
-The perfect example is when the input is a square wave: there is extremely high (approximatng infinity) slew rate at transitions, and conversion time is in worst case:
-$$
-t_\text{conv} = 2^{n_b} \cdot t_{ck}
-$$
-This means that no matter what, a tracking converter is exponential on the number of bits (same as a staircase one). If we don't want to see artifacts, we can sample and hold the input, and put a register at the output: this just makes into basically a staircase ADC.
+	      The output may never be correct if the input constantly changes.
+	      The perfect example is when the input is a square wave: there is extremely high (approximatng infinity) slew rate at transitions, and conversion time is in worst case:
+	      $$
+		      t_\text{conv} = 2^{n_b} \cdot t_{ck}
+	      $$
+	      This means that no matter what, a tracking converter is exponential on the number of bits (same as a staircase one). If we don't want to see artifacts, we can sample and hold the input, and put a register at the output: this just makes into basically a staircase ADC.
 	\item To detect overload we can check when the counter counts in the same direction for several cycles, and the output of the comparator is constant.
-Counting in the same direction for several cycles is not sufficient: the input signal may be increasing or decreasing monotonically, but with an acceptable slew rate.
-The output of the comparator shows transitions when $V_A$
-crosses the input signal $V_\text{in}$.
-In case of overload, we can count up or down by more than 1 LSB in a clock cycle, at the risk of overshooting the input signal.
-We then go back to 1 LSB steps once overload is finished.
+	      Counting in the same direction for several cycles is not sufficient: the input signal may be increasing or decreasing monotonically, but with an acceptable slew rate.
+	      The output of the comparator shows transitions when $V_A$
+	      crosses the input signal $V_\text{in}$.
+	      In case of overload, we can count up or down by more than 1 LSB in a clock cycle, at the risk of overshooting the input signal.
+	      We then go back to 1 LSB steps once overload is finished.
 \end{itemize}
 
 \end{document}

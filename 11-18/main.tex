@@ -377,10 +377,10 @@ It typically contains Address, Data, Control (chip select, read and write enable
 
 This means that transaction happen in bus cycle phases:
 \begin{itemize}
-\item Arbitration (A)
-\item Addressing (or indexing, I)
-\item Transmission (or data, D)
-\item Acknowledge (K) (optional)
+	\item Arbitration (A)
+	\item Addressing (or indexing, I)
+	\item Transmission (or data, D)
+	\item Acknowledge (K) (optional)
 \end{itemize}
 
 Without a \textbf{pipeline}, all phases happen in sequence, giving a latency of $3T$ and a throughput of $\frac{1}{3T}$.
@@ -413,7 +413,7 @@ The AHB is usually used for the local bus, with the APBs serving peripherals.
 	\includegraphics[scale=0.23]{../figures/amba.png}
 \end{center}
 
-There is a \textit{bridge} to connect the AHB with an APB. 
+There is a \textit{bridge} to connect the AHB with an APB.
 
 There is also an \textbf{arbiter} on AHB for multi-master, and a shared address \textbf{decoder}.
 
@@ -444,7 +444,7 @@ These are multiplexed between masters and slaves:
 	\item The HADDR is multiplexed by the arbiter, based on separate grant/request lines on the masters;
 	\item The HWDATA is multiplexed the same way;
 	\item The HRDATA is multiplexed from the slaves, based on the address decoder.
-		This is driven by the HADDR line (more specifically, by the high bits of the address, the low bits are still needed by each slave peripheral to distinguish internal registers).
+	      This is driven by the HADDR line (more specifically, by the high bits of the address, the low bits are still needed by each slave peripheral to distinguish internal registers).
 \end{itemize}
 
 \par\smallskip
@@ -455,14 +455,14 @@ Let's now see a couple of transactions on the AMBA bus.
 
 This is a read or write transaction from a master to a slave.
 \begin{itemize}
-	\item 
-Master generates HADDR, Control and HWDATA;
 	\item
-Slave generates HREADY and HRDATA;
+	      Master generates HADDR, Control and HWDATA;
 	\item
-When HREADY is low, the pipeline stalls;
+	      Slave generates HREADY and HRDATA;
 	\item
-The clock is common to all blocks.
+	      When HREADY is low, the pipeline stalls;
+	\item
+	      The clock is common to all blocks.
 \end{itemize}
 
 Note that this bus is pipelined, so the individual lines are "staggered" on the vertical axis:
@@ -487,13 +487,13 @@ Now let's look at the other option, which is \textit{bursts}.
 In this case we have the usual bus timing, as seen for instance in memory timing diagrams.
 \begin{itemize}
 	\item The master specifies HADDR, Control, and also HTRANS for the transaction type (sequential) and HBURST burst size (4 words, wrapped);
-	\item The transaction takes place in 4 parts, where each word of the 4 words requested via HBURST is transmitted. 
+	\item The transaction takes place in 4 parts, where each word of the 4 words requested via HBURST is transmitted.
 \end{itemize}
 
 The number of words is also known as the \textit{beats} of the transmission.
 If each beat has size $\text{size}$, the total size of the transmission is:
 $$
-n_\text{bytes} = n_\text{beats} \cdot \text{size}
+	n_\text{bytes} = n_\text{beats} \cdot \text{size}
 $$
 
 Beats can be \textit{incrementing} or \textit{wrapping}:
@@ -579,16 +579,16 @@ This takes only 2 clock cycles.
 
 Let's see a summarizing table of the differences between AHB and APB (ASB was not seen):
 \begin{table}[h]
-\centering
-\begin{tabular}{l|l}
-\bfseries AHB & \bfseries APB \\
-\hline
-Semi-synchronous & Synchronous \\
-Supports multiple masters & Single master (typically the bridge) \\
-Pipelined & Not pipelined \\
-Supports burst transfers & Does not support burst transfers \\
-Complex and expensive & Simple and cheap
-\end{tabular}
+	\centering
+	\begin{tabular}{l|l}
+		\bfseries AHB             & \bfseries APB                        \\
+		\hline
+		Semi-synchronous          & Synchronous                          \\
+		Supports multiple masters & Single master (typically the bridge) \\
+		Pipelined                 & Not pipelined                        \\
+		Supports burst transfers  & Does not support burst transfers     \\
+		Complex and expensive     & Simple and cheap
+	\end{tabular}
 \end{table}
 
 \subsection{AMBA AXI bus}
@@ -608,10 +608,10 @@ Let's focus on this two-way handshake mechanism.
 
 \begin{itemize}
 	\item The information source uses the VALID signal to show
-when valid address, data or control information is
-available on the channel;
+	      when valid address, data or control information is
+	      available on the channel;
 	\item The destination uses the READY signal to show when it
-can accept the information.
+	      can accept the information.
 \end{itemize}
 
 Both the read data channel and the write data channel
@@ -681,34 +681,34 @@ data transfer in a transaction.
 Let's see a summarizing table of the differences between AMBA and AXI:
 
 \begin{table}[ht]
-\centering
-\begin{tabular}{p{0.45\textwidth} | p{0.45\textwidth}}
-    \textbf{AMBA AHB (2.0)} & \textbf{AMBA AXI (3.0)} \\
-    \hline
-    Single shared address bus and separate read and write data buses
-    &
-    Five separate channels for read address, read data, write address, write data and write response
-    \\[2mm]
-    No simultaneous read and write transactions
-    &
-    Simultaneous read and write transactions
-    \\[2mm]
-    Transmit address of every data, also in burst mode
-    &
-    Transmit address of only first data in burst mode
-    \\[2mm]
-    SPLIT transactions for outstanding transactions
-    &
-    Out-of-Order transactions
-    \\[2mm]
-    No exclusive access support
-    &
-    Exclusive data access support (semaphore operations)
-    \\[2mm]
-    No low power interface
-    &
-    Native low power clock control interface
-\end{tabular}
+	\centering
+	\begin{tabular}{p{0.45\textwidth} | p{0.45\textwidth}}
+		\textbf{AMBA AHB (2.0)} & \textbf{AMBA AXI (3.0)} \\
+		\hline
+		Single shared address bus and separate read and write data buses
+		                        &
+		Five separate channels for read address, read data, write address, write data and write response
+		\\[2mm]
+		No simultaneous read and write transactions
+		                        &
+		Simultaneous read and write transactions
+		\\[2mm]
+		Transmit address of every data, also in burst mode
+		                        &
+		Transmit address of only first data in burst mode
+		\\[2mm]
+		SPLIT transactions for outstanding transactions
+		                        &
+		Out-of-Order transactions
+		\\[2mm]
+		No exclusive access support
+		                        &
+		Exclusive data access support (semaphore operations)
+		\\[2mm]
+		No low power interface
+		                        &
+		Native low power clock control interface
+	\end{tabular}
 \end{table}
 
 \subsection{Analog / digital conversions}
@@ -726,48 +726,48 @@ We have seen these converters often so let's quickly go over the maths.
 The idea is that we want to take a signal in the analog domain, represented as $x(t)$ on some \textit{dynamic range} $V_\text{min}$, $V_\text{max}$, into a digital signal.
 
 We represent our digital signal as a sequence of values, each associated to a time $t^*$, where the value is the \textit{sampled} value of the original analog signal at the time $t^*$.
-We can use $x_S(t)$ to represent the single sampled points (before quantization) 
+We can use $x_S(t)$ to represent the single sampled points (before quantization)
 
 Two sources of error:
 \begin{itemize}
 	\item \textbf{Quantization} error: this derives from the fact that we are trying to force an infinite set of values (even if $x(t)$ is bounded on a certain dynamic range, a range in $\mathbb{R}$ contains infinite numbers) into a finite one (sampling with $n$ bits, we have at most $2^n$ values, usualy biased or 2's complemented to represent negative numbers).
-We get an approximation error which varies on the real line, usually defined as:
-$$
-\varepsilon_\text{quantization} = x(t^*) - R_n(x_S(t^*))
-$$
-where $R_n$ is a suitable rounding function;
+	      We get an approximation error which varies on the real line, usually defined as:
+	      $$
+		      \varepsilon_\text{quantization} = x(t^*) - R_n(x_S(t^*))
+	      $$
+	      where $R_n$ is a suitable rounding function;
 
 	\item \textbf{Sampling} aliasing: this is the more theoretically interesting one, derives from the fact that we are sampling a continous signal at discrete time intervals.
-We know from Nyquist-Shannon's theorem that the sampling frequency (and thus the sampling period) must obey:
-$$
-f_S \geq 2 B, \quad T = \frac{1}{f_S}
-$$
-where $B$ is the \textit{bandwidth} of the original signal.
+	      We know from Nyquist-Shannon's theorem that the sampling frequency (and thus the sampling period) must obey:
+	      $$
+		      f_S \geq 2 B, \quad T = \frac{1}{f_S}
+	      $$
+	      where $B$ is the \textit{bandwidth} of the original signal.
 
-We obtain this by defining $x_S(t)$ in terms of the Dirac \textit{comb}:
-$$
-\psi(t) = \sum_{m = -\infty}^\infty \delta(t - m T), \quad
-\Psi(f) = \frac{1}{T} \sum_{m = -\infty}^\infty \delta\left(f - m \frac{1}{T}\right)
-$$
-where $\Psi(t)$ is the Fourier transform of the Dirac comb (famous result), used to define the discrete-time Fourier transform.
+	      We obtain this by defining $x_S(t)$ in terms of the Dirac \textit{comb}:
+	      $$
+		      \psi(t) = \sum_{m = -\infty}^\infty \delta(t - m T), \quad
+		      \Psi(f) = \frac{1}{T} \sum_{m = -\infty}^\infty \delta\left(f - m \frac{1}{T}\right)
+	      $$
+	      where $\Psi(t)$ is the Fourier transform of the Dirac comb (famous result), used to define the discrete-time Fourier transform.
 
-From this we define:
-$$
-x_S(t) = x(t) \cdot \psi(t) \implies X_S(f) = X(f) \circledast \Psi(f)
-$$
-that is, the spectrum of the sampled signal (before quantization) is the convolution of the original signal's spectrum and the Fourier transform of the Dirac comb.
-Applying the properties of the Dirac delta we get:
-$$
-X_S(f) = \frac{1}{T} \sum_{m = -\infty}^\infty X\left(f - m \frac{1}{T}\right)
-$$
+	      From this we define:
+	      $$
+		      x_S(t) = x(t) \cdot \psi(t) \implies X_S(f) = X(f) \circledast \Psi(f)
+	      $$
+	      that is, the spectrum of the sampled signal (before quantization) is the convolution of the original signal's spectrum and the Fourier transform of the Dirac comb.
+	      Applying the properties of the Dirac delta we get:
+	      $$
+		      X_S(f) = \frac{1}{T} \sum_{m = -\infty}^\infty X\left(f - m \frac{1}{T}\right)
+	      $$
 
-Now, if the spectrum of our signal originally spanned $[-B, B]$, in order to not have overlap (\textit{aliasing}) of the spectrum copies, we must have:
-$$
-\frac{1}{T} \geq 2B \implies f_S \geq 2B
-$$
+	      Now, if the spectrum of our signal originally spanned $[-B, B]$, in order to not have overlap (\textit{aliasing}) of the spectrum copies, we must have:
+	      $$
+		      \frac{1}{T} \geq 2B \implies f_S \geq 2B
+	      $$
 
-Which is the Nyquist-Shannon condition above, sloppily proved.
-Do i deserve a little square? I'm going to add a little square. \qed
+	      Which is the Nyquist-Shannon condition above, sloppily proved.
+	      Do i deserve a little square? I'm going to add a little square. \qed
 
 \end{itemize}
 

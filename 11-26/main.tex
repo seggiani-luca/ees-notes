@@ -374,13 +374,13 @@ Here we use resistances weighted by a base quantity, and the multiplicative cons
 
 The elementary currents are thus:
 $$
-I_i = \frac{V_R}{2^i R}
+	I_i = \frac{V_R}{2^i R}
 $$
 which linearly increase on the bit index.
 
 The output comes out as a current $I_\text{out}$ from $0$ to:
 $$
-I_\text{max} \approx 2 \frac{V_R}{R}
+	I_\text{max} \approx 2 \frac{V_R}{R}
 $$
 
 The elementary units are summed by controlling the $n_b$ switches directly with the word encoding (no thermometric encoding, as in the last design, so no actual logic circuit, maybe a buffer).
@@ -407,7 +407,7 @@ Let's show an alternate version of this circuit.
 
 The circuit is the exact same, the output is still a current $I_\text{out}$ with range $0$ to (smaller):
 $$
-I_\text{max} \approx 2^{n_b} \frac{V_R}{R}
+	I_\text{max} \approx 2^{n_b} \frac{V_R}{R}
 $$
 
 Of course, since we are dividing instead of multiplying the MSB and LSB are reversed.
@@ -419,7 +419,7 @@ One big problem in our previous designs was the influence of both the reference 
 The circuit is modified by using current switches: both node voltages at the switch bottom terminal are at $0 \, \mathrm{V}$.
 This means that all the resistances are seen by the $V_R$ as in parallel, and we get a constant resistance:
 $$
-R_\text{eq} \approx \frac{R}{2}
+	R_\text{eq} \approx \frac{R}{2}
 $$
 
 \begin{center}
@@ -442,7 +442,7 @@ Reversing this circuit gives a voltage switched one.
 
 Now the output resistance $R_\text{out}$ is constant, still approximately:
 $$
-R_\text{eq} \approx \frac{R}{2}
+	R_\text{eq} \approx \frac{R}{2}
 $$
 because of the parallel.
 
@@ -458,10 +458,10 @@ The dependencies of number of resistances and dynamic range for each approach is
 \begin{table}[h!]
 	\center \rowcolors{2}{white}{black!10}
 	\begin{tabular} { c | c | c }
-		& \bfseries Uniform & \bfseries Weighted \\
-		\hline 
-		\# of res. & $O(2^n)$ & $O(n)$ \\
-		dyn. range of res. & $O(1)$ & $O(2^n)$
+		                   & \bfseries Uniform & \bfseries Weighted \\
+		\hline
+		\# of res.         & $O(2^n)$          & $O(n)$             \\
+		dyn. range of res. & $O(1)$            & $O(2^n)$
 	\end{tabular}
 \end{table}
 
@@ -478,7 +478,7 @@ The last (right-hand side in the picture) branch is not used.
 
 We need a linear amount of resistances:
 $$
-N_R = 2 \cdot n_b + 1
+	N_R = 2 \cdot n_b + 1
 $$
 Twice as many as in the weighted resistances converter, but at least not exponential.
 
@@ -494,7 +494,7 @@ We just use the ladder for the resistance element part of the circuit.
 The same thing can be done with the voltage switch circuit.
 The highest current is:
 $$
-I_\text{max} \approx 2 I_L 
+	I_\text{max} \approx 2 I_L
 $$
 where $I_L$ is the current on the MSB branch.
 
@@ -502,60 +502,60 @@ where $I_L$ is the current on the MSB branch.
 
 The output of the voltage switched DAC still has a varying equivalent output resistance.
 To get a voltage output, we use a \textbf{transresistance amplifier}.
-We saw these in the operational amplifer part of the recap, at the beginning of the course. 
+We saw these in the operational amplifer part of the recap, at the beginning of the course.
 \begin{center}
 	\includegraphics[scale=0.21]{../figures/trans_amp.png}
 \end{center}
 
 To recap, a transimpedance amplifier gives output voltage:
 $$
-V_\text{out} = -I_\text{in} \cdot R_2
+	V_\text{out} = -I_\text{in} \cdot R_2
 $$
 where $R_2$ is the feedback resistance.
 The resistance, both input and output, is known to be at zero (in the ideal case).
 
 \subsubsection{DAC circuit errors}
 
-Let's know give a quick rundown of the errors we encounter with these kinds of DAC designs. 
+Let's know give a quick rundown of the errors we encounter with these kinds of DAC designs.
 \begin{itemize}
-	\item 
-		Changes in the voltage reference $V_R$ give a systematic error in the weight network, a \textit{gain error}.
+	\item
+	      Changes in the voltage reference $V_R$ give a systematic error in the weight network, a \textit{gain error}.
 
 	\item The leakage current of the switches when turned off is non zero even when $D = 0$, giving an \textit{offset error};
-	
+
 	\item The offset of an operational amplifier, if used as a transresistance amplifier, also gives an \textit{offset error};
 
 	\item Non zero equivalent ON resistance of switches ($R_{DSon}$) modifies the total branch resistance, and thus the branch current.
-	It is similar to branch resistance tolerance.
+	      It is similar to branch resistance tolerance.
 
-	If constant, it gives a \textit{gain error}.
-	\begin{itemize}
-	\item In weighted networks, we get a small effect on high resistances (LSBs), and a larger effect on small resistances (MSBs);
-	\item In uniform networks, we get the same effect on all branches, summed up.
-	\end{itemize}
-	
-	If non constant, even worse, it gives a \textit{nonlinear error};
+	      If constant, it gives a \textit{gain error}.
+	      \begin{itemize}
+		      \item In weighted networks, we get a small effect on high resistances (LSBs), and a larger effect on small resistances (MSBs);
+		      \item In uniform networks, we get the same effect on all branches, summed up.
+	      \end{itemize}
 
-\item The branch relative error $B_{ERR}$ is relevant in weighted networks.
-	If the resistance value is not ideal (and it never is), each branch contributes to the output only when the corresponding bit is at 1. Branches have different weight $B_W$, meaning the error is:
-	$$
-		\varepsilon_\text{out} = B_{ERR} \cdot B_W
-	$$
+	      If non constant, even worse, it gives a \textit{nonlinear error};
 
-The same relative error in different branches causes different errors at the output.
-This has higher effect on LSBs (smaller resistances, same tolerances).
-This gives differential \textit{non linearity} error.
+	\item The branch relative error $B_{ERR}$ is relevant in weighted networks.
+	      If the resistance value is not ideal (and it never is), each branch contributes to the output only when the corresponding bit is at 1. Branches have different weight $B_W$, meaning the error is:
+	      $$
+		      \varepsilon_\text{out} = B_{ERR} \cdot B_W
+	      $$
 
-The only way to fix this is to give LSB branches higher precision (lower tolerances).
+	      The same relative error in different branches causes different errors at the output.
+	      This has higher effect on LSBs (smaller resistances, same tolerances).
+	      This gives differential \textit{non linearity} error.
 
-\item The same branch error $B_{ERR}$ appears in uniform networks.
-The resistance value is not ideal, but all branches have the same weight (1 LSB).
-The same relative error in different branches causes the same error at the output.
+	      The only way to fix this is to give LSB branches higher precision (lower tolerances).
 
-One nice property of uniform network DACs is the \textit{intrinsically monotonic} output: we always have a sum of elements with the same sign.
+	\item The same branch error $B_{ERR}$ appears in uniform networks.
+	      The resistance value is not ideal, but all branches have the same weight (1 LSB).
+	      The same relative error in different branches causes the same error at the output.
 
-Errors of all branches just sum at the output, giving ntegral non linearity.
-All branches can have the same precision.
+	      One nice property of uniform network DACs is the \textit{intrinsically monotonic} output: we always have a sum of elements with the same sign.
+
+	      Errors of all branches just sum at the output, giving ntegral non linearity.
+	      All branches can have the same precision.
 
 \end{itemize}
 

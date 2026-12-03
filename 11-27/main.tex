@@ -404,22 +404,22 @@ Switches $S_1$ and $S_2$ are in opposite phases, driven alternatively with perio
 
 When $S_1$ is closed and $S_2$ is open:
 $$
-Q_1 =C V_1
+	Q_1 =C V_1
 $$
 whereas when $S_1$ is open and $S_2$ is closed:
 $$
-Q_2 =C V_2
+	Q_2 =C V_2
 $$
 
 The charge difference $\Delta Q$ is the variation of the quantity of charge transferred from $V_1$ to $V_2$:
 $$
-\Delta_Q = Q_1 -Q_2 = C(V_1 - V_2)
+	\Delta_Q = Q_1 -Q_2 = C(V_1 - V_2)
 $$
 
 This emulates a resistor with resulting current $I$, as $I$ is the charge transferred from $V_1$ to $V_2$ in a second:
 $$
-I = \frac{\Delta Q}{T} = \frac{C (V_1 - V_2)}{T} = Cf (V_1 - V_2) = \frac{V_1 - V_2}{R_{eq}}
-\implies R_{eq} = \frac{1}{Cf}
+	I = \frac{\Delta Q}{T} = \frac{C (V_1 - V_2)}{T} = Cf (V_1 - V_2) = \frac{V_1 - V_2}{R_{eq}}
+	\implies R_{eq} = \frac{1}{Cf}
 $$
 
 \par\smallskip
@@ -477,8 +477,8 @@ As with the DAC (see 26.3.1) the ADC transfer function has errors (exactly the s
 \begin{itemize}
 	\item We find \textbf{static errors} (linear and non linear) given by constant input: these appear in $A(D)$ (the function of the original value).
 
-		The idea is to find the best linear approximation of the real transfer function, and compare the best linear approximation with the ideal transfer function (minimizing linear errors).
-		We then compare the real transfer function with its best linear approximation, (computing non linear errors);
+	      The idea is to find the best linear approximation of the real transfer function, and compare the best linear approximation with the ideal transfer function (minimizing linear errors).
+	      We then compare the real transfer function with its best linear approximation, (computing non linear errors);
 	\item We also find \textbf{dynamic errors} by variable input signals. This is transient behavior: they appear in $A(T)$ (the function of time).
 \end{itemize}
 
@@ -489,7 +489,7 @@ Differential non linearity here applies to the amplitude of the analog value ste
 Weed to give $2^{n_b}$ different data points: often only an upper bound is given.
 The actual step size is $A_d'$: $A_d' \neq A_d$, so there is an error:
 $$
-\varepsilon_{dnl} = A_d - A_d'
+	\varepsilon_{dnl} = A_d - A_d'
 $$
 
 It might happen that $A_d' = 0$: this means there's a \textbf{missing code}, and a given gitial value never appears.
@@ -504,7 +504,7 @@ In most cases we use SOC/EOC handshakes, where the ADC receives a “Conversion 
 The conversion frequency $f_\text{conv}$ is different from the sampling frequency $f_S$: we can constrain the relationship by seeing how it directly affects the sampling period $T_S$.
 It must be that:
 $$
-T_S > T_\text{conv} \ \Leftrightarrow \ f_S < f_\text{conv}
+	T_S > T_\text{conv} \ \Leftrightarrow \ f_S < f_\text{conv}
 $$
 Unless a pipeline is used: we must convert each value in time to sample it.
 
@@ -518,7 +518,7 @@ We don’t need Conversion Start and End Of Conversion signals for handshakes.
 
 The dynamic behavior here is specified by the maximum track rate, which corresponds to a slew rate (we saw it in DACs too at 26.3.5):
 $$
-SR = \frac{dV(t)}{dt}
+	SR = \frac{dV(t)}{dt}
 $$
 
 \par\smallskip
@@ -545,16 +545,16 @@ Comparators can be implemented using operational amplifiers (tough that's not id
 Different techniques differ for the following reasons:
 \begin{itemize}
 	\item Number of thresholds compared concurrently:
-	\begin{itemize}
-	\item All thresholds at once in parallel (Flash)
-	\item One at a time (Tracking, SAR, Residue)
-	\item Multiple at a time (Multibit Residue)
-	\end{itemize}
+	      \begin{itemize}
+		      \item All thresholds at once in parallel (Flash)
+		      \item One at a time (Tracking, SAR, Residue)
+		      \item Multiple at a time (Multibit Residue)
+	      \end{itemize}
 	\item Number of samples converted at once:
-	\begin{itemize}
-	\item One at a time (Flash, Tracking, SAR, Residue)
-	\item Several at once (Pipeline)
-	\end{itemize}
+	      \begin{itemize}
+		      \item One at a time (Flash, Tracking, SAR, Residue)
+		      \item Several at once (Pipeline)
+	      \end{itemize}
 \end{itemize}
 
 To generate thresholds for the comparators we can use a voltage divider with multiple identical resistances (value not critical).

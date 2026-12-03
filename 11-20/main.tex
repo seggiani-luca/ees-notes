@@ -384,13 +384,13 @@ We can only identify the original interval in which the original signal sat.
 Let $S$ be the dynamic range of the original signal.
 If we have $N$ signals, each interval is on a range of half width $A_d$:
 $$
-[-\frac{A_d}{2}, \frac{A_d}{2}], \quad A_d = \frac{S}{N}
+	[-\frac{A_d}{2}, \frac{A_d}{2}], \quad A_d = \frac{S}{N}
 $$
 
 hen recovering analog values from digital, we use the center (middle value) of the corresponding interval.
 Thus, the maximum error introduced by quantization is $\varepsilon_\text{qmax}$:
 $$
-| \varepsilon_\text{qmax} | = \frac{A_d}{2}
+	| \varepsilon_\text{qmax} | = \frac{A_d}{2}
 $$
 and the error varies linearly within the interval: $[-\frac{A_d}{2}, \frac{A_d}{2}]$.
 
