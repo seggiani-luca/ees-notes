@@ -1,0 +1,592 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 04-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+At the end of the last lesson we introduced the \textbf{Delta converter}.
+
+\subsubsection{Oversampling}
+
+We remember that $\delta$ was the integrator step, that is the response to a single encoded pulse.
+We need a small value for $\gamma$ it defines the input signal quantization.
+We effectively have the same quantization as a tracking AD converter on $n_b$ bits with:
+$$
+	\gamma = \frac{S}{2^{n_b}}
+$$
+
+The effective number of bits is therefore:
+$$
+	n_b = \log_2 \frac{S}{\gamma}
+$$
+
+Conversely, we ne need a high value for $f_{ck}$ to avoid overload: it corresponds to the sampling frequency.
+What we get is that the sampling frequency grows much higher than the Nyquist frequency: we call this \textbf{oversampling}.
+
+\par\smallskip
+
+Oversampling is not necessarily bad: it sends replicas in the sampled signal spectrum very far away, reducing any inband noise.
+It also relaxes specifications of the anti-aliasing input filter:
+\begin{itemize}
+	\item With the same anti-aliasing filter, we get better SNR;
+	\item We get the same SNR with a simpler antialising filter.
+\end{itemize}
+
+It is also good to say that oversampling has a positive effect on quantization noise.
+From our model, the quantization noise has a white spectrum, from $0$ to $\frac{f_s}{2}$.
+By increasing $f_s$, we "stretch out" the quantization noise across the spectrum, reducing its average noise power.
+
+This means we get:
+\begin{itemize}
+	\item Same quantization noise power, simpler reconstruction filter;
+	\item Same reconstruction filter, reduced quantization noise power.
+\end{itemize}
+
+The cons are that it generates a very high bit rate for the output stream, as there are many more samples per second.
+The digital domain should handle the high bit rate, so complexity moved from the analog domain to the digital domain.
+Decimation filters (a low pass filter) in the digital domain can be used to reduce the bit rate.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/decimate.png}
+\end{center}
+
+\subsection{Sigma-delta converter}
+
+The main tradeoff of the delta converter is the upper bound on input signal slew rate, which is clear from the last lesson.
+To achieve a wider dynamic range, our only option was limiting the slew rate.
+
+An alternative solution can be an integrator on the input signal: an integrator acts as a low-pass filter (kinda), so it reduces high frequency information (and thus the slew rate).
+Of course, we need to derive the reconstructed signal to recover the original one.
+
+This is the idea behind the Sigma-Delta converter:
+\begin{itemize}
+	\item Integrator on input signal;
+	\item Derivator to recover output;
+	\item Delta converter inbetween.
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.2]{../figures/sigmadelta_hard.png}
+\end{center}
+
+We can easily simplify this schematic using common mathematical rules:
+\begin{itemize}
+	\item Integration is linear: we can use a single integrator after the analog adder/subtractor;
+	\item The integrator / derivator pair in the DAC cancels out.
+\end{itemize}
+\begin{center}
+	\includegraphics[scale=0.2]{../figures/sigmadelta_simple.png}
+\end{center}
+
+\par\smallskip
+
+\begin{center}
+	\includegraphics[scale=0.2]{../figures/sigmadelta.png}
+\end{center}
+
+Let's get a quick intuition for the sigma-delta converter, getting some intuition on the delta converter in the process.
+\begin{itemize}
+	\item The \textbf{delta} converter basically encodes, in pulses, the current variation of a signal;
+	\item The \textbf{delta-sigma} converter does the same thing, only the input signal is the integral of the signal we want to transmit. The result is that the same pulses (which we may latch, getting a wave like in the image) now encode a kind of "density" of the signal we want to transmit (in fact, averaging them gives the original signal).
+
+	      The converter output  in fact looks very similar to a PWM representation of the original input signal (the cosine wave).
+
+	      The fact that this signal we get at the output already is in the same phase (if not the same polarity) of the input signal is basically the same as the mathematical observation we made before: we can remove the integrator / derivator pair, they cancel out.
+\end{itemize}
+
+\par\smallskip
+
+The components used in differential (delta-sigma) converters do not require very high precision, since noise is greatly reduced by the differential conversion process. The output bit stream has a very high frequency, but a digital decimator converts the unweighted bits into multi-bit words at a much lower data rate. The number of bits per word can be high: the higher the word length, the lower the resulting data rate. This rate corresponds to the sampling frequency of a conventional Analog-to-Digital Converter (ADC).
+
+Differential converters can therefore achieve resolutions significantly higher than those of Flash or SAR converters, reaching values of 24 or even 32 bits. However, the equivalent sampling frequency is relatively low, making these converters particularly suitable for applications involving audio frequencies.
+
+\subsubsection{Noise shaping}
+
+Integrating after the subtractor has another advantage: since quantization noise is added after integration, the transfer function moves the noise power to higher frequencies.
+This is called \textbf{noise shaping}: the noise power spectrum in baseband is reduced, making for simpler reconstruction filter or further reduction of output noise power.
+
+\begin{center}
+	\includegraphics[scale=0.2]{../figures/noise_shaping.png}
+\end{center}
+
+\subsection{Sample \& hold circuitry}
+
+We used a lot of sample and hold circuits in our ADC design, to keep the analog value "fixed" as we did our conversion.
+A sample \& hold is basically an analog memory: a capacitor.
+
+The idea of the circuit is to sample the input signal in a well defined instant, and keep the sample constant during the entire AD conversion time.
+The input signal $V_{in}(t)$ changes with time, even after sampling, while a control signal (clock) specifies the sample instant.
+
+The cycle gets divided in 4 phases:
+\begin{itemize}
+	\item \textbf{Sample}: the current value of the input signal is stored. Ideally, this phase is infinitely fast;
+	\item \textbf{Hold}: the stored value is kept on the output. The input signal is allowed to change, with no effects on the output;
+	\item \textbf{Acquisition}: the output changes to reflect the current value of the input. It takes some time for the output to reach the input (low pass and slew rate effects);
+	\item \textbf{Track}: the output is identical to the input, following all its changes.
+\end{itemize}
+
+Quantization is applied during the hold phase. The hold should be longer or equal to the conversion time $t_\text{conv}$: for maximum sampling rate, make it equal to $t_\text{conv}$.
+Both the acquisition time and the tracking time increase the sampling period, though:
+$$
+	T_s = t_\text{acquisition} + t_\text{track} + t_\text{hold}
+$$
+\begin{itemize}
+	\item Acquisition can't be zero, but we want to make it as short as possible;
+	\item Tracking time can be zero.
+\end{itemize}
+
+\par\smallskip
+
+The most naive version of a sample and hold circuit is just a switched capacitor:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/dumb_sh.png}
+\end{center}
+
+A switch SW is implemented using a transistor, driven by the input control signal.
+\begin{itemize}
+	\item When the switch is closed we are in Acquisition and Tracking;
+	\item When the switch is open we are in Sample and Hold.
+\end{itemize}
+
+A storage capacitor $C$ serves as a memory element.
+It limits the lower bound on acquisition time via the time constant $\tau$.
+$$
+	\tau = C (R_G \parallel R_L)
+$$
+
+It also depletes over time in the hold phase: there will inevitably be a current flowing through the capacitor, decreasing its charge, even if $Q_1$ is open (through $R_L$).
+
+The whole circuit also acts as a voltage divider, meaning we don't sample the correct signal:
+$$
+	V_\text{out} = \frac{R_L}{R_G + R_L} V_\text{in}
+$$
+
+\par\smallskip
+
+We improve over this design via a pair of OP amps.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/better_sh.png}
+\end{center}
+
+This gives high input resistance: the source generator works in ideal conditions, meaning we remove the voltage divider problem.
+
+The discharge current when the switch is open is small, due to low output resistance encountered by the cap at the OP amp input.
+
+This means we have two effects:
+\begin{itemize}
+	\item No voltage divider effect on the load;
+	\item Small time constant $\tau$ when the switch is closed.
+\end{itemize}
+
+Our limit is clearly on the slew rate of the input OP amp ($OA_1$).
+
+An actual problem, though, is given by the fact that oerational amplifiers are not ideal.
+They have an output offset:
+$$
+	V_\text{out} = V_\text{in} \pm V_\text{off1} \pm V_\text{off2}
+$$
+The ffset of $OA_2$ is high, especially if implemented using MOS technology (which guarantees low input bias current, and small storage capacitor discharge).
+
+The solution is
+to put the entire circuit closed in a
+single negative feedback
+loop.
+
+\par\smallskip
+
+The circuit we get is the following.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/best_sh.png}
+\end{center}
+
+The switches $Q_1$ and $Q_2$ are operated alternatively:
+\begin{itemize}
+	\item Acquisition and Tracking: $Q_1$ closed, $Q_2$ open;
+	\item Sample and Hold: $Q_1$ open, $Q_2$ closed.
+\end{itemize}
+
+Switch $Q_w$ keeps $OA_1$ with negative feedback when the outer loop is open, otherwise it quickly saturates during the hold phase (while it should track the input).
+
+The resistance $R_f$ allows the outputs of $OA_2$ and $OA_1$ to be different during the hold phase.
+The offset of $OA_2$, which was our probelem, is thus eliminated by the high output loop gain.
+
+The problem now is that switch $Q_1$ is not easy to drive.
+It is normally an nMOS transistor, but Drain and Source are at similar voltage levels: it is hard to bring $V_{GS}$ to a high voltage.
+The nMOS may not be working in triode region, giving high resistance and thus high charge time on the capacitor.
+
+\par\smallskip
+
+To solve this we force the nMOS source to
+ground level.
+It is the best condition to
+drive an nMOS transistor.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/bestest_sh.png}
+\end{center}
+
+As we can see we find a useful ground on the negative terminal of $OA_2$.
+This just changes the circuit by introducing negative feedback.
+The $OA_1$ terminals are inverted, because $OA_2$ now has an inverting behavior.
+
+\end{document}
