@@ -1,0 +1,887 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 09-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+\subsubsection{Sample\&Hold noise}
+
+The last sample and hold design we saw was pretty close to ideal, but still exihbits some nonlinearities we wish to quantify to characterize an SNR value.
+
+\begin{itemize}
+	\item
+
+	      \textbf{Acquisition time} $t_\text{acq}$: this is the time the capacitor $C_m$ takes to charge (or discharge) to match its voltage $V_{c}$ to the output of the operational amplifier $OA_1$.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/t_acq_sh.png}
+	      \end{center}
+
+	      At the end of the hold phase, the switch is closed, and the voltage $V_Q$ makes a low to high transition: this means that the op amp and the capacitor will have different voltage, and they will have to match (since the capacitor gets charged or discharged).
+	      The time constant:
+	      Time constant depends on the operational amplifier $OA_1$'s maximum output current and output resistance, the switch ON resistance (probably implemented using transistors), and the value of capacitor $C_m$ (its directly proportional to it).
+	      At the same time, $C_m$ has to be high to lower other characteristics.
+
+	      The acquisition time $t_\text{acq}$ also limits the maximum sampling frequency: during acquisition sampling cannot take place.
+
+	      A secondary effect that we see, after the values of $C_m$ ad $OA_1$ match for the first time, are second order damped oscillations that appear from overshoot (on the op amp side) and steadily decay.
+	      The transient is considered completed when a predefined tolarence is met, usually $V_{cm} = V_{in} \pm \frac{1}{2} LSB$.
+
+	\item
+
+	      \textbf{Aperture time} $t_a$ is the time it takes the switch to actually close after $V_Q$ makes a low transition.
+	      Sampling itself corresponds to the high to low transition of the switch control command $V_Q$.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/t_a_sh.png}
+	      \end{center}
+
+	      If we assume the transition occurs at time $t_0$, the $t_a$ time means the transistor implementing the switch responds after a delay $t_a$.
+	      This is vital as the input signal can change in the meantime, giving an error of maximum change:
+	      $$
+		      \Delta V_a = SR_{in} \cdot t_a
+	      $$
+	      where $SR_{in}$ is the maximum slew rate of the input signal.
+
+	      The solution is that the error can be compensated: if $t_a$ is known, the command can be anticipated.
+	      This means that what we will care the most about is not absolute aperture time $t_a$, but aperture time jitter $t_j$.
+
+	\item
+	      \textbf{Aperture jitter} $t_j$ is the jitter of the aperture time $t_a$.
+	      We can characterize the aperture time $t_a$ as an average delay $\overline{t_a}$ with an uncertainty $t_j$, meaning:
+	      $$
+		      t_a = \overline{t_a} \pm t_j
+	      $$
+	      Aperture jitter is a random value, which cannot be compensated.
+	      This all means that the sampled input signal can change, EVEN if we account for the aperture time $t_a$ (really, now it's $\overline{t_a}$ while driving $V_Q$), and the maximum change is:
+	      $$
+		      \Delta V_a = SR_{in} \cdot t_j
+	      $$
+
+	\item
+
+	      Suppose the switch is implemented using an nMOS transistor.
+	      The nMOS transistor implementing the switch has several
+	      parasitic capacitances.
+	      The sampling transition on the gate of the transistor induces
+	      a charge injection on the storage capacitance.
+
+	      We can characterize it as:
+	      $$
+		      \Delta Q = \Delta V_{GS} \cdot C_{GS}, \quad
+		      \Delta V_p = \frac{\Delta Q}{C_m} = \frac{C_{GS}}{C_m} \Delta V_{GS}
+	      $$
+
+	      This gives an effect known as \textbf{pedestal}.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/pedestale_sh.png}
+	      \end{center}
+
+	      The sampling transition is from high to low, from $V_{dd}$ to GND for instance:
+	      this means that the voltage change at the storage capacitor $\Delta V_p$ is negative.
+
+	      Pedestal is inversely proportional to the storage capacitor $C_m$ (this is one of the values we anticipated before, that actually benefits from a larger storage capactior).
+
+	\item
+	      The \textbf{settling time} is a delay we see at sampling time,
+	      after the falling edge, due to pedestal.
+
+	      It is also given by a set of second order oscillations due to overshoot: these prevent starting the conversion immediately.
+
+	      The output becomes stable after a settling time $t_\text{stl}$.
+
+	      The settling time limits the maximum sampling frequency, but it is small compared to the acquisition time: the voltage swings are small, and so are the oscillations.
+
+	\item
+	      \textbf{Droop} is a delay we encounter during the hold phase, as the capacitor is discharged.
+	      The switch is not a perfect open circuit: it has a small leakage current.
+	      Because of this, a small current flows in the $OA_2$ operational amplifier input.
+
+	      This current is called $I_\text{droop}$, as the waveform "droops" over time when discharging.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/droop_sh.png}
+	      \end{center}
+
+	      The voltage on the storage capacitor changes linearly
+	      according to the law:
+	      $$
+		      \frac{d V_{out}}{dt} = \frac{I_\text{droop}}{C_mm}, \quad \Delta V_{out}(t) = \frac{I_\text{droop}}{C_m}t
+	      $$
+
+	      Again, we see that this value improves as we increase the size of the storage capactiro $C_m$.
+
+	      The hold phase lasts at least a time equal to the conversion time $t_\text{conv}$ of the ADC.
+	      The maximum voltage change during conversion is therefore:
+	      $$
+		      \Delta V_d = \frac{I_\text{droop}}{C_m}t_\text{conv}
+	      $$
+
+	      After time $t_\text{conv}$, we don't care about further droop: we already converted our analog value into a digital one we can use in our digital circuit stages ahead.
+
+	\item
+	      \textbf{Feedthrough} is the effect of the input on the output even when we are in the hold phase.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/feed_sh.png}
+	      \end{center}
+
+	      The nMOS transistor implementing the switch has several
+	      parasitic capacitances.
+	      he changes of the input signal induces a charge injection
+	      on the storage capacitance, same as with pedestal, there's a charge sharing:
+	      $$
+		      \Delta Q = \Delta V_{in} \cdot C_{DS}, \quad \Delta V_f = \frac{\Delta Q}{C_m} = \frac{C_{DS}}{D_m} \Delta V_{in}
+	      $$
+
+	      In the worst case, this is:
+	      $$
+		      \Delta V_f = = \frac{C_{DS}}{C_m} SR_{in} t_\text{conv}
+	      $$
+
+	      Feedthrough, as we see again, is inversely proportional to the storage capacitor $C_m$ (a stiffer capacitor is less subject to charge sharing due to parasitic capacitances on the input transistor switch). $t_\text{acq}$ seems to be the only value which, on the contrary, is directly proportional to it.
+
+\end{itemize}
+
+We can sum these errors to compute a \textbf{total error} of the sample and hold, which can then be expressed as a fraction of LSB.
+$$
+	\Delta V_{out} = \Delta V_j + \Delta V_p + \Delta V_d + \Delta V_f
+$$
+Where we assume $\Delta V_a$ to have been compensated.
+
+This error contributes to the total Signal-to-Noise Ratio of the acquisition system.
+
+As we said, many errors benefit from a large $C_m$, but at the same time the acquisition time $t_\text{acq}$ gets worse with it.
+We have that the choice of $C_m$ is an usual trade-off between accuracy and performance.
+
+\subsection{Acquisition systems}
+
+We finally have enough information about all the elements needed to build a complete acquisition system which:
+\begin{itemize}
+	\item Takes an analog signal and conditions it;
+	\item Filters it with an anti-aliasing filter;
+	\item Samples and holds it for ADC conversion;
+	\item Converts it to a digital value via an ADC, some processing ensues;
+	\item Converts it back to an analog signal via a DAC;
+	\item Conditions it on the way out with a reconstruction filter.
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.18]{../figures/acq_sys.png}
+\end{center}
+
+We see in addition some \textit{protection} circuitry on the way in: it avoids damaging the acquisition system in case the input signal shows some wrong behavior.
+
+\subsubsection{Multi-channel acquisition systems}
+
+Some components of an acquisition system (for instance the ADC and the S\&H) are expensive.
+For single channel acquisition systems, this is fine.
+For multiple channels, we might think to share these among multiple acquisition chains using a multiplexer.
+
+\begin{center}
+	\includegraphics[scale=0.18]{../figures/mchan_acq_sys.png}
+\end{center}
+
+We use a $n_{ch}$ input, $1$ output multiplexer, where we change our selection at rate $F_s$ (the sampling frequency).
+
+There necessarily are some errors introduced in the multiplexer.
+\begin{itemize}
+	\item
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/sh_whatevs.png}
+	      \end{center}
+	      The selected channel finds the ON resistance of the active pass transistor (or transmission gate): all unselected channel have a small leakage current that produce an offset error.
+	\item
+	      When switching from one channel to the next,
+	      there is a delay due to aperture and closing times
+	      of the transistors.
+	\item
+	      When switching, the output voltage may take
+	      some time to reach the new value, introducing more delay (similar to the acquisition time of a S\&H).
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/sh_whatevs2.png}
+	      \end{center}
+
+	\item
+	      The frequency content at the output of
+	      the multiplexer is very different from the
+	      spectra of the input signals:
+	      there are many high frequency contributions
+	      due to switching from one signal to another.
+	      This means we cannot share the anti-aliasing filter between
+	      different channels.
+	\item
+	      The slew rate at the output of the multiplexer
+	      is potentially very high, even with very slow input signals.
+	      We cannot use a Tracking AD Converter (can't track multiple signals) as the ADC, or wait an exponential time in the worst case.
+\end{itemize}
+
+\subsection{Power management}
+
+This is the last part of our overview of embedded systems.
+
+Our processors are typically low power applications: logic circuit voltages sit around $3.3 \, \mathrm{V}$ to $5 \, \mathrm{V}$, and an be as low as $1.2 \, \mathrm{V}$ in low power processors and memories.
+This is great for energy and power saving, as we know the law for dynamic power in CMOS networks:
+$$
+	P \sim C f V^2
+$$
+is proportional to the square of the driving voltage.
+
+The same way, logic circuit currents are very small inside integrated circuits, around $20 \, \mathrm{mA}$ on the outputs.
+
+The maximum power a logic circuit can drive is thus around:
+$$
+	P_\text{max} = 5 \, \mathrm{V} \, \cdot 20 \, \mathrm{mA} = 100 \, \mathrm{mW}
+$$
+
+This is fine, for instance, for driving an LED.
+The problem is that we need special circuits for loads with higher power requirement: for instance, light fixtures, speakers, motors. ecc...
+
+\subsubsection{Power devices}
+
+Power management is done through specialized components able to handle the load, known as \textbf{power devices}.
+We basically saw them in the introductory part of the course (diodes and transistors), but they are worth revisiting, this time with an eye for power characteristics.
+
+\begin{itemize}
+	\item \textbf{\textsf{Diodes}} \\
+	      A diode, as we know, is a bipole made up of the junction of two semiconductors of opposite type (anode and cathode).
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/diode_char.png}
+	      \end{center}
+
+	      It has basically 3 states:
+	      \begin{itemize}
+		      \item \textbf{Conduction}, the forward biased region, where the voltage drop is costant at $V_\gamma \approx 0.7 \, \mathrm{V}$ for normal diodes (slightly higher for power diodes) and current is unlimited;
+		      \item \textbf{Cut-off}, modeled as an open circuit, when the voltage can't break the $V_\gamma$ barrier;
+		      \item \textbf{Breakdown}, a phenomenon in which we see a large reverse current when reverse voltage exceeds a certain threshold ($V_{BR}$).
+	      \end{itemize}
+
+	      They obey Schottky's law:
+	      $$
+		      I_D(t) = I_S \left( e^{\frac{v_D(t)}{\eta V_T}} - 1 \right)
+	      $$
+
+	      Some things that we actually care about:
+	      \begin{itemize}
+		      \item A small reverse current $I_S$ exists. It is of a few $\mathrm{nA}$ in signal devices (not significant), and of a few $\mathrm{mA}$ in power devices (can be significant). It varies exponentially with temperature;
+		      \item The forward voltage $V_\gamma$, as we said, is around $0.7 \, \mathrm{V}$ for normal signal diodes, and slightly larger for power diodes;
+		      \item The forward resistance $R_{ON}$ is present (especially in power devices), and it is expressed as:
+		            $$
+			            R_{ON} = \frac{\Delta v_D}{\Delta I_D}
+		            $$
+	      \end{itemize}
+
+	      Now let's talk about current (and thus power) limits:
+	      \begin{itemize}
+		      \item The breakdown voltage $V_{BR}$ is a voltage below which we break out of the reverse biased region into an unstable region of conduction called the \textit{breakdown} region.
+		            The exact value not usually known precisely, due to being decided by the avalanche and tunneling effect (which change in opposite directions with temperature, exhibiting a stable point at around $\sim 6 \, \mathrm{V}$).
+
+		            High reverse current is an extremely undesirable effect when diode is used as a switch:
+		            it may lead to damages (if a diode is not Zener, temperature rises quickly).
+		            Plus, high current leads to high power consumption, over high temperature.
+
+		            It should be higher (in absolute value) than the largest
+		            reverse voltage that may occur, typically in the order of tens of Volts for signal devices,, hundreds of Volts for power devices.
+
+		            Sometimes \textit{Zener} devices are used, which exhibit a far more stable breakdown voltage $V_{BR}$ at around $6 \, \mathrm{V}$ (the thermically stable region from before).
+		            These are useful as fixed voltage references: they can operate in breakdown for sustained periods without high temperatures or high power dissipation;
+
+		      \item The maximum forward current $I_{D\text{max}}$ is also of note: damages can ensue if this value is exceeded (also due to high temperature).
+		            What we actually have in datasheets is usually a maximum dissipated power metric $P_\text{max}$.
+		            What we can do from this figure is apply the $V_\gamma$ voltage and the power definition:
+		            $$
+			            P = IV \implies I_{D\text{max}} = \frac{P_\text{max}}{V_\gamma}
+		            $$
+
+		            Two specification for maximum current exist:
+		            \begin{itemize}
+			            \item Constant maximum current, the simplest;
+			            \item Pulsated maximum current, can lead to higher power peaks, lasting less time. Most diodes can actually withstand current peaks that don't last long enough to overhead the component / dissipate too much energy.
+		            \end{itemize}
+
+		            Lastly we note that, as current grows higher, temperature follows.
+		            The leak current $I_S$ grows with temperature, giving positive feedback, in a phenomenon known as \textbf{thermal runaway} (a.k.a. very bad).
+		            For this reason we might prefer using mmultiple parallel devices with smaller current flowing through them in power applications.
+	      \end{itemize}
+
+	      Some diode time parameters to note are:
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/diode_time.png}
+	      \end{center}
+	      \begin{itemize}
+		      \item \textbf{Reverse recovery} time $t_{rr}$: when a diode is normally forward biased, a large number of minority carriers is injected in the opposite material (electrons in the p-side, holes in the n-side).
+
+		            When the forward biasing voltage is taken out, carriers must be removed, giving a constant reverse current lasting storage time $t_s$. Then, electron and holes diffuse and recombine, fading the current to $I_S$ in reverse transition time $t_{tr}$.
+
+		            This gives the total reverse recovery time:
+		            $$
+			            t_{rr} = t_s + t_{tr}
+		            $$
+		      \item \textbf{Forward recovery} time: this is the opposite of the above case. When we switch from reverse to forward region there are no charges to remove, so only the forward transition time $t_{tf}$ is counted:
+		            $$
+			            t_{rf} = t_{tf}
+		            $$
+	      \end{itemize}
+
+	      \par\smallskip
+
+	      \textbf{\textsf{P.I.N.}} diodes are special diodes which contain an intrinsic (non-doped) region between the P and N junctions.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/pin_diode.png}
+	      \end{center}
+
+	      This means that the reakdown voltage $V_{BR}$ is greatly increased, which is an advantage in power applications involving large voltages (in the order of hundreds of Volts).
+
+	      The ON resistance $R_{ON}$ and forward voltage $V_\gamma$ increased, which is clearly a disadvantage when used as a switch, and leads to increased power dissipation.
+	      We're fine with this as diodes of this kind don't burn when loaded with higher voltages.
+
+	      We note that these are also used as attenuators and RF switches.
+
+	      \par\smallskip
+
+	      \textbf{\textsf{Schottky}} diodes have a metal – silicon junction.
+
+	      Conduction happens through majority carriers only, as the silicon region is lightly doped (if highly doped it becomes an ohmic contact).
+
+	      Advantages are:
+	      \begin{itemize}
+		      \item The advantage is mostly fast switching in both transitions (in the order of hundreds of picoseconds), as no stored changes need to be removed.
+		            Electrons are majority carriers in the n-side: when forward biased, electrons go towards the metal side. They don’t become minority carriers in the metal side!
+		            Since there is no p-side, there are no holes that become minority carriers in the n-side.
+		            Therefore, there are no charges to be removed when switching OFF;
+
+		      \item They also have lower ON resistance $R_{ON}$;
+		      \item They have lower forward voltage $V_\gamma$, around $0.2 - 0.3 \, \mathrm{V}$;
+	      \end{itemize}
+
+	      Disadvantages are:
+	      \begin{itemize}
+		      \item High capacitance in the OFF state;
+		      \item Higher reverse current $I_S$;
+		      \item Lower breakdown voltage $V_{BR}$ in absolute value (though they are not suitable as Zener diodes).
+	      \end{itemize}
+
+	      \par\smallskip
+
+	      \textbf{\textsf{Zener}} diodes: we already quickly talked about these.
+	      Just to recap: the breakdown voltage $V_{BR}$ is accurately determined, and the diode works in breakdown region without degradation (no thermal runaway).
+
+	      When forward biased it works like a standard diode.
+	      When reverse biased, a significant reverse current flows, which should be in the region $I_{Z\text{min}}, I_{Z\text{max}}$.
+
+	      The Zener diode can be modeled as a constant voltage source of value $V_{Z0}$ (the voltage we actually want) with a differential resistance of value $r_z$ (hopefully small, of a few Ohms):
+	      $$
+		      r_z = \frac{\Delta V_Z}{\Delta I_Z}, \quad V_Z = V_{Z0} + I_Z r_z
+	      $$
+
+	      Zener diodes are thus used as a voltage reference, where the breakdown voltage can be as low as a few Volts.
+
+	\item \textbf{\textsf{BJT transistors}} are good power devices, usually used as current switches for higher loads.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/bjt_char.png}
+	      \end{center}
+
+	      They are three terminal device used as amplifiers or as a switch.
+	      Three main regions (actually four but we don't care about the last one):
+	      \begin{itemize}
+		      \item \textbf{Cut-off} region: $BE$ and $BC$ junctions reverse biased. The device acts as an open switch from all terminals;
+		      \item \textbf{Forward active} or simply ON region: $BE$ junction forward biased, $BC$ junction reverse biased. Here the device acts as a "linear" current amplifie, imposing a fiexd voltage (like a diode, around $V_\gamma$) at the $BE$ junction, and a current at the $BC$ junction:
+		            $$
+			            i_C = \beta i_B
+		            $$
+		            where $\beta$ is a datasheet parameters completely known only at specific $V_{BE}$ and $V_{CE}$ values;
+		      \item \textbf{Saturation} region: where both $BE$ an $BC$ are forward biased, it acts as a closed switch on the $CE$ junction. It happens when there is no more voltage $V_{CE}$ on the $CE$ junction, at a threshold of around $0.1 - 0.2 \, \mathrm{V}$ called $V_{CE\text{sat}}$.
+
+		            Since $V_{BE}$ isn't exactly constant (it obeys a law similar to Schottky's) we can halso define a $V_{BE\text{sat}}$ at saturation, usually of around $1 \, \mathrm{V}$.
+	      \end{itemize}
+
+	      \par\smallskip
+
+	      The BJT transistor also has a timing parameter to know, that is the \textbf{reverse recovery} time $t_{rr}$.
+	      This is similar to the one we already saw for diodes: remember, in forward based region, charges are injected. To reverse the bias, we first have to remove these charges, and then transition back to the reverse biased state via hole / electron recombination.
+
+	      It's the same in BJT transistors: when the transistor is in saturation (the digital "ON" switch state), the $BC$ junction is forward biased, so we have a large number of stored charges.
+	      When switching OFF the transistor, we would ideally want an instant switch off, but first charges need to be removed.
+
+	      This effect leads to higher switching time.
+	      The interesting thing is that the opposite transition does not show the same problem in BJTs (diodes add a \textit{forward recovery} time).
+	      This makes for symmetrical switching time in BJTs.
+
+	      \par\smallskip
+
+	      Other power parameters:
+	      \begin{itemize}
+		      \item Maximum $CE$ junction voltage $BV_{CE0}$ (or $V_{CEbr}$): it's the maximum rating for $CE$ junction voltage, we get breakdown for higher values.
+
+		      \item Maximum collector current $I_{C\text{max}}$: it's the maximum rating for collector current. Exceeding this value leads to damage;
+
+		      \item Maximum power dissipation $P_{D\text{max}}$. Power dissipation is expressed, same as before, as:
+		            $$
+			            P_D = I_C \cdot V_{CE}
+		            $$
+		            Exceeding the maximum value leads to
+		            damages of the device. This is basically the same condition as the maximum breakdown voltage and collector current given above.
+
+		            The parameter, same as what we saw for diodes, is given in different conditions of pulsating current, presence of heatsink and average temperature.
+	      \end{itemize}
+
+	      From these parameters we get the \textbf{SOA}, or \textit{Safe Operating Area}.
+
+	      As with diodes, BJTs experience secondary breakdown due to hotspots,
+	      so it's wise to use multiple parallel transistors to distribute the current.
+
+	\item \textbf{\textsf{MOSFET}} transistors. We also saw these already.
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/mos_char.png}
+	      \end{center}
+
+	      We won't go in the specifics, but see some common parameters.
+	      \begin{itemize}
+		      \item \textbf{Threshold voltage} $V_{th}$ is the minimum voltage $V_{GS}$ (remember, $G$ isolated) to turn on the transistor. Drain current is very small at this voltage.
+		            It sits at around $1 \, \mathrm{V}$ and changes with temperature.
+		      \item \textbf{ON resistance} $R_{DSon}$ is the slope of the characteristic in linear region (or triode region, for small $V_{DS}$).
+		            It is the equivalent resistance when the transistor is used as a closed switch (digital realm). We can compute it as the equivalent differential resistance:
+		            $$
+			            R_{DSon} = \frac{v_{DS}}{i_D} = \frac{1}{\mu C_{ox} \frac{W}{L} (V_{GS} - V_{th})}
+		            $$
+		            Usually, it is of a few Ohms.
+	      \end{itemize}
+
+	      \par\smallskip
+
+	      Power parameters are the same for channel conduction and power dissipation as the BJT:
+	      \begin{itemize}
+		      \item Maximum $DS$ voltage $BV_{DS0}$: it's the maximum rating on $DS$ channel voltage. Breakdown occurs at higher values;
+		      \item Maximum drain current $I_{D\text{max}}$: it's the maximum rating for drain current. Exceeding this value brings good fortune;
+		      \item Maximum power dissipation $P_{D\text{max}}$, per usual, is tied to power dissipation:
+		            $$
+			            P_D = I_D \cdot V_{DS}
+		            $$
+		            Exceeding the maximum value leads to damages of the device.
+		            The parameter is given in different conditions of pulsating current, presence of heatsink and average temperature.
+	      \end{itemize}
+
+	      \par\smallskip
+
+	      With the isolated gate, timing characteristics are more interesting.
+	      First off, we remember the fact that NMOS transistors \textit{pull down}, that is they can drive a voltage to full down $0 \, \mathrm{V}$, but not to full $V_{dd}$ (only $V_{dd} - V_{th}$).
+
+	      From this we see what happens when we make a low to high transition at the gate of an NMOS (turning it ON, conducting, from the OFF state).
+
+	      \begin{center}
+		      \includegraphics[scale=0.26]{../figures/mos_timing.png}
+	      \end{center}
+
+	      \begin{enumerate}
+		      \item Initial phase: at $t = 0$ the input makes an ideal low to high transition.
+		            Transistor starts from cut-off, $V_{GS}$ grows with time constant $\tau_1$:
+		            $$
+			            \tau_1 = R_G \cdot C_{GS}
+		            $$
+
+		            We see a delay even to open the conduction channel!
+
+		      \item Middle phase: when $V_{GS} = V_{th}$ and $V_{DS}$ is high the transistor is in
+		            saturation (it acts as a linear amplifier with gain $k$). $V_{GS}$ then grows with time constant $\tau_2$:
+		            $$
+			            \tau_2 = R_G \cdot (C_{GS} + k C_{GD})
+		            $$
+		            Due to Miller effect.
+
+		      \item Final phase. When $V_{DS} = V_{GS} - V_{th}$ the transistor goes in triode region, and $V_{GS}$ grows with time constant $\tau_3$:
+		            $$
+			            \tau_3 = R_G \cdot (C_{GS} + C_{GD})
+		            $$
+	      \end{enumerate}
+
+	      \par\smallskip
+
+	      Lastly, let's talk about manufacturing, both of MOSFETs and BJTs.
+	      We are more familiar with MOSFETs as we (sometimes) saw how they are implemented on silicon.
+
+	      The usual planar process not suitable for high currents.
+	      We use vertical structures instead.
+
+	      \begin{center}
+		      \includegraphics[scale=0.5]{../figures/tran_manu.png}
+	      \end{center}
+
+	      \begin{itemize}
+		      \item \textbf{BJT}:l ightly doped base and collector regions,
+		            for high breakdown voltage $BV_{CE0}$, but low current gain $\beta$;
+		      \item \textbf{MOS}: we use \textbf{DMOS} (\textit{Double Diffused MOS}).
+		            The drain is lightly doped, for high breakdown voltage $BV_{DS0}$.
+		            Small $L$, large $W$, large current $I_D$.
+
+		            Source and Body are connected together (contrary to what we usually do for planar MOSFETs).
+		            Parasitic diode between Source and Drain: current can flow from source to drain.
+	      \end{itemize}
+
+\end{itemize}
+
+
+\end{document}
