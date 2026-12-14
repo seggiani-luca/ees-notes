@@ -1,0 +1,623 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 11-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+\subsection{Actuator driving}
+
+Point 1: why do we want actuator driving?
+
+A load requiers high power, that is high current $I_L$ and high voltage $V_L$:
+$$
+P_L = I_L V_L
+$$
+
+The power supply of logic circuits cannot possibly offer this kind of power, so we want to:
+\begin{itemize}
+	\item Have a separate power supply dedicated to loads;
+	\item \textbf{Drive} the load by modulating the power given by the dedicated power supply. Usually the most energy efficient way to do this is switching (think PWM).
+\end{itemize}
+
+The link is that switches are driven by low power commands: commands that can be given by digital circuits, with their low power standards.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/drivers.png}
+\end{center}
+
+Some examples:
+\begin{itemize}
+	\item \textbf{Low side}, by using an NMOS transistor or similar we modulate the load's connection to ground.
+
+	\item \textbf{High side}, opposite of the above, by using a PMOS or similar we modulate the loads's connection to the power rail (at $V_L$, not the logical circuit level!);
+	\item \textbf{Half H bridge}: both the PMOS and NMOS, this time with a reference voltage (likely in the middle between $V_L$ and ground) at the other side. Allows us to feed the load in opposing directions (useful for motors), with a maximum voltage of $\frac{V_L}{2}$ (half the maximum power);
+	\item \textbf{Full H bridge}: by using 4 switches in alternative phase, we connect either terminal to $V_L$ or ground: allows us to do the same thing of the half H bridge, this time at max power. 
+\end{itemize}
+
+\subsubsection{BJT Low side driving}
+
+
+Let's see the example of a BJT low side actuator:
+		\begin{center}
+			\includegraphics[scale=0.24]{../figures/bjt_low_side.png}
+		\end{center}
+
+		It's the typical common emitter configuration, with th load on the collector.
+		Base current (notice the resistance $R_B$) is used to control the switch (we must check the transistor specs!).
+		Voltage supplies for the load and the digital circuit may differ, with $V_L$ often higher than $V_{dd}$.
+
+We need the spec because:
+\begin{itemize}
+	\item The transistor must withstand load voltages and currents;
+	\item Transistor must be driven in either cut-off or saturation: cut-off is an open switch, saturation is a closed switch. The forward active region has too much power loss.
+\end{itemize}
+
+It is vital that, to drive the BJT in cut-off region, $V_{OL} < V_{BE}$.
+Many logic families have $V_{OL} < V_{BE}$, so that a low logic state at the output of the digital circuit drives the transistor in cut-off region.
+
+\par\smallskip
+
+We might also reverse bias the BE junction, so pull the $V_B < 0$.
+This needs logic circuits with negative power supply (more expensive, need a negative voltage rail).
+This makes for a decrease in leakage currents, but we must be careful not to breakdown the BE junction!
+
+
+		\begin{center}
+			\includegraphics[scale=0.24]{../figures/bjt_low_side_3.png}
+		\end{center}
+
+\par\smallskip
+
+To improve on the design we can add a base resistor to ground the transistor input when the digital output is tri-stated or not yet initialized (safer for the actuator).
+The resistor value is not critical, but should be at least 10 times higher than $R_B$, so that it can be neglected in the following computations ($I_{R_2} << I_{R_B}$).
+$R_2$ is also useful to steer the collector current away from the base and avoid thermal runaway.
+
+
+		\begin{center}
+			\includegraphics[scale=0.26]{../figures/bjt_low_side_2.png}
+		\end{center}
+
+	\par\smallskip
+
+The hard part is driving.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/bjt_low_side_4}
+\end{center}
+
+We remember the relationship in linear region:
+$$
+I_C = \beta I_B
+$$
+
+To forse saturation, we must have:
+$$
+I_B >> \frac{I_C}{\beta_F}
+$$
+
+Or otherwise, to force $\beta_F$:
+$$
+\beta_F = \frac{I_C}{I_B}
+$$
+
+All this depending on the load's current needs.
+
+We want to get in saturation, as when we get in saturation $V_{CE}$ is at saturation value (low), and $V_L$ is almost completely applied to the load.
+This means the load determines $I_C$, not the transistor.
+
+\begin{itemize}
+	\item 
+		The condition on $I_B$ (or even on $\beta_F$, really) is really a \textbf{higher bound} on $R_B$.
+This is because we know $V_{BE}$ to be almost $V_\gamma \approx 0.7 \mathrm{V}$.
+So:
+$$
+I_B = \frac{V_{OH} - V_{BE\text{sat}}}{R_B}
+$$
+
+And to force saturation:
+$$
+I_B = \frac{V_{OH} - V_{BE\text{sat}}}{R_B} >> \frac{I_C}{\beta_F} \implies
+R_B << \frac{\beta_F}{I_C} (V_{OH} - V_{BE\text{sat}})
+$$
+
+	\item
+Still, we don't want to exceed the maximum output current of the circuit, so we also have a \textbf{lower bound}:
+$$
+I_B = \frac{V_{OH} - V_{BE\text{sat}}}{R_B} < I_{OH} \implies R_B > \frac{V_{OH} - V_{BE\text{sat}}}{I_{OH}} 
+$$
+\end{itemize}
+
+If a valid interval for $R_B$ exists between lower and higher bound, the circuit is feasible.
+\begin{itemize}
+\item Higher $R_B$ (towards the upper bound) gives lower power consumption in the base mesh, but weaker saturation;
+\item Lower $R_B$ (towards the lower bound) gives higher power consumption in the base mesh, but stronger saturation.
+\end{itemize}
+
+\par\smallskip
+
+If the digital circuit controls in parallel more than one
+low side transistor, the output current $I_\text{out}$ of the digital circuit is divided
+among the multiple low side transistors.
+The sum of all the base currents $I_{Bi}$ should not exceed
+the maximum output current $I_{OH}$ of the digital circuit, same as the above.
+
+If $N$ low side transistors are controlled by the digital circuit, the current $I_{out}$ is evenly divided among all low side transistors (assuming equal resistances which make a perfect current divider), so:
+$$
+I_{Bi} = \frac{V_{OH} - V_{BE\text{sat}i}}{R_{Bi}} < \frac{I_{OH}}{N} \implies 
+R_{Bi} > N \frac{V_{OH} - V_{BE}\text{sat}i}{I_{OH}}
+$$
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/bjt_low_side_5.png}
+\end{center}
+
+Note that here the valid range for $R_{Bi}$ is smaller
+as the lower bound is higher!
+The bound might even grow negative, at which point we need multiple logic gate outputs to drive all actuators. 
+
+An option is to have multiple driving logic gates.
+This increases $I_{OH}$ through parallel outputs which provide additional current:
+$$
+I_{OH\text{equiv}} = n \cdot I_{OH}
+$$
+
+The problem is in higher costs, more complex to design.
+We should also be 100\% sure that all logic gates output the same exact voltage, and avoid conflicts due to different delay (which WILL melt our digital control circuits).
+
+\subsubsection{BJT Darlington pair low side driving}
+
+All our examples above work better if we have higher $\beta_F$ (allows us to reach saturation faster).
+One (more expensive) way to have this is via a \textbf{darlington pair}.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/darlington_low_side.png}
+\end{center}
+
+The equivalent current gain can be increased by cascading two transistors in a Darlington configuration. In this case,
+\[
+I_{B2} = \beta_1 I_{B1}, \qquad
+I_{C2} = \beta_2 I_{B2} = \beta_2 \beta_1 I_{B1}.
+\]
+Since $I_C \simeq I_{C2}$, the equivalent current gain is
+\[
+\beta_{\text{equiv}} = \frac{I_C}{I_B}
+\simeq \frac{I_{C2}}{I_{B1}}
+= \beta_2 \beta_1.
+\]
+Darlington pairs are available as three-terminal transistors in a single package, but have higher saturation voltages ($V_{CE(\text{sat})}$ and $V_{BE(\text{sat})}$) and higher costs.
+
+\subsubsection{BJT Low side dynamic behavior}
+
+Let's now talk about \textit{dynamic} behavior.
+We know that switching OFF a transistor from saturation can take a long time:
+$$
+t_{rr} = t_s + t_{rt}
+$$
+
+The solution can be to use a Schottky diode between base and collector to avoid saturating the BC junction.
+This way there are no charges to remove.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/schottky_tran.png}
+\end{center}
+
+This in a single package, that is a transistor plus diode in a single package, is called a \textbf{Schottky transistor} (more expensive).
+
+\par\smallskip
+
+Another technique to make this faster is to increase base current (and thus the rate at which we take charges away, $t_s$).
+
+We can increase base current during the transient by reducing base resistance using a parallel capacitor.
+\begin{enumerate}
+	\item 
+During the transient, the capacitor acts as a short circuit;
+\item Afterwards, it becomes an open circuit.
+\end{enumerate}
+
+Maximum output current may still be limited by the logic gate, but we may loosen the bounds on $R_B$ for maximum current by having a larger peak current at the transient.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/trantran.png}
+\end{center}
+
+\par\smallskip
+
+Now is a good moment to talk about \textbf{inductive loads}.
+Most of the loads which we care about (for instance, motors) are \textit{inductive}.
+This means that voltage is the derivative of current:
+$$
+v(t) = L \frac{di(t)}{dt}
+$$
+
+This means that a quick change in current results in a voltage spike.
+This might damage the transistor by having it exceed $BV_{CE0}$.
+
+We can use a diode (\textit{flywheel diode}) to recirculate and dampen the current.
+The diode is OFF (reverse biased) when load is ON, and turns on to let the current flow when the load is turning OFF.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/freewhelin.png}
+\end{center}
+
+\subsubsection{BJT Low side open collector}
+
+To further complicate things, we might have an open collector output from the logical circuit, driving a low-side actuator.
+
+\begin{center}
+	\includegraphics[scale=0.24]{../figures/open_coll_lowside.png}
+\end{center}
+
+An open-collector digital output requires a pull-up resistor $R_{PU}$ to set the logic-high voltage $V_L$. When the digital output is low, the resistor must limit the current flowing through the output stage. Therefore,
+\[
+\frac{V_L}{R_{PU}} < I_{OL}
+\quad \Longrightarrow \quad
+R_{PU} > \frac{V_L}{I_{OL}}.
+\]
+
+When the digital output is high, the digital circuit is in a high-impedance state, and $R_{PU}$ is effectively in series with the transistor's base resistor $R_B$. To ensure transistor saturation, $R_{PU}$ should be sufficiently low:
+\[
+R_{PU}+R_B \ll
+\frac{\beta(V_L-V_{BE(\text{sat})})}{I_C}.
+\]
+
+These requirements are competing, particularly when $\beta$ is low. The problem can be alleviated by connecting $R_{PU}$ to $V_L$ rather than $V_{DD}$. If $V_L>V_{DD}$, however, it is necessary to verify that the logic circuit can tolerate the higher voltage.
+
+\end{document}
