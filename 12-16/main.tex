@@ -1,0 +1,987 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 16-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+\subsubsection{MOS Low side driving}
+
+We saw how to drive a load with a BJT NPN transistor. Now we'll see how to do the same thing with an equivalent MOS transistor, which is an NMOS.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/mos_driving.png}
+\end{center}
+
+ame configuration (common Source) as in the BJT, but driven using the gate voltage, rather than current.
+Transistor is alternatively in cut-off and triode (linear) regions.
+Remember that:
+\begin{itemize}
+	\item Saturation in MOS corresponds to the Forward Active Region in BJT;
+	\item Triode in MOS corresponds to saturation in BJT.
+\end{itemize}
+When in triode region, the MOS transistor behaves
+as a (low) variable resistor controlled by $V_{GS}$. Average $R_{DSon}$ is given in the datasheet.
+
+To actually drive a load:
+\begin{itemize}
+	\item To keep the transistor \textbf{OFF}, we must make the input volgate at the gate $V_{GS} < V_{th}$. Most power MOS transistors have $V_{th} > 1 \, \mathrm{V}$. Any digital circuit has $V_{OL}$ low enough to switch it off.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/mos_driving_protec.png}
+\end{center}
+
+We can insert a resistor from the gate to GND to keep the transistor off when the digital output is tri-stated or not yet initialized. The resistor value here can be high;
+
+\item To bring the transistor \textbf{ON}, that is in triode region, we must first make the $V_{GS} >> V_{th}$ (exceed the threshold voltage). At this point we verify triode by intersecting the load line with the transfer characteristic, chosen a certain $V_{GS}$.
+
+	Usually, the higher $V_{OV} = V_{GS} - V_{th}$ (and the lower $V_{DS}$) the more we are in triode region. 
+
+To actually compute the values we can take the models for each region.
+Note a thing about this course: the professor seems to distinguish the triode region and its linear approximation, which seems to be more accurate near $V_{DS} \approx 0$, as 2 different regions in the MOS's characteristic. This is non-standard.
+
+For all cases $V_{GS} > V_{th}$:
+\begin{itemize}
+	\item In \textbf{linear} region ($V_{DS} \approx 0$) we have:
+$$
+	\begin{cases}			
+I_{DS} = \mu C_{ox} \frac{W}{L} (V_{GS} - V_{th}) V_{DS} \\
+R_{DSon} = \frac{V_{DS}}{I_{DS}} = \frac{1}{\mu C_{ox} \frac{W}{L} (V_{GS} - V_{th})}
+	\end{cases}
+$$
+	\item In \textbf{triode} region ($V_{DS} < V_{GS} - V_{th}$) we also include the quadratic term:
+$$
+	\begin{cases}			
+		I_{DS} = \mu C_{ox} \frac{W}{L} \left( (V_{GS} - V_{th}) V_{DS}  - \frac{V_{DS}^2}{2} \right) \\
+	\end{cases}
+$$
+	\item Lastly, in \textbf{saturation} ($V_{DS} > V_{GS} - V_{th}$) we have the simple expression:
+	$$
+	\begin{cases}			
+		I_{DS} = \mu C_{ox} \frac{W}{L} (V_{GS} - V_{th})^2 \\
+	\end{cases}
+	$$
+\end{itemize}
+
+\end{itemize}
+
+\subsubsection{MOS Low side dynamic behavior}
+
+Let's now talk about dynamic behavior.
+At steady state (open and closed) there is no current on the gate, giving low power consumption.
+
+The problem is during transitions: current is needed to charge and discharge the gate capacitance.
+Wire inductance, together with gate capacitance, makes a resonant circuit (see the model below).
+We risk oscillations and high overvoltage: we can fix this with a damping resistor $R_G$ on the gate mesh.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/mos_dyn.png}
+\end{center}
+
+\par\smallskip
+
+We have alraedy talked about the timing characteristics due to capactiances in the MOS.
+The parasitic capacitance $C_{GD}$, in particular, is amplified by Miller effect during transient when the MOS is in saturation (because the voltage at the drain flips).
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/mos_drive_time.png}
+\end{center}
+
+A solution to increase switching performance can be to drive the gate with a lower impedance (higher current during transients).
+
+\subsubsection{BJT High side driving}
+
+This is actually really interesting.
+We want to drive a load on the high side.
+In the most naive approach, we just move the NPN BJT to the high side (collector connected to $V_L$).
+This means we move the load between emitter and GND, and the NPN is tasked with providing $V_L$.
+This does not work: we see that the transistor easy to switch OFF, but it cannot be switched ON.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/bad_high_side.png}
+\end{center}
+
+Since $V_{CE\text{sat}}$ at saturation is almost zero, $V_E$ is almost equal to $V_L$ (the high voltage).
+
+To switch on the BJT we need $V_{BE} > V_{BE\text{on}}$, which means:
+$$
+V_B > V_{BE\text{on}} + V_E \approx V_{BE\text{on}} + V_L
+$$
+
+This is impossible as $V_{B} < V_{dd} < V_{LL}$: our logical circuit can't physically output enough voltage.
+What happens in fact is that $V_{BE}$ is often negative:
+The BE junction is reversed, and the transistor is in cut-off region.
+
+Note that the converse is not impossible: if somehow we manage to get the BJT to open, lowering $V_B$ instantly closes it.
+
+\par\smallskip
+
+Some solutions can be:
+\begin{itemize}
+\item \textbf{Charge pump:} a switching circuit employing a
+capacitor is used to momentarily rise the output
+voltage of the digital circuit to a value higher
+than the supply voltages;
+\item \textbf{Level shifter}: the digital supply voltage for the
+driver of the npn transistor is increased with
+respect to the rest of the digital circuit using a
+dedicated $V_{bias}$ supply rail, with $V_{bias} > V_L$.
+\end{itemize}
+
+\par\smallskip
+
+An alternative solution is to use a PNP BJT transistor in common emitter configuration.
+The load is on the collector, with base current used to control the switch same as in an inverted NPN.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/pnp_high.png}
+\end{center}
+
+This is actually exactly complementary to low side driving with an NPN BJT:
+\begin{itemize}
+	\item High logic output switches transistor OFF;
+	\item Low logic output switches transistor ON.
+\end{itemize}
+All voltages and currents have opposite signs in PNP: the problem is that PNPs often have lower gain $\beta$.
+
+We distinguish 2 cases for our calculations:
+\begin{itemize}
+	\item $V_{dd} = V_L$. The considerations will be the same as low side driving.
+\begin{itemize}
+	\item When the transistor is OFF, it means that the digital output is high. We are forcing $V_{BE} > V_{BE\text{on}}$ (remember they are negative, $|V_{BE}| < |V_{BE\text{on}}$).
+
+Assuming the transistor is in cut-off region, the base current $I_B$ is zeor, there is no drop across $R_B$, and:
+$$
+V_{BE} = V_{OH} - V_{dd} \approx V_{dd} - V_{dd} = 0
+$$
+
+The purpose of $R_2$ is to keep the transistor OFF when the digital output is in high impedance: it should be bigger than $R_B$.
+
+\item To get the transistor ON, we lower the digital outpt. This means we get:
+	$$
+	V{BE} = V_B - V_E = V_{OL} - V_{dd} < 0
+	$$
+	This is because current is flowing through $R_B$, towards the logic circuit, and the drop across $R_B$ is negative:
+	$$
+	I_B = \frac{V_{dd} + V_{BE\text{sat} - V_{OL}}}{R_B} < I_{OL} \implies R_B > \frac{V_{dd} + V_{BE\text{sat}} - V_{OL}}{I_{OL}}
+	$$
+
+	This is a lower bound for the base resistance $R_B$: note that $V_{OL} = 0$ is a conservative hypotesis, and usually it is a bit higher.
+
+	At this point the transistor is in saturation, and the circuit drives properly.
+
+\end{itemize}
+\item $V_{dd} < V_L$. Here we have problems.
+	\begin{itemize}
+		\item When the logic output switches the transistor ON, the transistor then cannot be switched OFF again!
+Let's see what happens when we have an high logic output, assuming the transis is OFF:
+$$
+V_{BE} = V_{dd} - V_L, \quad |V_{BE}| > |V_{BE\text{on}}
+$$
+
+Since $V_{BE}$ is negative, we cannot actually turn the transistor OFF. This is the same problem we had in the NPN case.
+
+\par\smallskip
+
+A solution is to use a driving low side npn transistor $T_2$.
+It handles the higher voltage and current required
+by the switching PNP transistor $T_1$.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/both_sides_now.png}
+\end{center}
+
+The low side NPN driving transistor is now external: it can be chosen with appropriate characteristics, and we usually choose a transistor with $BV_{CE0} > V_L$.
+
+The npn transistor $T_2$ should handle the same voltage as the load, but a lower current.
+A resistor from the base of the NPN transistor $T_2$ to GND may be required.
+
+\par\smallskip
+
+How does this actually work?
+First off, the commands from the digital circuit here are complemented, same as in the previous example.
+
+We first hoose the high side pnp transistor $T_1$ based
+on the load voltage $V_L$ and maximum current.
+The maximum current depends on the load
+and corresponds to current $I_{C1}$ when the
+PNP transistor $T_1$i is in saturation.
+It will be the transistor that actually takes the load current.
+
+We evaluate $\beta_1$ in working conditions, and thus the base current at $T_1$ needed to saturate (switch completely):
+$$
+I_{B1} = \frac{I_{C1}}{\beta_1}
+$$
+
+At this point, $T_2$ is used to switch $T_2$ ON, that is to provide $I_{B1}$.
+We choose the low side NPN transistor $T_2$ based on the load voltage $V_L$
+and required PNP base current $I_{B1}$, but the power requirements are much lower.
+
+Now, we care about $I_{R_{B_1}}$ because it decides the input current at $T_1$:
+$$
+I_{R_{B_1}} = I_{C_2} = I_{B_1} = \frac{V_{R_{B_1}}}{R_{B_1}} >> \frac{I_{C_1}}{\beta_1}
+$$
+
+Now:
+\[
+V_{RB1} = V_L + V_{BE1,\text{sat}} - V_{CE2,\text{sat}}
+\]
+Since $V_{BE1\text{sat}}$ is $< 0$ for a PNP transistor:
+\[
+R_{B1} = \frac{V_{RB1}}{I_{RB1}}
+\]
+With:
+\[
+I_{RB1} = I_{C2} = I_{B1} \gg \frac{I_{C1}}{\beta_1}
+\]
+The upper bound on $R_{B_1}$ is:
+\[
+R_{B1} \ll
+\frac{\beta_1}{I_{C1}}
+\left(
+V_L + V_{BE1,\text{sat}} - V_{CE2,\text{sat}}
+\right)
+\]
+
+Then we choose an upper limit for the collector current $I_{C2}$, ensuring that it stays below the maximum value specified in the datasheet. This will give a lower bound on $R_{B_1}$:
+\[
+I_{C2,\text{up}} < I_{C2,\max}
+\]
+
+We impose the following condition to limit the base current of $T_1$:
+\[
+I_{B1} < I_{C2,\text{up}}
+\implies
+\frac{V_{RB1}}{R_{B1}} < I_{C2,\text{up}}
+\]
+
+This gives our lower bound for the base resistance $R_{B1}$:
+\[
+R_{B1} >
+\frac{V_L + V_{BE1,\text{sat}} - V_{CE2,\text{sat}}}
+{I_{C2,\text{up}}}
+\]
+
+If a valid range exists between the upper and lower bounds, we choose a suitable value of $R_{B1}$ within that range.
+
+We can then compute the actual base current using the chosen resistor:
+\[
+I_{B1} = \frac{V_{RB1}}{R_{B1}}
+\]
+
+Finally, we evaluate the power dissipated by the resistor $R_{B1}$:
+\[
+P_{RB1} = V_{RB1} \cdot I_{B1}
+\]
+
+
+\par\smallskip
+
+At this point for the base of $T_2$ we just have:
+$$
+I_{B_2} >> \frac{I_{C_2}}{\beta_2} = \frac{I_{B_1}}{\beta_2}
+$$
+To switch ON the transistor $T_1$, we need to provide sufficient base current to $T_2$ (though the requirements are easier).
+
+We first compute the upper bound for the base resistor $R_{B2}$.
+The voltage across the resistor is:
+\[
+V_{RB2} = V_{OH} - V_{BE2,\text{sat}}
+\]
+
+From Ohm's law:
+\[
+R_{B2} = \frac{V_{RB2}}{I_{B2}}
+\implies
+I_{B2} = \frac{V_{RB2}}{R_{B2}}
+\]
+
+To ensure that $T_2$ is saturated, its base current must be much greater than the minimum current required:
+\[
+I_{B2} \gg \frac{I_{C2}}{\beta_2}
+\]
+
+This gives the upper bound:
+\[
+R_{B2} \ll
+\frac{\beta_2}{I_{C2}}
+\left(V_{OH} - V_{BE2,\text{sat}}\right)
+\]
+
+Since $T_2$ drives the base of $T_1$, we have:
+\[
+I_{C2} = I_{B1} \gg \frac{I_{C1}}{\beta_1}
+\]
+
+Therefore, the upper bound becomes:
+\[
+R_{B2} \ll
+\frac{\beta_1\beta_2}{I_{C1}}
+\left(V_{OH} - V_{BE2,\text{sat}}\right)
+\]
+
+We then compute the lower bound for $R_{B2}$ by limiting the output current of the logic gate.
+The resistor current must stay below the maximum output current $I_{OH}$:
+\[
+I_{B2} < I_{OH}
+\]
+
+Depending on the voltage considered at the logic output, this gives:
+\[
+R_{B2} >
+\frac{V_{OH} - V_{BE2,\text{sat}}}{I_{OH}}
+\]
+
+or, using the supply voltage:
+\[
+R_{B2} >
+\frac{V_{dd} - V_{BE2,\text{sat}}}{I_{OH}}
+\]
+
+Power dissipation is less of a concern in this case, since the current involved is much lower.
+
+\par\smallskip
+
+Lastly, we need to characterize $R_{pu}$. It should be negligible (as we neglected it so far). But it is also needed to switch OFF the PNP transistor $T_1$ when the NPN transistor $T_2$ is also OFF (by driving the base high).
+
+If $R_{pu}$ is too small, more current flows in $R_{B_1}$ and rises the base voltage of the PNP transistor $T_1$, reducing saturation quality.
+
+The idea is to make the current in $R_{pu}$ at least ten times smaller than $I_{B_1}$:
+$$
+\frac{|V_{BE1\text{sat}}}{R_{pu}} < \frac{I_{B_1}}{10} \implies R_{pu} > 10 \frac{|V_{BE1\text{sat}}|}{I_{B_1}}
+$$
+
+$R_{pu}$ can be even higher, but not too much, otherwise switching OFF the transistor $T_1$ takes a long time.
+
+We also decrease $R_{B_2}$ a little bit to take into account the additional $T_2$ collector current.
+Of course we need to check that the digital circuit and $T_2$ can sustain the additional currents.
+
+	\end{itemize}
+
+\end{itemize}
+
+At this point we may wonder if having a charge pump or a level shifter is even that useful in the first place.
+With such a circuit, the answer is not really.
+Here, voltages greater than $V_L$ are not necessary, rhe pnp transistor $T_1$ is easy to turn ON, itt is just difficult to turn it OFF.
+The low side transistor $T_2$ is enough to do this: cheaper and less noisy than a charge pump, without need for an additional power line.
+
+\subsubsection{MOS High side driving}
+
+Note that all we did so far can be done almost the same with MOS transistors.
+The problem is the same: an nMOS transistor used as a high-side switch cannot be easily switched ON, since its gate voltage must be higher than the supply voltage.
+
+This requires additional circuitry, such as:
+\begin{itemize}
+    \item Charge pump
+    \item Level shifter
+\end{itemize}
+
+This increases the complexity of the circuit.
+
+However, nMOS transistors offer several advantages over pMOS transistors:
+\begin{itemize}
+    \item Lower $R_{DS(on)}$
+    \item Lower power dissipation
+    \item Ability to handle higher current loads
+    \item Lower gate capacitance
+    \item Faster switching
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/mos_alternate.png}
+\end{center}
+
+When the load voltage is equal to digital circuit voltage supply we can use a complementary circuit compared to low side with a pMOS transistor.
+
+When the load voltage higher than what the digital circuit can sustain, same as with BJTs, we use a low side nMOS driving transistor.
+$M_2$ sustains the same voltage as $M_1$, but a much lower current.
+$R_{pu}$ is high, used to switch OFF $M_1$ when $M_2$ is OFF.
+
+The crrent in $_{PU}$ when transistors are ON flows in $M_2$,
+we may require a resistor from gate to GND for $M_2$.
+A low side NPN BJT driving transistor can also be used in place of $M_2$.
+
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/mos_device.png}
+\end{center}
+
+\subsection{Bidirectional loads}
+
+\textbf{Bridges} are used when loads need current flowing in both directions (motors that turn in both directions, for instance).
+The solution is to use both a high side and a low side switch with the load in between (called an \textbf{half H bridge}), when a middle reference voltage is available, or otherwise to use 4 switches in a \textbf{full H bridge} (of double the voltage).
+
+Two commands wil be needed for our drivers:
+\begin{itemize}
+	\item Enable signal EN;
+	\item Direction signal DIR.
+\end{itemize}
+
+\subsubsection{Half H bridge}
+
+The \textbf{half H bridge} is used when an intermediate voltage reference $V_r$ is available, with $0 < V_r < V_{dd}$ driving the load.
+We just need enable and direct control of low and high side transistors:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/half_bridge.png}
+\end{center}
+
+The conditioning network at the start is just a really simple combinatorial network. 
+
+Alternatively, we can have a dedicated DIR signal (the network is basically the same as the above):
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/half_bridge_2.png}
+\end{center}
+
+A keen eye will notice that this circuit is just the tri-stated NOT we saw in lesson 3.
+In fact, since we also have an inverter at the output, we can take the whole circuit as a tristated buffer controlled by DIR (assuming $V_{dd}$ is the driving voltage).
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/half_bridge_3.png}
+\end{center}
+
+\par\smallskip
+
+Often $V_{dd}$ won't be equal to $V_L$ (the load driving voltage), and in fact $V_{dd} << V_L$. In this case we need to use a device such as the pair of transistors we saw for high side driving, since an half H bridge always needs a transistor to drive the high side.
+The combinatorial network also changes a little bit:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/half_bridge_forgor.png}
+\end{center}
+
+Note that, the same as the previous high side driving cases, the pMOS may be substituted with nMOS and charge pump or level shifter.
+
+\subsubsection{Full H bridge}
+
+A \textbf{full H bridge} can be seen as two half H bridges.
+Each half H bridge drives one of the load terminals, with no additional reference voltage being needed.
+Transistors are always switched ON in opposite couples to drive current in one of the two directions: one low side and the opposite high side.
+
+The load can also be left floating (all transistors OFF).
+
+If the two low (high) side transistors are ON, while the high (low) side are OFF, both load terminals are grounded.
+
+Same as above, the pMOS may require a low side driving nMOS, or it may be substituted with nMOS and charge pump or level shifter.
+There is a similar implementation using BJTs.
+
+The circuit still takes a combinatorial network at the input (we see the distinct ENB and DIR case).
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/full_bridge.png}
+\end{center}
+
+\par\smallskip
+
+We show a table with all possible cases, using the tri-stated buffer notation from the half H bridge above.
+\begin{center}
+	\includegraphics[scale=0.18]{../figures/full_h_bridge.png}
+\end{center}
+
+Note that the only actual cases we can reach with the above structure (only DIR and EN offered) are the ones pointed to by arrows.
+To have access to full grounded states (1, 1 and 0, 0) we need a more complex interface, where we also offer $IN_1$ and $IN_2$. This of course requires that $IN_1$ and $IN_2$ are driven oppositely to $DIR$, which must stay at high impedance when they are driven.
+$EN$ remains a free enable signal.
+
+\par\smallskip
+
+Protection diodes can be added to full H bridges in order to prevent floating loads (typically inductive) to break things.
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/protec.png}
+\end{center}
+
+This saves the day with inductive loads, as the diodes avoid strong voltage spikes.
+Note that power MOS transistors actually already have parasitic diodes between Source and Drain.
+These can be used as protection in certain circumstances: otherwise we use external diodes.
+
+\subsection{Floating switch NMOS}
+
+Here both switch terminals can be at any voltage, so a special circuit is needed to control $V_{GS}$.
+
+Current flows only through the resistance of the switch, causing a voltage drop between Gate and Source.
+
+\begin{itemize}
+    \item No current flowing: switch open.
+    \item Current flowing: switch closed.
+\end{itemize}
+
+This configuration is used as a pass gate, for example:
+\begin{itemize}
+    \item In analog multiplexers.
+    \item In Sample \& Hold circuits.
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/floating_gate.png}
+\end{center}
+
+\subsection{Power supplies}
+
+All electronic circuits require energy to work correctly.
+A \textbf{PSU} (\textit{Power Supply Unit}) is a circuit that transfers energy from a primary source to the electronic circuit.
+Note that the PSU is itself an electronic circuit that requires energy to work.
+
+PSU parameters are:
+\begin{itemize}
+	\item \textbf{Nominal output voltage} $V_\text{out}$: a constant voltage, positive or negative, or a variable one;
+	\item \textbf{Output voltage tolerance}: expressed as a relative error of the nominal output voltage;
+	\item \textbf{Maximum output current} $I_\text{outmax}$: for higher currents, the nominal output voltage regulation is not guaranteed;
+	\item \textbf{Load regulation or sensitivity}: the change of the output voltage $V_\text{out}$ for a change of the output current $I_\text{out}$. It is equivalent to an output resistance:
+$$
+S_I = R_{out} = \frac{\Delta V_\text{out}}{\Delta I_\text{out}}
+$$
+
+This is important, as depending on the load state, the output current $I_\text{out}$ can significantly change, changing the $V_\text{out}$ response too.
+It should always be $I_\text{out}$. Sometimes $I_\text{out} = 0$, which may have negative effects on the power supply.
+
+Ideally $S_I = 0$: no output voltage change if the load current changes.
+In practice it should be within acceptable specifications.
+
+\item \textbf{Line regulation or sensitivity}: the change of the output $V_\text{out}$ due to the change of the input $V_\text{in}$. The input voltage $V_\text{in}$ depends on the power source, and a power supply must work and stay constant at the output when $V_\text{in}$ remains within the allowed range.
+It is equivalent to:
+$$
+S_V = \frac{\Delta V_\text{out}}{\Delta V_\text{in}}
+$$
+
+Ideally $S_V = 0$: no output voltage change if the input voltage changes.
+In practice it should be within acceptable specification.
+
+\item \textbf{Efficiency} $\eta$: the ratio between the power $P_L$ delivered to the load and the power $P_{tot}$ withdrawn from the primary source, so the power $P_L$ from the load plus the power dissipated by the power supply.
+It is:
+$$
+\eta = \frac{P_L}{P_{tot}}
+$$
+
+Ideally $\eta = 100 \%$. In practice, it is always lower:
+\begin{itemize}
+	\item 
+Linear regulators have low efficiency, but they are still used because they give excellent sensitivity characteristics;
+	\item
+Switching regulators have high efficiency, at the cost of slighlty less quality in sensitivity. 
+\end{itemize}
+
+\end{itemize}
+
+\subsubsection{Structure of a PSU}
+
+The basic structure of a PSU is as follows:
+\begin{center}
+	\includegraphics[scale=0.22]{../figures/psu.png}
+\end{center}
+
+We start from an alternating power source from the power grid, and want to output a constant voltage $V_\text{out}$.
+
+The elements are:
+\begin{itemize}
+	\item First off the \textbf{main switch} to turn the PSU off, and a \textbf{fuse} to protect our circuitry from really high voltage peaks (think thunderstorms);
+	\item An input \textbf{EMC filter} for electromagnetic interference, used in both directions:
+		\begin{itemize}
+			\item To filter the power grid voltage before feeding it to the next stages;
+			\item To not inject noise from the next stages back into the grid.
+		\end{itemize}
+
+	\item A \textbf{transformer} for galvanic isolation between the power grid and our appliance, which acts as a second layer of safety for people and circuits, and sometimes for voltage reduction;
+	\item A \textbf{rectifier}, which transforms the polarized voltage into one that is always positive;
+	\item A \textbf{filter} which "smooths out" the rectified voltage to be almost constant;
+	\item A \textbf{regulator} which keeps the output voltage $V_\text{out}$ constant. When a regulator is present, the rectifier / filter pair only has to provide a "clean enough" constant voltage, above the nominal $V_\text{out}$ by a certain threshold (to allow correct operation of the regulator itself).
+\end{itemize}
+
+\subsubsection{Main switch and fuse}
+
+This part provides a first layer of safety.
+It may be absent.
+The fuse protects the power supply and the load from excessive currents: when it blows, no more power delivered to the load until replacement.
+
+\subsubsection{EMC filter}
+
+It aoids noise from the power supply and load to reach the Power Grid.
+It is required by national regulations (CE certification), as it avoids noise from the Power Grid to reach the power supply and the load, and vice versa.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/emc_filter.png}
+\end{center}
+
+\subsubsection{Transformer}
+
+We know what a transformer is.
+For AC voltage, it adapts the input voltage swing to be closer to the required output:
+$$
+\frac{V_P}{V_S} = \frac{N_P}{N_S} \implies V_S = \frac{N_S}{N_P} V_P
+$$
+
+In the ideal case we have no power change:
+$$
+V_P I_P = V_S I_S
+$$
+
+A transformer requires the input to change (AC voltage): it doesn’t let the DC go through.
+If the input is sinusoidal, the output is sinusoidal (in the ideal case).
+The output of a transformer has both positive and negative portions.
+The subsequent blocks, rectifier and filter, turn this signal into a pseudo-DC voltage (which then gets regulated).
+
+A transformer also provides \textit{galvanic isolation}, that is the secondary winding (at the appliance side) can float compared to the primary side, meaning we are never forcing any point of the driven circuit to an arbitrary voltage (which may be high and dangerous). 
+This is good for safety! You don't die when you touch your computer!
+
+\subsubsection{Rectifier}
+
+This is a component that turns an AC voltage into a positive (or negative) waveform.
+There are many designs for it:
+\begin{itemize}
+    \item \textbf{Transformer half wave rectifier}: uses one diode to rectify only one half of the AC waveform;
+
+    \item \textbf{Center tap full wave rectifier}: uses two diodes and a center-tapped transformer to rectify both halves of the AC waveform;
+
+    \item \textbf{Graetz bridge full wave rectifier}: uses four diodes in a bridge configuration to rectify both halves of the AC waveform, without requiring a center-tapped transformer.
+\end{itemize}
+
+\end{document}
