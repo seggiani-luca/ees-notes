@@ -1,0 +1,544 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 18-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+In the last lessonwe introduced the Zener diode voltage regulator.
+We had some efficiency problems with it.
+
+\subsubsection{Emitter follower linear regulator}
+
+A solution can be to not have the output current flow directly through the Zener, but instead to use it to drive an emitter follower.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/zener_res_reg.png}
+\end{center}
+
+The rest of the circuit is identical to the Zener regulator.
+
+In the common collector configuration, the BJT acts as an emitter follower:
+$$
+V_L = V_D - V_{BE} \approx V_D - 0.7 \, \mathrm{V}
+$$
+
+Any small signal (ripple) on the base appears unchanged (gain 1) at the output.
+It seems like it gives no improvement.
+The actual improvement is that the $R_S$ resistance can now be much higher:
+$$
+R_S < R_{S\text{max}} = \frac{V_{S\text{min}} - V_{Z0} - r_z I_{Z\text{min}}}{ \frac{I_{O\text{max}}}{\beta} + I_{Z\text{min}} }
+$$
+
+This is good as the main problem of the regulator with a simple Zener diode is that it needs a high $R_S$ resistance to get a good line sensitivity $S_L$.
+The bound was mostly due to the maximum output current $I_{O\text{max}}$: by running that current through the emitter follower, we raise it.
+
+\subsubsection{Three terminal regulator}
+
+We can make the emitter follower using an operational amplifier.
+The problem is that operational amplifier doesn't have high output current: that we can fix by, again, using a common collector transistor.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/7800.png}
+\end{center}
+
+Here, the BJT actually acts as a \textit{pass element} for current, driven by the OP amp.
+
+We are using the OP amp with negative feedback, in the non-inverting amplifier configuration.
+The output transistor provides current to the load, and its output is in negative feedback to the OP amp.
+This means that we have:
+$$
+V_L = V_{ref} \left( 1 + \frac{R_2}{R_1} \right)
+$$
+Basically ignoring the pass transistor, the usual formula for the non-inverting amp.
+
+The reference voltage $V_{ref}$ is generated by the Zener diode, with no current flowing through it or the OP amp.
+
+We have found an even higher bound:
+$$
+R_S < R_{S\text{max}} = \frac{V_{S\text{min}} - V_{Z0} - r_z I_{Z\text{min}}}{I_{Z\text{min}}}
+$$
+
+Note that line regulation here also depends on the \textit{Power Supply Rejection Ratio}
+(\textbf{PSRR}) of the operational amplifier, typically in the order of 60 dB.
+
+It's even better if the voltage reference is connected to the output voltage $V_L$ rather than the input voltage $V_S$, though we need a bootstrap circuit for power-up.
+
+\par\smallskip
+
+Some problems we still have with this design:
+\begin{itemize}
+	\item The Zener reference is often too high: we can use a voltage divider after the reference;
+	\item The Zener reference changes with temperature: there is a sweet spot for voltage, but we can use a Band Gap reference voltage generator.
+	\item Input voltage $V_S$ must always be greater than the output voltage $V_L$, by an amount equal to the drop from Voltage Supply to the output of the operational amplifier.
+		Normally at least $1 \, mathrm{V}$ to remain in linear operation, by an additional amount equal to the $V_{BE}$ of the output transistor (also around $1 \, mathrm{V}$). This gives a $V_{DO\text{min}}$ of around $2 \, \mathrm{V}$.
+\end{itemize}
+
+From this we get the improved circuit:
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/7801.png}
+\end{center}
+
+Some fixes we introduced:
+\begin{itemize}
+	\item Excessive output current protection via $T_2$ and $R_e$.
+We choose $R_e$ so that $T_2$ starts
+conducting when the output
+current is over a threshold;
+
+	\item Reference connected to output voltage (notice $R_S$). This, as we said, gives much better line sensitivity;
+
+	\item To make the last point work, we need to (as we also said)\textit {bootstrap} the circuit. Otherwise, the Zener starts driven at zero, doesn't open the pass element, and nothing starts conducting.
+		
+		We realize the bootstrap circuit with diodes $D_1$ to $D_3$, and $R'$.
+\end{itemize}
+
+\subsubsection{Low-Dropout linear regulator}
+
+An alternative solution is the \textbf{LDO} (\textit{Low-Dropout}) regulator.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/ldo.png}
+\end{center}
+
+Here the transistor is in common emitter, using a PNP BJT transistor.
+This is no longer a voltage follower: it's an amplifier with gain, where the gain depends on the load (which is critical for stability).
+
+It's really useful for low voltage applications, as the dropout voltage is kept low.
+Think of a $3.7 \, \mathrm{V}$ lithium cell powering a $3.3 \, \mathrm{V}$ circuit: a  normal linear regulator cannot be used because of the
+limited margin between input and output voltages. A low-dropout one can.
+
+\subsection{Switching power supplies}
+
+Linear regulators aren't that efficient (below 50 \%). A better idea is to use a switching architecture to generate a wanted output voltage, in a technique similar to PWM.
+This is a good idea as switches are extremely efficient (almost no dynamic power loss).
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/sw_psu.png}
+\end{center}
+
+Switches are used to create a square wave with controlled duty cycle $\delta$, and a a high switching frequency $f_{sw}$.
+A filter then extracts the average value.
+To eliminate all resisitive elements, we use a second order filter with a capacitor and inductor.
+The duty cycle $\delta$ can be chosen via a feedback network to implement a regulator.
+
+\subsubsection{Buck converter}
+
+A \textbf{buck converter} (also known as \textit{step-down} converter) is this circuit exactly.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/buck_conv.png}
+\end{center}
+
+The high side switch is an actual switch (here a transistor).
+The low side is just a diode connecting to ground.
+
+The voltage $V_Q$ is a periodic square wave with period $T_{sw}$ and frequency $f_{sw} = \frac{1}{T_{sw}}$.
+It alternates between a positive voltage $V_H$ and ground.
+Voltage $V_H$ should be high enough to switch on $M_1$, so that the transistor becomes a short circuit.
+When $V_Q$ is at ground, $M_1$ is in cut-off, so that the transistor becomes an open circuit.
+
+Duty cycle $\delta$ is the fraction:
+$$
+\delta = \frac{T_{on}}{T_{sw}}
+$$
+
+So the time ON on the total period. Ideally the output voltage is $\delta V_\text{in}$ or close.
+
+Two situations to check:
+\begin{itemize}
+\item During $T_{on}$ the switch is closed, the diode is reversed and so it acts as an open switch.
+This means that there is (approximately) costant voltage at the inductor.
+Current flows in the inductor:
+$$
+I_L(t) = \frac{1}{L} \int V_L(t) dt, \quad
+I_{L\text{on}}(t) = \frac{1}{L} \int_0^t (V_\text{in} - V_\text{out}) \, dt = \frac{ (V_\text{in} - V_\text{out} ) }{L} t + c
+$$
+Meaning the actual current delta is:
+$$
+\Delta I_{L\text{on}} = \frac{ (V_\text{in} - V_\text{out} ) }{L} T_{on}
+$$
+
+\item During $T_{off}$  the switch is open, and the diode is forced in conduction, acting as a closed switch.
+
+The voltage on the inductor actually goes negative, as the right side stays at $V_\text{out}$.
+Current changes linearly, with a law similar to before:
+$$
+\Delta I_{L\text{off}} = \frac{V_L T_{off}}{L} = - \frac{1}{L} V_\text{out} T_{off}
+$$
+\end{itemize}
+
+At this point we impose stability:
+$$
+\Delta I_{L\text{on}} = -\Delta I_{L\text{off}} = 0
+\implies
+\frac{1}{L} (V_\text{in} - V_\text{out}) T_{on} - \frac{1}{L} V_\text{out} T_{off} = 0
+\implies
+\frac{V_\text{out}}{V_\text{in}} = \frac{T_{on}}{T_{sw}} = \delta
+$$
+
+Which is quite good!
+Note that this result valid at the steady-state only.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/buck_curs.png}
+\end{center}
+
+\end{document}
