@@ -1,0 +1,873 @@
+
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper, margin=8em]{geometry}
+
+% usa i pacchetti per la scrittura in italiano
+\usepackage[french,italian]{babel}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\frenchspacing 
+
+% usa i pacchetti per la formattazione matematica
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+
+% usa altri pacchetti
+\usepackage{gensymb}
+\usepackage{hyperref}
+\usepackage{standalone}
+
+\usepackage{colortbl}
+
+\usepackage{xstring}
+\usepackage{karnaugh-map}
+
+% imposta il titolo
+\title{Electronics for Embedded Systems notes}
+\author{Luca Seggiani}
+\date{2026}
+
+% spaziatura liste
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+\setlist[enumerate]{noitemsep, topsep=4pt, partopsep=0pt, parsep=2pt, leftmargin=*}
+
+% imposta lo stile
+% usa helvetica
+\usepackage[scaled]{helvet}
+% usa palatino
+\usepackage{palatino}
+% usa un font monospazio guardabile
+\usepackage{lmodern}
+
+\renewcommand{\rmdefault}{ppl}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{lmtt}
+
+% circuiti
+\usepackage{circuitikz}
+\usetikzlibrary{babel}
+
+% testo cerchiato
+\newcommand*\circled[1]{\tikz[baseline=(char.base)]{
+            \node[shape=circle,draw,inner sep=2pt] (char) {#1};}}
+
+% disponi il titolo
+\makeatletter
+\renewcommand{\maketitle} {
+	\begin{center} 
+		\begin{minipage}[t]{.8\textwidth}
+			\textsf{\huge\bfseries \@title} 
+		\end{minipage}%
+		\begin{minipage}[t]{.2\textwidth}
+			\raggedleft \vspace{-1.65em}
+			\textsf{\small \@author} \vfill
+			\textsf{\small \@date}
+		\end{minipage}
+		\par
+	\end{center}
+
+	\thispagestyle{empty}
+	\pagestyle{fancy}
+}
+\makeatother
+
+% disponi teoremi
+\usepackage{tcolorbox}
+\newtcolorbox[auto counter, number within=section]{theorem}[2][]{%
+	colback=blue!10, 
+	colframe=blue!40!black, 
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries, 
+	title=Theorem~\thetcbcounter: #2, 
+	#1
+}
+
+% disponi definizioni
+\newtcolorbox[auto counter, number within=section]{definition}[2][]{%
+	colback=red!10,
+	colframe=red!40!black,
+	sharp corners=northwest,
+	fonttitle=\sffamily\bfseries,
+	title=Definition~\thetcbcounter: #2,
+	#1
+}
+
+% disponi codice
+\usepackage{listings}
+\usepackage[table]{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codestyle}{
+		backgroundcolor=\color{black!5}, 
+		commentstyle=\color{codegreen},
+		keywordstyle=\bfseries\color{magenta},
+		numberstyle=\sffamily\tiny\color{black!60},
+		stringstyle=\color{green!50!black},
+		basicstyle=\ttfamily\footnotesize,
+		breakatwhitespace=false,         
+		breaklines=true,                 
+		captionpos=b,                    
+		keepspaces=true,                 
+		numbers=left,                    
+		numbersep=5pt,                  
+		showspaces=false,                
+		showstringspaces=false,
+		showtabs=false,                  
+		tabsize=2
+}
+
+\lstdefinestyle{shellstyle}{
+		backgroundcolor=\color{black!5}, 
+		basicstyle=\ttfamily\footnotesize\color{black}, 
+		commentstyle=\color{black}, 
+		keywordstyle=\color{black},
+		numberstyle=\color{black!5},
+		stringstyle=\color{black}, 
+		showspaces=false,
+		showstringspaces=false, 
+		showtabs=false, 
+		tabsize=2, 
+		numbers=none, 
+		breaklines=true
+}
+
+\lstdefinelanguage{x86}{ 
+  keywords={AAA, AAD, AAM, AAS, ADC, ADCB, ADCW, ADCL, ADD, ADDB, ADDW, ADDL, AND, ANDB, ANDW, ANDL,
+        ARPL, BOUND, BSF, BSFL, BSFW, BSR, BSRL, BSRW, BSWAP, BT, BTC, BTCB, BTCW, BTCL, BTR, 
+        BTRB, BTRW, BTRL, BTS, BTSB, BTSW, BTSL, CALL, CBW, CDQ, CLC, CLD, CLI, CLTS, CMC, CMP,
+        CMPB, CMPW, CMPL, CMPS, CMPSB, CMPSD, CMPSW, CMPXCHG, CMPXCHGB, CMPXCHGW, CMPXCHGL,
+        CMPXCHG8B, CPUID, CWDE, DAA, DAS, DEC, DECB, DECW, DECL, DIV, DIVB, DIVW, DIVL, ENTER,
+        HLT, IDIV, IDIVB, IDIVW, IDIVL, IMUL, IMULB, IMULW, IMULL, IN, INB, INW, INL, INC, INCB,
+        INCW, INCL, INS, INSB, INSD, INSW, INT, INT3, INTO, INVD, INVLPG, IRET, IRETD, JA, JAE,
+        JB, JBE, JC, JCXZ, JE, JECXZ, JG, JGE, JL, JLE, JMP, JNA, JNAE, JNB, JNBE, JNC, JNE, JNG,
+        JNGE, JNL, JNLE, JNO, JNP, JNS, JNZ, JO, JP, JPE, JPO, JS, JZ, LAHF, LAR, LCALL, LDS,
+        LEA, LEAVE, LES, LFS, LGDT, LGS, LIDT, LMSW, LOCK, LODSB, LODSD, LODSW, LOOP, LOOPE,
+        LOOPNE, LSL, LSS, LTR, MOV, MOVB, MOVW, MOVL, MOVSB, MOVSD, MOVSW, MOVSX, MOVSXB,
+        MOVSXW, MOVSXL, MOVZX, MOVZXB, MOVZXW, MOVZXL, MUL, MULB, MULW, MULL, NEG, NEGB, NEGW,
+        NEGL, NOP, NOT, NOTB, NOTW, NOTL, OR, ORB, ORW, ORL, OUT, OUTB, OUTW, OUTL, OUTSB, OUTSD,
+        OUTSW, POP, POPL, POPW, POPB, POPA, POPAD, POPF, POPFD, PUSH, PUSHL, PUSHW, PUSHB, PUSHA, 
+        RCLL, RCR, RCRB, RCRW, RCRL, RDMSR, RDPMC, RDTSC, REP, REPE, REPNE, RET, ROL, ROLB, ROLW,
+        ROLL, ROR, RORB, RORW, RORL, SAHF, SAL, SALB, SALW, SALL, SAR, SARB, SARW, SARL, SBB,
+        SBBB, SBBW, SBBL, SCASB, SCASD, SCASW, SETA, SETAE, SETB, SETBE, SETC, SETE, SETG, SETGE,
+        SETL, SETLE, SETNA, SETNAE, SETNB, SETNBE, SETNC, SETNE, SETNG, SETNGE, SETNL, SETNLE,
+        SETNO, SETNP, SETNS, SETNZ, SETO, SETP, SETPE, SETPO, SETS, SETZ, SGDT, SHL, SHLB, SHLW,
+        SHLL, SHLD, SHR, SHRB, SHRW, SHRL, SHRD, SIDT, SLDT, SMSW, STC, STD, STI, STOSB, STOSD,
+        STOSW, STR, SUB, SUBB, SUBW, SUBL, TEST, TESTB, TESTW, TESTL, VERR, VERW, WAIT, WBINVD,
+        XADD, XADDB, XADDW, XADDL, XCHG, XCHGB, XCHGW, XCHGL, XLAT, XLATB, XOR, XORB, XORW, XORL},
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{riscv}{
+  keywords={
+    LUI, AUIPC,
+    JAL, JALR,
+    BEQ, BNE, BLT, BGE, BLTU, BGEU,
+    LB, LH, LW, LBU, LHU, LD,
+    SB, SH, SW, SD,
+    ADDI, SLTI, SLTIU, XORI, ORI, ANDI,
+    SLLI, SRLI, SRAI,
+    ADD, SUB, SLL, SLT, SLTU, XOR, SRL, SRA, OR, AND,
+    ADDIW, SLLIW, SRLIW, SRAIW,
+    ADDW, SUBW, SLLW, SRLW, SRAW,
+    MUL, MULH, MULHSU, MULHU, DIV, DIVU, REM, REMU,
+    MULW, DIVW, DIVUW, REMW, REMUW,
+    LR.W, SC.W, AMOSWAP.W, AMOADD.W, AMOXOR.W,
+    AMOAND.W, AMOOR.W, AMOMIN.W, AMOMAX.W,
+    AMOMINU.W, AMOMAXU.W,
+    LR.D, SC.D, AMOSWAP.D, AMOADD.D, AMOXOR.D,
+    AMOAND.D, AMOOR.D, AMOMIN.D, AMOMAX.D,
+    AMOMINU.D, AMOMAXU.D,
+    FLW, FSW,
+    FMADD.S, FMSUB.S, FNMSUB.S, FNMADD.S,
+    FADD.S, FSUB.S, FMUL.S, FDIV.S, FSQRT.S,
+    FSGNJ.S, FSGNJN.S, FSGNJX.S,
+    FMIN.S, FMAX.S,
+    FCVT.W.S, FCVT.WU.S, FCVT.S.W, FCVT.S.WU,
+    FMV.X.W, FMV.W.X,
+    FEQ.S, FLT.S, FLE.S,
+    FLD, FSD,
+    FMADD.D, FMSUB.D, FNMSUB.D, FNMADD.D,
+    FADD.D, FSUB.D, FMUL.D, FDIV.D, FSQRT.D,
+    FSGNJ.D, FSGNJN.D, FSGNJX.D,
+    FMIN.D, FMAX.D,
+    FCVT.W.D, FCVT.WU.D, FCVT.D.W, FCVT.D.WU,
+    FCVT.S.D, FCVT.D.S,
+    FMV.X.D, FMV.D.X,
+    FEQ.D, FLT.D, FLE.D,
+    CSRRW, CSRRS, CSRRC,
+    CSRRWI, CSRRSI, CSRRCI,
+    FENCE.I,
+    FENCE,
+    ECALL, EBREAK,
+    MRET, SRET, URET,
+    WFI,
+    SFENCE.VMA,
+    NOP, LI, LA, MV,
+    NOT, NEG, NEGW,
+    SEQZ, SNEZ, SLTZ, SGTZ,
+    BEQZ, BNEZ, BLEZ, BGEZ, BLTZ, BGTZ,
+    BGT, BLE, BGTU, BLEU,
+    J, JR, RET,
+    CALL, TAIL,
+    RDINSTRET, RDCYCLE, RDTIME,
+    CSRR, CSRW, CSRS, CSRC,
+    CSRWI, CSRSI, CSRCI
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{\#},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstdefinelanguage{arm}{
+  keywords={
+    ADC, ADD, AND, BIC, CMN, CMP, EOR, MOV, MVN,
+    RSB, RSC, SBC, SUB, TST, TEQ,
+    MLA, MLS, MUL, SMLAL, SMULL, UMLAL, UMULL,
+    QADD, QSUB, QDADD, QDSUB,
+    QADD16, QADD8, QASX, QSAX,
+    QSUB16, QSUB8, QSAX, QSUBADDX,
+    ASR, LSL, LSR, ROR, RRX,
+    B, BL, BX, BLX,
+    BXJ,
+    BEQ, BNE, BCS, BHS, BCC, BLO,
+    BMI, BPL, BVS, BVC,
+    BHI, BLS, BGE, BLT, BGT, BLE,
+    BAL,
+    LDR, LDRB, LDRH, LDRSB, LDRSH,
+    LDRD, LDM, LDMIA, LDMIB, LDMDA, LDMDB,
+    LDRT, LDRBT, LDRHT, LDRSBT, LDRSHT,
+    STR, STRB, STRH, STRD,
+    STM, STMIA, STMIB, STMDA, STMDB,
+    STRT, STRBT, STRHT,
+    PUSH, POP,
+    SWP, SWPB,
+    REV, REV16, REVSH,
+    BFC, BFI, BFXIL, SBFX, UBFX,
+    CLZ,
+    LDREX, LDREXB, LDREXH, LDREXD,
+    STREX, STREXB, STREXH, STREXD,
+    DMB, DSB, ISB,
+    MCR, MCRR, MRC, MRRC,
+    MRS, MSR,
+    CPS, SETEND, SVC, BKPT,
+    CLREX, WFE, WFI, SEV,
+    YIELD, NOP,
+    VLDR, VSTR,
+    VMOV, VABS, VNEG,
+    VADD, VSUB, VMUL, VDIV,
+    VMLA, VMLS, VNMLA, VNMLS, VNMUL,
+    VMAX, VMIN,
+    VSQRT,
+    VCMP, VCMPE,
+    VCVT,
+    VCLZ, VCLS,
+    VAND, VORR, VEOR, VBIC, VMVN,
+    VLD1, VLD2, VLD3, VLD4,
+    VST1, VST2, VST3, VST4,
+    ADR, ADCS, ADDS, SUBS, MOVS, ANDS, ORRS, EORS
+  },
+  keywordstyle=\color{blue}\bfseries,
+  ndkeywordstyle=\color{darkgray}\bfseries,
+  identifierstyle=\color{black},
+  sensitive=false,
+  comment=[l]{@},
+  morecomment=[l]{;},
+  morecomment=[s]{/*}{*/},
+  commentstyle=\color{purple}\ttfamily,
+  stringstyle=\color{red}\ttfamily,
+  morestring=[b]',
+  morestring=[b]"
+}
+
+\lstset{style=codestyle, language=C}
+
+% disponi sezioni
+\usepackage{titlesec}
+
+\titleformat{\section}
+	{\sffamily\Large\bfseries} 
+	{\thesection}{1em}{} 
+\titleformat{\subsection}
+	{\sffamily\large\bfseries}   
+	{\thesubsection}{1em}{} 
+\titleformat{\subsubsection}
+	{\sffamily\normalsize\bfseries} 
+	{\thesubsubsection}{1em}{}
+
+% tikz
+\usepackage{tikz}
+
+% float
+\usepackage{float}
+
+% grafici
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+
+% disponi alberi
+\usepackage{forest}
+
+\forestset{
+	rectstyle/.style={
+		for tree={rectangle,draw,font=\large\sffamily}
+	},
+	roundstyle/.style={
+		for tree={circle,draw,font=\large}
+	}
+}
+
+% disponi algoritmi
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\makeatletter
+\renewcommand{\ALG@name}{Algorithm}
+\makeatother
+
+% disponi numeri di pagina
+\usepackage{fancyhdr}
+\fancyhf{} 
+\fancyfoot[L]{\sffamily{\thepage}}
+
+\makeatletter
+\fancyhead[L]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@title \ \@date}}} 
+\fancyhead[R]{\raisebox{1ex}[0pt][0pt]{\sffamily{\@author}}}
+\makeatother
+
+\begin{document}
+% sezione (data)
+\section{Lesson 21-12-26}
+
+% stili pagina
+\thispagestyle{empty}
+\pagestyle{fancy}
+
+% testo
+Last lesson we talked about the buck (step-down) DC-DC converter, and computed the output voltage.
+We still had current minimum and maximum bounds to compute, so let's do that.
+
+The average current in the load and the average current in the inductor should be identical, because the average current in the capacitor is 0.
+Assuming $I_{L\text{min}} > 0$, that is \textbf{CCM} (\textit{Continous Current Mode}), we can say:
+\[
+\begin{cases}
+I_{L,\mathrm{avg}} = \dfrac{I_{L,\max}+I_{L,\min}}{2} = I_{\mathrm{out}} \\[8pt]
+\Delta I_L = I_{L,\max}-I_{L,\min}
+= \dfrac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}T_{\mathrm{on}}
+\end{cases}
+\implies
+	\begin{cases}
+			
+I_{L,\max}
+= I_{\mathrm{out}}+\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{2L}T_{\mathrm{on}}
+= I_{\mathrm{out}}+\frac{\Delta I_L}{2} \\
+I_{L,\min}
+= I_{\mathrm{out}}-\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{2L}T_{\mathrm{on}}
+= I_{\mathrm{out}}-\frac{\Delta I_L}{2}
+	\end{cases}
+\]
+
+Solving the system gives $I_{L\text{max}}$ and $I_{L\text{min}}$.
+The currents in the transistor and in the diode are Identical to the current in the inductor when they conduct.
+
+\subsubsection{Current ratings}
+
+We now want to find current ratings for the inductor and the other components.
+We have two ways to proceed:
+\begin{itemize}
+	\item Compute $I_{L\text{min}}$ and $I_{L\text{max}}$ the same as before, and get a range of currents in the inductor;
+	\item Compute $I_{L\text{RMS}}$ as:
+\[
+I_{L,\mathrm{rms}}^2
+=
+I_{L,\mathrm{avg}}^2
++
+\frac{1}{12}(\Delta I_L)^2
+\]
+This formula is from the usual RMS integral.
+
+The worst case scenario is that when $I_{L\text{min}} = 0$, because it forces the $\Delta I_L$ contribution to the maximum ($I_{L\text{max}} = \Delta I_L = 2 I_\text{out}$):
+\[
+I_{L,\min}=0
+\quad\Rightarrow\quad
+\begin{cases}
+I_{L,\mathrm{avg}}=I_{\mathrm{out}}\\
+\Delta I_L=2I_{\mathrm{out}}
+\end{cases}
+\]
+
+\[
+I_{L,\mathrm{rms}}^2
+=
+I_{\mathrm{out}}^2
++
+\frac{1}{12}(2I_{\mathrm{out}})^2
+=
+I_{\mathrm{out}}^2+\frac{1}{3}I_{\mathrm{out}}^2
+\]
+
+Which taking the square root:
+\[
+I_{L,\mathrm{rms}}
+=
+\sqrt{\frac{4}{3}}\,I_{\mathrm{out}}
+=
+\frac{2}{\sqrt{3}}I_{\mathrm{out}}
+\]
+
+The \textbf{RMS} (\textit{Root Mean Square}) current rating $I_{L\text{rms}}$
+is less conservative than the maximum current $I_{L\text{max}}$.
+It is equivalent to the constant current that produces the same
+power dissipation of the alternating current.
+It is a good measure especially when the switching
+frequency is high, as it normally happens.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/dil.png}
+\end{center}
+
+THe effect of changing the frequency $f_{sw}$ is that the slopes of $I_L$ do not change. A lower switching frequency makes $\Delta I_L$ larger, while a higher switching frequency makes $\Delta I_L$ smaller.
+
+The effect of changing the inductance $L$ is that he slopes of $I_L$ change. A lower inductance makes $\Delta I_L$ larger, while a higher inductance makes $\Delta I_L$ smaller.
+
+\end{itemize}
+
+\par\smallskip
+
+For the capacitor, we have that the current is:
+$$
+I_C = I_L - I_\text{out}
+$$
+From Kirchoff's law.
+This means that the capacitor current oscillates between $-\frac{\Delta I_L}{2}$ and $\frac{\Delta I_L}{2}$.
+
+We can handle this the same as the inductor:
+\begin{itemize}
+	\item Use $I_{C\text{max}}$ as is;
+	\item Compute the RMS value as:
+		$$
+		I_{C\text{rms}}^2 = \frac{1}{12} (\Delta I_L)^2
+		$$
+
+		Which is similar to the worst case of the inductor, halved.
+\end{itemize}
+
+\subsubsection{Voltage ripple}
+
+The capacitor current is zero only on average (as we just computed).
+Since it changes on a period, and the voltage is the integral of current:
+$$
+V_C = \frac{1}{C} \int I_C \, dt
+$$
+The output voltage of the buck converter (which is just $V_C$) keeps some ripple.
+When current is positive, the voltage increases.
+When current is negative, the voltage decreases.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/cap_cur.png}
+\end{center}
+
+To compute it we integrate the current on the capacitor:
+$$
+\Delta V_\text{out} = \frac{1}{C} \frac{1}{2} \frac{T_{sw}}{2} \frac{\Delta I_L}{2} = \frac{\Delta I_L}{8 C f_{sw}}
+$$
+
+In the worst case, as before, we have $\Delta I_L = 2 I_\text{out}$:
+$$
+\Delta V_\text{out} = \frac{I_\text{out}}{4 C f_{sw}}
+$$
+
+Another source of error (ripple) is the fact that the capacitor has a parasitic series resistance (ESR), typically ranging from hundreds of milli$\Omega$ to a few $\Omega$.
+
+It causes an output voltage ripple:
+
+\[
+\Delta V_{\mathrm{ESR}} = ESR \cdot \Delta I_C
+\]
+
+In the worst case, as before:
+
+\[
+\Delta I_L = 2I_{\mathrm{out}}
+\]
+
+\[
+\Delta V_{\mathrm{ESR}} = ESR \cdot 2I_{\mathrm{out}}
+\]
+
+The ESR causes power dissipation and reduces efficiency:
+
+\[
+P_{\mathrm{ESR}} = I_{C,\mathrm{rms}}^2 \cdot ESR
+\]
+
+\subsubsection{Voltage ratings}
+
+We also need voltage ratings.
+\begin{itemize}
+	\item For the transistor, when it is off, $V_{DS} = V_\text{in}$ so we need (as we likely already said):
+$$
+BV_{CE0} > V_\text{in}
+$$
+Otherwise everytime we switch we enter breakdown.
+\item The diode has similar margins, since $V_D = V_\text{in}$ (when the the switch is ON), so we need:
+	$$
+	V_{BR} > V_\text{in}
+	$$
+\end{itemize}
+
+Both should, as always, be taken with some margin.
+
+\subsubsection{Regulation characteristics}
+
+Now we talk about line and load regulation.
+\begin{itemize}
+	\item \textbf{Line} regulation is not good at all. Actually:
+$$
+S_V = \frac{\Delta V_\text{out}}{\Delta V_\text{in}} = \delta
+$$
+And what we built is actually a voltage scaler more than a regulator.
+Formally, we say that the circuit is a DC-DC converter, it is not a regulator, and we need a (complicated) negative feedback regulator circuit to control the duty cycle $\delta$ when the input changes:
+\begin{itemize}
+\item If $V_\text{in}$ increases, decrease $\delta$;
+\item If $V_\text{in}$ decreases, increase $\delta$.
+\end{itemize}
+
+\item \textbf{Load} regulation is great as the output voltage does not depend at all on the output current $I_\text{out}$:
+$$
+S_I = 0
+$$
+
+Note that this result, altough good, is not strictly true:
+parasitic resistances were not considered in the expression,
+and the analysis was at the steady-state.
+When the output current changes, The output voltage goes through a transient,
+and during the transient $V_\text{out} \neq \delta V_\text{in}$. 
+When the transient terminates, the output voltage returns to the correct value.
+The result is only valid in Continuous Current Mode (CCM).
+
+\par\smallskip
+
+To be more clear on the load regulation, let's consider \textbf{DCM} (\textit{Discontinous Current Mode}).
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/dcm.png}
+\end{center}
+
+Here we assume that the current inductor reaches the value $0$ before the end of the period, or alternatively we don't have "enough current" in the inductor to keep it above $0 \, \mathrm{A}$ for the full period.
+
+The current change during $T_{\mathrm{on}}$ remains the same:
+
+\[
+\Delta I_{L,\mathrm{on}}
+=
+\frac{V_L T_{\mathrm{on}}}{L}
+=
+\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}T_{\mathrm{on}}
+\]
+
+Since the inductor current starts from zero:
+
+\[
+I_{L,\max}
+=
+\Delta I_{L,\mathrm{on}}
+=
+\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{L}T_{\mathrm{on}}
+\]
+
+The current goes to zero during $T_2$:
+
+\[
+I_{L,\max}
+=
+\frac{V_{\mathrm{out}}}{L}T_2
+\]
+
+\[
+T_2
+=
+\frac{V_{\mathrm{in}}-V_{\mathrm{out}}}{V_{\mathrm{out}}}
+T_{\mathrm{on}}
+\]
+
+The average inductor current is still equal to the output current (this we assume ourselves):
+
+\[
+\frac{1}{2}(T_{\mathrm{on}}+T_2)I_{L,\max}
+=
+I_{\mathrm{out}}T_{\mathrm{sw}}
+\]
+
+Meaning that solving for $V_\text{out}$ we get:
+$$
+V_\text{out} = \frac{V_\text{in}}{ \frac{2 L I_\text{out}}{ \delta^2 T_{sw} V_\text{in}} + 1}
+$$
+Which is sadly $\neq 0$, and so:
+$$
+S_I > 0
+$$
+
+\par\smallskip
+
+2 things cause DCM:
+\begin{itemize}
+	\item A small output current causes the circuit to work in DCM (we don't "charge" the inductor enough);
+	\item A small inductor doesn't "hold" enough current, we also end up in DCM.
+\end{itemize}
+
+We can get bounds on $I_\text{out}$ called $I_{DCM}$, and size $L$ accordingly.
+$$
+I_{DCM} = \frac{\Delta I_{L\text{on}}}{2} = \frac{ (1 - \delta) V_\text{out} }{ 2 L f_{sw} }
+$$
+
+Given the minimum output current $I_{o,\min}$, the minimum inductance required to guarantee CCM is:
+
+\[
+L > \frac{(1-\delta)V_{\mathrm{out}}}{2I_{o,\min}f_{\mathrm{sw}}}
+\]
+
+In the worst case, $\delta = 0$:
+
+\[
+L > \frac{V_{\mathrm{out}}}{2I_{o,\min}f_{\mathrm{sw}}}
+\]
+
+The circuit always operates in CCM.
+
+\end{itemize}
+
+\subsubsection{Boost converter}
+
+A \textbf{boost converter} (also known as a \textit{step-up} converter) is a buck converter with a different topology.
+The opposite of a step-down converter, it allows us to increase output voltage.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/boost.png}
+\end{center}
+
+Let's go through the operation:
+\begin{itemize}
+\item During $T_{on}$ the transistor $M_1$ is conducting, and as such the inductor sees $V_L = V_\text{in}$.
+
+Current starts flowing in the inductor, changing linearly:
+$$
+\Delta I_{L\text{on}} = \frac{V_L T_{on}}{L} = \frac{1}{L} V_\text{in} T_{on}
+$$
+
+Still, no current flows through the diode (the transistor gets all current $I_L$);
+
+\item When we reach $T_{off}$, and $M_1$ goes in cutoff, diode $D_1$ is forced in conduction by $L$.
+We get $V_A V_\text{out}$ from conduction, and voltage across the inductor:
+$$
+V_L = V_\text{in} - V_\text{out}
+$$
+
+Inductor is, as always, linear:
+$$
+\Delta I_{L\text{off}} = \frac{V_L T_{off}}{L} = \frac{1}{L} \left( V_\text{in} - V_\text{out} \right) T_{off}
+$$
+
+No current goes through the transistor (it's OFF), and all current goes throught the diode.
+
+\end{itemize}
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/boost_wav.png}
+\end{center}
+
+We can make the usual ssumptions:
+
+\[
+V_{\mathrm{in}}>0,\qquad
+V_{\mathrm{out}}>0,\qquad
+V_{\mathrm{out}}>V_{\mathrm{in}}
+\]
+
+And apply inductor balance:
+
+\[
+\Delta I_{L,\mathrm{on}}+\Delta I_{L,\mathrm{off}}=0
+\]
+
+\[
+\frac{1}{L}V_{\mathrm{in}}T_{\mathrm{on}}
++
+\frac{1}{L}(V_{\mathrm{in}}-V_{\mathrm{out}})T_{\mathrm{off}}
+=0
+\]
+
+From this we get the voltage conversion ratio:
+
+\[
+\frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}
+=
+\frac{T_{\mathrm{sw}}}{T_{\mathrm{sw}}-T_{\mathrm{on}}}
+=
+\frac{1}{1-\delta}
+\]
+
+\[
+V_{\mathrm{out}}=\frac{V_{\mathrm{in}}}{1-\delta}
+\]
+
+Therefore:
+
+\[
+V_{\mathrm{out}}>V_{\mathrm{in}}
+\]
+
+The output voltage is always higher than the input voltage!
+
+\par\smallskip
+
+The average current in the load and the average current in the inductor should be identical, because the average current in the capacitor is 0. This is the same as the buck converter.
+Assuming $I_{L\text{min}} > 0$, that is CCM, we can say:
+\[
+	\begin{cases}	
+I_{L,\min}T_{\mathrm{off}}
++\frac{1}{2}(I_{L,\max}-I_{L,\min})T_{\mathrm{off}}
+=I_{\mathrm{out}}T_{\mathrm{sw}} \\
+\Delta I_L=I_{L,\max}-I_{L,\min}
+=\frac{V_{\mathrm{in}}T_{\mathrm{on}}}{L}
+	\end{cases}
+	\implies
+	\begin{cases}		
+I_{L,\max}
+=\frac{I_{\mathrm{out}}}{1-\delta}
++\frac{V_{\mathrm{in}}T_{\mathrm{on}}}{2L}
+=\frac{I_{\mathrm{out}}}{1-\delta}
++\frac{\Delta I_L}{2} \\
+I_{L,\min}
+=\frac{I_{\mathrm{out}}}{1-\delta}
+-\frac{V_{\mathrm{in}}T_{\mathrm{on}}}{2L}
+=\frac{I_{\mathrm{out}}}{1-\delta}
+-\frac{\Delta I_L}{2}
+	\end{cases}
+\]
+
+Solving the system gives $I_{L\text{max}}$ and $I_{L\text{min}}$.
+The currents in the transistor and in the diode are Identical to the current in the inductor when they conduct.
+
+\subsubsection{Current ratings}
+
+We move on to current ratings, same as the buck converter.
+Current from the voltage source.
+The input current is the output current of the voltage source:
+
+\[
+I_{\mathrm{in}}=I_L
+\]
+
+Since the converter is lossless (at least in a first approximation), on average:
+
+\[
+P_{\mathrm{in}}=P_{\mathrm{out}}
+\]
+
+\[
+V_{\mathrm{in}}I_{\mathrm{in,avg}}
+=V_{\mathrm{out}}I_{\mathrm{out}}
+\]
+
+\[
+I_{\mathrm{in,avg}}
+=I_{L,\mathrm{avg}}
+=\frac{V_{\mathrm{out}}}{V_{\mathrm{in}}}I_{\mathrm{out}}
+=\frac{1}{1-\delta}I_{\mathrm{out}}
+\]
+
+This is the same as the first equation of the system in the previous paragraph. Even if they do not look identical, they are the same.
+
+The output current of the voltage source has a triangular shape, which is much better from the point of view of the voltage generator.
+
+The current of the output stage of the converter is pulsed. Noise is injected into the load.
+
+\par\smallskip
+
+Fro this we get the current rating for the inductor.
+Evaluate $I_{L,\max}$ or compute $I_{L,\mathrm{rms}}$.
+
+\begin{center}
+	\includegraphics[scale=0.26]{../figures/boost_cur.png}
+\end{center}
+
+Now:
+
+\[
+I_{L,\mathrm{avg}}=I_{\mathrm{in,avg}}
+\]
+
+\[
+I_{L,\mathrm{rms}}
+=\frac{2}{\sqrt{3}}I_{\mathrm{in,avg}}
+=\frac{2}{\sqrt{3}}\frac{1}{1-\delta}I_{\mathrm{out}}
+\]
+
+The current ratings for the transistor and the diode use the same rating as for the inductor.
+
+\par\smallskip
+
+We then find the current rating for the capacitor.
+
+Worst case occurs when it provides $I_{\mathrm{out}}$ for most of the period, at high duty cycle $\delta$ (close to 1).
+
+\[
+I_{C,\mathrm{rms}}\approx I_{\mathrm{out}}
+\]
+
+\[
+\Delta V_{\mathrm{out}}
+=\frac{I_{\mathrm{out}}}{Cf_{\mathrm{sw}}}
+=\frac{I_{\mathrm{out}}T_{\mathrm{sw}}}{C}
+\]
+
+\subsubsection{Regulation characteristics}
+
+Now we come on to \textbf{line regulation}.
+
+The output voltage depends on the input voltage. When the input changes, the output also changes.
+
+\[
+S_V=\frac{\Delta V_{\mathrm{out}}}{\Delta V_{\mathrm{in}}}
+=\frac{1}{1-\delta}
+\]
+
+Even worse than in the case of the Buck converter. A regulator is needed.
+
+\par\smallskip
+
+We then discuss \textbf{load regulation}. Same as for the buck vonerter. 
+The expression of the output voltage does not depend on the output current $I_{\mathrm{out}}$.
+
+\[
+S_I=0\,\Omega
+\]
+
+We have this enforced only in CCM, and CCM is guaranteed when:
+
+\[
+L>\frac{V_{\mathrm{in}}}{2I_{\mathrm{in}}f_{\mathrm{sw}}}
+\]
+
+where $I_{\mathrm{in}}$ is the minimum input current.
+
+\end{document}
