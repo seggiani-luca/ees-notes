@@ -497,12 +497,12 @@ $$
 $$
 From this we get the total delay as the sum of all capacitor delays along the bit line:
 $$
-	\tau_\text{tot} = \sum_{i = 0}^n \tau_i = \sum_{i = 0}^n (R_\text{pull-up} + i R_d) C_d
+	\tau_\text{tot} = \sum_{i = 1}^n \tau_i = \sum_{i = 1}^n (R_\text{pull-up} + i R_d) C_d
 $$
 
 At this point we consider the effect from the pull-up resistor $R_\text{pull-up}$ and the intrinsic capacitor resistors $R_d$ separately:
 $$
-	\tau_\text{tot} = R_\text{pull-up} \cdot n C_d + \sum_{i = 0}^n i R_d C_d
+	\tau_\text{tot} = R_\text{pull-up} \cdot n C_d + \sum_{i = 1}^n i R_d C_d
 $$
 
 At this point it's useful to define the following \textit{equivalent} capacitances and resistances:
@@ -515,18 +515,18 @@ $$
 
 These, after substituting in the equation above, give:
 $$
-	\tau_\text{tot} = R_\text{pull-up} \cdot C_{eq} + \sum_{i = 0}^n i \frac{R_{eq} C_{eq}}{n^2}
-	= R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n^2} \sum_{i = 0}^n i
+	\tau_\text{tot} = R_\text{pull-up} \cdot C_{eq} + \sum_{i = 1}^n i \frac{R_{eq} C_{eq}}{n^2}
+	= R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n^2} \sum_{i = 1}^n i
 $$
 
 At this point all that's left is applying (one of many) Euler's formula:
 $$
-	\tau_\text{tot} = R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n^2} \frac{n (n - 1)}{2} = R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n} \frac{(n - 1)}{2}
+	\tau_\text{tot} = R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n^2} \frac{n (n + 1)}{2} = R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n} \frac{(n + 1)}{2}
 $$
 
 This result becomes more useful in the limit of infinity, so:
 $$
-	\lim_{n \rightarrow +\infty} \tau_\text{tot} = \lim_{n \rightarrow +\infty} R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n} \frac{(n - 1)}{2}
+	\lim_{n \rightarrow +\infty} \tau_\text{tot} = \lim_{n \rightarrow +\infty} R_\text{pull-up} \cdot C_{eq} + \frac{R_{eq} C_{eq}}{n} \frac{(n + 1)}{2}
 	= R_\text{pull-up} \cdot C_{eq} + \frac{1}{2} R_{eq} C_{eq}
 $$
 
